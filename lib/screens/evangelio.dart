@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/evengelioViewModel.dart';
 import 'package:html_unescape/html_unescape.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 
 import '../views/evangelio_View/widget/fontSize.dart';
 
@@ -16,14 +17,29 @@ class Evangelio extends StatefulWidget {
 
 class _EvangelioState extends State<Evangelio> {
   final viewModel = EvengalioviewModel();
+
   late Future<void> _future;
-  double fontSizeN = 18; // en tu StatefulWidget
+  double fontSizeN = 18; //
   final now = DateTime.now();
+  final pref = PreferencesViewModel();
+  String fguardada = '';
+  bool bandera = false;
+
   @override
   void initState() {
     super.initState();
 
-    _future = viewModel.fetchEvangelioDelDia();
+    fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
+
+    fguardada = pref.obtenerPreferencia('fechaSave') ?? 'sin fecha';
+    String today = DateTime.now().toIso8601String().substring(0, 10);
+
+    if (fguardada == today) {
+      bandera = true;
+    } else {
+      print(fguardada);
+    }
+    _future = viewModel.inicializarEvangelio();
   }
 
   Future<void> _recargar() async {
@@ -58,7 +74,7 @@ class _EvangelioState extends State<Evangelio> {
         if (viewModel.error != null) {
           return Center(
             child: Padding(
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.all(24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -69,8 +85,13 @@ class _EvangelioState extends State<Evangelio> {
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 18),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   ElevatedButton.icon(
+                    style: ButtonStyle(
+                      backgroundColor:
+                          WidgetStateProperty.all(AppColors.primaryColor),
+                      foregroundColor: WidgetStateProperty.all(Colors.white),
+                    ),
                     onPressed: _recargar,
                     icon: Icon(Icons.refresh),
                     label: Text('Reintentar'),
@@ -95,12 +116,42 @@ class _EvangelioState extends State<Evangelio> {
                 children: [
                   const SizedBox(height: 25),
                   Container(
+                    // Margen exterior
+
                     padding: const EdgeInsets.only(left: 23),
                     alignment: Alignment.topLeft,
-                    child: Text(
-                      "Hoy $fechaFormateada",
-                      style: const TextStyle(
-                          fontSize: 20, fontWeight: FontWeight.bold),
+                    child: Row(
+                      children: [
+                        Text(
+                          "Hoy $fechaFormateada",
+                          style: const TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.bold),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(left: 66),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryColor, // Color de fondo
+                            borderRadius:
+                                BorderRadius.circular(13), // Bordes redondeados
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Colors.black12,
+                                blurRadius: 4,
+                                offset: Offset(0, 2),
+                              )
+                            ],
+                          ),
+                          child: IconButton(
+                              color: Colors.white,
+                              onPressed: () {
+                                _mostrarSelectorDeFuente(context);
+                              },
+                              icon: const Icon(
+                                CupertinoIcons.textformat_size,
+                                color: Colors.white,
+                              )),
+                        )
+                      ],
                     ),
                   ),
                   const Divider(
@@ -143,7 +194,7 @@ class _EvangelioState extends State<Evangelio> {
                                 style: TextStyle(
                                     fontSize: 26, fontWeight: FontWeight.bold),
                               ),
-                              SizedBox(width: 30),
+                              const SizedBox(width: 30),
                               Image.asset('assets/book6.png',
                                   width: 35, height: 32),
                             ],
@@ -162,7 +213,7 @@ class _EvangelioState extends State<Evangelio> {
             ),
 
             // BOTÓN flotante en esquina inferior derecha
-            Positioned(
+            /* Positioned(
               bottom: 20,
               right: 20,
               child: FloatingActionButton(
@@ -174,7 +225,7 @@ class _EvangelioState extends State<Evangelio> {
                 },
                 child: const Icon(CupertinoIcons.textformat),
               ),
-            )
+            )*/
           ],
         );
       },
@@ -189,6 +240,7 @@ class _EvangelioState extends State<Evangelio> {
         backgroundColor: Colors.white,
         context: context,
         builder: (_) => sizeButtomSheet(
+              currentFontSize: fontSizeN,
               onFontSizeChanged: (nuevoValor) {
                 setState(() {
                   fontSizeN = nuevoValor;

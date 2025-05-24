@@ -1,6 +1,6 @@
 class EvangelioData {
-  final String lecturaDelDia;
-  final String santoEvangelio;
+  String lecturaDelDia;
+  String santoEvangelio;
   final String reflexion;
 
   EvangelioData({

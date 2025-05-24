@@ -7,13 +7,14 @@ import 'package:mi_app_oraciones/screens/config.dart';
 import 'package:mi_app_oraciones/screens/evangelio.dart';
 import 'package:mi_app_oraciones/screens/eventos.dart';
 import 'package:mi_app_oraciones/screens/home.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 
 void main() async {
   // Asegura que todo esté inicializado antes de que comience la aplicación
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting(
       'es', null); // Inicializa la localización para español
-
+  await PreferencesViewModel().init();
   runApp(const MyApp());
 }
 
@@ -28,7 +29,7 @@ class _MyAppState extends State<MyApp> {
   int pagindex = 0;
 
   List<Widget> _pags = [Home(), Evangelio(), Eventos(), Config()];
-  List<String> titulos = ['Oraciones', 'Evangelio', 'Eventos', 'Configuracion'];
+  List<String> titulos = ['Oraciones', 'Evangelio', 'Eventos', 'Configuración'];
 
   @override
   Widget build(BuildContext context) {
@@ -59,9 +60,12 @@ class _MyAppState extends State<MyApp> {
               });
             },
             currentIndex: pagindex,
+            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
+            unselectedLabelStyle:
+                const TextStyle(fontWeight: FontWeight.normal),
             items: [
-              BottomNavigationBarItem(
-                  icon: Icon(CupertinoIcons.book_fill), label: "oraciones"),
+              const BottomNavigationBarItem(
+                  icon: Icon(CupertinoIcons.book_fill), label: "Oraciones"),
               BottomNavigationBarItem(
                   icon: Image.asset(
                     'assets/icons/bible_unselected.png',
@@ -77,7 +81,8 @@ class _MyAppState extends State<MyApp> {
               BottomNavigationBarItem(
                   icon: Icon(CupertinoIcons.calendar_today), label: "Eventos"),
               BottomNavigationBarItem(
-                  icon: Icon(CupertinoIcons.gear_alt_fill), label: "Perfil")
+                  icon: Icon(CupertinoIcons.gear_alt_fill),
+                  label: "Configuración")
             ]),
       ),
     );

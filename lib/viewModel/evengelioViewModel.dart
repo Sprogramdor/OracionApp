@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:mi_app_oraciones/screens/evangelio.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert'; // Para UTF-8
 
 import 'package:xml/xml.dart';
@@ -142,5 +145,34 @@ class EvengalioviewModel {
       'Dec': 12,
     };
     return meses[mes] ?? 0;
+  }
+
+  Future<void> inicializarEvangelio() async {
+    final prefs = PreferencesViewModel();
+    final String today = DateTime.now().toIso8601String().substring(0, 10);
+    final savedFecha = prefs.obtenerPreferencia('fechaSave');
+    final evengaliosaved = prefs.obtenerPreferencia('data_evangelio');
+    final lecturasaved = prefs.obtenerPreferencia('data_lectura');
+
+    if (savedFecha == today && evengaliosaved != null && lecturasaved != null) {
+      print('Entre a la verficacion y cargar de objeto');
+      print(lecturasaved.length);
+      // Cargar local
+      evangelio = EvangelioData(
+          lecturaDelDia: lecturasaved,
+          santoEvangelio: evengaliosaved,
+          reflexion: 'reflexion');
+
+      isLoading = false;
+      //evangelio = Evangelio.fromJson(jsonData);
+    } else {
+      print('llamnado a la web uwu');
+      // Llamar a la web
+      await fetchEvangelioDelDia();
+      // Y guardar lo nuevo
+      prefs.guardarPreferencia('fechaSave', today);
+      prefs.guardarPreferencia('data_evangelio', evangelio!.santoEvangelio);
+      prefs.guardarPreferencia('data_lectura', evangelio!.lecturaDelDia);
+    }
   }
 }
