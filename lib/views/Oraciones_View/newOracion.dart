@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/widget/formatoButton.dart';
-import 'package:rich_editor/rich_editor.dart';
+
+import 'package:custom_rich_editor/rich_editor.dart';
 
 class Neworacion extends StatefulWidget {
   const Neworacion({super.key});

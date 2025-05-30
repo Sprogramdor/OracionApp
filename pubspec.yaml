@@ -41,7 +41,8 @@ dependencies:
   intl: ^0.20.2
   html_unescape: ^2.0.0
   shared_preferences: ^2.5.3
-  rich_editor: ^0.1.1
+  custom_rich_editor:
+    path: lib/custom_rich_editor
    
    
    
