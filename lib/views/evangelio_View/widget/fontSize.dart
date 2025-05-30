@@ -72,13 +72,19 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                   leading: selectF == 10
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
-                  title: const Text("Pequeño"),
+                  title: Text(
+                    "Pequeño",
+                    style: TextStyle(
+                        fontWeight: selectF == 10 ? FontWeight.bold : null),
+                  ),
                   selected: selectF == 10,
                   onTap: () => seleccionar(10),
                   selectedColor: AppColors.primaryColor,
                 ),
                 ListTile(
-                  title: const Text("Normal"),
+                  title: Text("Normal",
+                      style: TextStyle(
+                          fontWeight: selectF == 18 ? FontWeight.bold : null)),
                   onTap: () => seleccionar(18),
                   selected: selectF == 18,
                   selectedColor: AppColors.primaryColor,
@@ -88,7 +94,9 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                   //selectedTileColor: Colors.blueAccent,
                 ),
                 ListTile(
-                  title: const Text("Grande"),
+                  title: Text("Grande",
+                      style: TextStyle(
+                          fontWeight: selectF == 22 ? FontWeight.bold : null)),
                   onTap: () => seleccionar(22),
                   selectedColor: AppColors.primaryColor,
                   selected: selectF == 22,
@@ -97,7 +105,9 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                       : null,
                 ),
                 ListTile(
-                  title: const Text("Muy grande"),
+                  title: Text("Muy grande",
+                      style: TextStyle(
+                          fontWeight: selectF == 26 ? FontWeight.bold : null)),
                   onTap: () => seleccionar(26),
                   selected: selectF == 26,
                   selectedColor: AppColors.primaryColor,
