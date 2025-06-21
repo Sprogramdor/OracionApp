@@ -9,8 +9,11 @@ class HtmlText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: HtmlWidget(html),
+      child: HtmlWidget(
+        html,
+      ),
       height: 40.0,
+      padding: EdgeInsets.all(5.0),
     );
   }
 }

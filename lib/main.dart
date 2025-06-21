@@ -15,6 +15,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting(
       'es', null); // Inicializa la localización para español
+
   await PreferencesViewModel().init();
   runApp(const MyApp());
 }

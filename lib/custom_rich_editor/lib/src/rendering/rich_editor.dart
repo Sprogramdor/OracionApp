@@ -16,14 +16,16 @@ class RichEditor extends StatefulWidget {
   final RichEditorOptions? editorOptions;
   final Function(File image)? getImageUrl;
   final Function(File video)? getVideoUrl;
+  final Function(String)? onTextChange;
 
-  RichEditor({
-    Key? key,
-    this.value,
-    this.editorOptions,
-    this.getImageUrl,
-    this.getVideoUrl,
-  }) : super(key: key);
+  RichEditor(
+      {Key? key,
+      this.value,
+      this.editorOptions,
+      this.getImageUrl,
+      this.getVideoUrl,
+      this.onTextChange})
+      : super(key: key);
 
   @override
   RichEditorState createState() => RichEditorState();
@@ -151,13 +153,11 @@ class RichEditorState extends State<RichEditor> {
   _setInitialValues() async {
     if (widget.value != null) await javascriptExecutor.setHtml(widget.value!);
     if (widget.editorOptions!.padding != null)
-      await javascriptExecutor.setPadding(widget.editorOptions!.padding!);
+      await javascriptExecutor.setPadding(EdgeInsets.all(10.0));
     if (widget.editorOptions!.backgroundColor != null)
-      await javascriptExecutor
-          .setBackgroundColor(widget.editorOptions!.backgroundColor!);
+      await javascriptExecutor.setBackgroundColor(Colors.white);
     if (widget.editorOptions!.baseTextColor != null)
-      await javascriptExecutor
-          .setBaseTextColor(widget.editorOptions!.baseTextColor!);
+      await javascriptExecutor.setBaseTextColor(Colors.black);
     if (widget.editorOptions!.placeholder != null)
       await javascriptExecutor
           .setPlaceholder(widget.editorOptions!.placeholder!);

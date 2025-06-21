@@ -101,7 +101,7 @@ class EditorToolBar extends StatelessWidget {
                   },
                 ),
 
-                TabButton(
+                /*TabButton(
                   tooltip: 'Increase Indent',
                   icon: Icons.format_indent_increase,
                   onTap: () async {
@@ -156,7 +156,7 @@ class EditorToolBar extends StatelessWidget {
                   onTap: () async {
                     await javascriptExecutor.insertNumberedList();
                   },
-                ),
+                ),*/
               ],
             ),
           ),
