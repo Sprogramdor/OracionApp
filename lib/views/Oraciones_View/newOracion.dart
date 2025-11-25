@@ -1,12 +1,23 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 //import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 import 'package:mi_app_oraciones/utils/colors.dart';
-import 'package:mi_app_oraciones/views/Oraciones_View/widget/formatoButton.dart';
+import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+
+import 'package:provider/provider.dart';
+
+import '../../models/oracion.dart';
 
 class Neworacion extends StatefulWidget {
-  const Neworacion({super.key});
+  final Oracion? or;
+  final bool edit;
+  const Neworacion({super.key, this.or, required this.edit});
 
   @override
   State<Neworacion> createState() => _NeworacionState();
@@ -20,34 +31,19 @@ class _NeworacionState extends State<Neworacion> {
 
   final ScrollController _editorScrollController = ScrollController();
 
-  final _formKey = GlobalKey<FormState>();
-
-  bool _isEditorVisible = true;
-
   final TextEditingController _tituloCtrl = TextEditingController();
   final TextEditingController _enlaceCtrl = TextEditingController();
-  final TextEditingController _oracionCtrl = TextEditingController();
-
-  bool _isEditorLoaded = false;
 
   bool botonActivo = false;
   bool _hasContent = false;
+  bool titulocontent = false;
 
   final FocusNode _focusNode1 = FocusNode();
   final FocusNode _focusNode2 = FocusNode();
 
   final FocusScopeNode _focusScopeNode = FocusScopeNode();
 
-  // final quill.QuillController _qcontroller = quill.QuillController.basic();
-
-  // final quill.QuillController _qcontroller = quill.QuillController.basic();
-
-  void _actualizarEstado() {
-    setState(() {
-      botonActivo = _tituloCtrl.text.trim().isNotEmpty ||
-          _oracionCtrl.text.trim().isNotEmpty;
-    });
-  }
+  Oracionviewmodel orw = Oracionviewmodel();
 
   @override
   void dispose() {
@@ -59,14 +55,6 @@ class _NeworacionState extends State<Neworacion> {
   @override
   void initState() {
     super.initState();
-//_controller.document= Document.fromJson(kQuillDefaultSample);
-
-    Future.delayed(Duration(milliseconds: 800), () {
-      setState(() {
-        //_isEditorVisible = true;
-        _isEditorLoaded = true;
-      });
-    });
 
     _controller.addListener(() {
       final plainText = _controller.document.toPlainText().trim();
@@ -79,6 +67,21 @@ class _NeworacionState extends State<Neworacion> {
       }
     });
 
+    _tituloCtrl.addListener(() {
+      // Evita setState innecesarios
+      if ((_tituloCtrl.text.trim().isNotEmpty) != titulocontent) {
+        setState(() {
+          titulocontent = _tituloCtrl.text.trim().isNotEmpty;
+        });
+      }
+    });
+
+    /// /------------------------------------- Para Editar Oracion -------------------------------
+    if (widget.or != null) {
+      _controller.document = Document.fromJson(widget.or!.contenido);
+      _tituloCtrl.text = widget.or!.titulo;
+    }
+
     _editorFocusNode.addListener(() {
       setState(() {
         _editorHasFocus = _editorFocusNode.hasFocus;
@@ -86,226 +89,272 @@ class _NeworacionState extends State<Neworacion> {
     });
   }
 
-  void _guardarOracion() {
-    // Aquí puedes guardar en Firebase o donde desees
+//-------------------------------------------------------------------------------------------
+
+  void _guardarOracion() async {
+    bool bandera = widget.edit ?? false;
+
+    final provedor = context.read<OracionProvider>();
+    String euid = widget.or?.uid ?? '';
+
+    Oracion or2 = Oracion(
+        uid: euid,
+        load: false,
+        titulo: _tituloCtrl.text,
+        contenido: _controller.document.toDelta().toJson());
+
+    bool res =
+        await provedor.addOracion(or2, _controller.document.toDelta(), bandera);
+
+    await Future.delayed(Duration(seconds: 2));
+    context.loaderOverlay.hide();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(res ? "✅ Oración guardada" : "❌ Error al guardar"),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+
+//----------- Enviandooooo --------------
+    Navigator.pop(context, or2);
+  }
+
+  void confirm() {
+    context.loaderOverlay.show();
+    _guardarOracion();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
-          surfaceTintColor: AppColors.backgroundColor,
+    return LoaderOverlay(
+        overlayColor: const Color.fromARGB(193, 29, 20, 1),
+        overlayWidgetBuilder: (progress) {
+          return Center(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LoadingAnimationWidget.hexagonDots(
+                    color: const Color.fromARGB(255, 255, 255, 255), size: 55),
+                const SizedBox(
+                  height: 8,
+                ),
+                const Text(
+                  'Guardando Oración',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color.fromARGB(255, 255, 255, 255),
+                      fontSize: 20),
+                )
+              ],
+            ),
+          );
+        },
+        child: Scaffold(
           backgroundColor: AppColors.backgroundColor,
-          title: Text(
-            'Nueva Oración',
-            style: TextStyle(
-                fontSize: 26, color: Colors.black, fontWeight: FontWeight.bold),
-          ),
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back_ios_new),
-            tooltip: 'Salir',
-            onPressed: () {
-              setState(() {
-                _isEditorVisible = false;
-              });
-              Future.delayed(Duration(milliseconds: 50), () {
-                Navigator.pop(context);
-              });
-            },
-          )),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(16.0),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: FocusScope(
-                    node: _focusScopeNode,
-                    child: IntrinsicHeight(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          TextField(
-                            focusNode: _focusNode1,
-                            controller: _tituloCtrl,
-                            onChanged: (_) => _actualizarEstado(),
-                            decoration: InputDecoration(
-                                labelText: 'Nombre de la Oración',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: AppColors
-                                        .primaryColor, // Aquí el color que quieras
-                                    width: 2.0,
-                                  ),
-                                )),
-                          ),
-                          const SizedBox(height: 12),
-                          TextField(
-                            focusNode: _focusNode2,
-                            controller: _enlaceCtrl,
-                            onChanged: (_) => _actualizarEstado(),
-                            decoration: InputDecoration(
-                              labelText: 'Enlace web (Opcional)',
-                              hintText:
-                                  'Sitio web o enlace donde encontraste la oración',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12), const Divider(),
-                          QuillSimpleToolbar(
-                            controller: _controller,
-                            configurations:
-                                const QuillSimpleToolbarConfigurations(
-                                    headerStyleType: HeaderStyleType.buttons,
-                                    dialogTheme: const QuillDialogTheme(
-                                        dialogBackgroundColor: Colors.red,
-                                        buttonStyle: ButtonStyle(
-                                            backgroundColor:
-                                                WidgetStatePropertyAll(
-                                                    Colors.amber))),
-                                    buttonOptions:
-                                        QuillSimpleToolbarButtonOptions(
-                                      selectHeaderStyleButtons:
-                                          const QuillToolbarSelectHeaderStyleButtonsOptions(
-                                              iconTheme: QuillIconTheme(
-                                                  iconButtonSelectedData: IconButtonData(
-                                                      style: ButtonStyle(
-                                                          foregroundColor:
-                                                              WidgetStatePropertyAll(
-                                                                  Colors.white),
-                                                          iconColor:
-                                                              WidgetStatePropertyAll(
-                                                                  Colors.white),
-                                                          backgroundColor:
-                                                              WidgetStatePropertyAll(
-                                                                  AppColors
-                                                                      .primaryColor))))),
-                                      selectHeaderStyleDropdownButton:
-                                          QuillToolbarSelectHeaderStyleDropdownButtonOptions(
-                                              iconTheme: const QuillIconTheme(
-                                                  iconButtonSelectedData: IconButtonData(
-                                                      style: ButtonStyle(
-                                                          surfaceTintColor:
-                                                              WidgetStatePropertyAll(
-                                                                  Colors.white),
-                                                          backgroundColor:
-                                                              WidgetStatePropertyAll(
-                                                                  Colors
-                                                                      .yellow)),
-                                                      color: Colors.red))),
-                                      bold:
-                                          const QuillToolbarToggleStyleButtonOptions(
-                                              // tooltip: "Negroo",
-                                              iconTheme: QuillIconTheme(
-                                                  iconButtonSelectedData:
-                                                      IconButtonData(
-                                        style: ButtonStyle(
-                                            backgroundColor:
-                                                WidgetStatePropertyAll(
-                                                    AppColors.primaryColor)),
-                                      ))),
-                                      italic:
-                                          const QuillToolbarToggleStyleButtonOptions(
-                                              // tooltip: "Negroo",
-                                              iconTheme: QuillIconTheme(
-                                                  iconButtonSelectedData:
-                                                      IconButtonData(
-                                        style: ButtonStyle(
-                                            backgroundColor:
-                                                WidgetStatePropertyAll(
-                                                    AppColors.primaryColor)),
-                                      ))),
-                                      underLine:
-                                          const QuillToolbarToggleStyleButtonOptions(
-                                              // tooltip: "Negroo",
-                                              iconTheme: QuillIconTheme(
-                                                  iconButtonSelectedData:
-                                                      IconButtonData(
-                                        style: ButtonStyle(
-                                            backgroundColor:
-                                                WidgetStatePropertyAll(
-                                                    AppColors.primaryColor)),
-                                      ))),
-                                    ),
-                                    showCenterAlignment: false,
-                                    showBackgroundColorButton: false,
-                                    showFontFamily: false,
-                                    showCodeBlock: false,
-                                    showSubscript: false,
-                                    showSuperscript: false,
-                                    showInlineCode: false,
-                                    showSearchButton: false,
-                                    showLeftAlignment: false,
-                                    showStrikeThrough: false,
-                                    showQuote: false,
-                                    showLink: false,
-                                    showIndent: false,
-                                    showColorButton: false,
-                                    showListNumbers: false,
-                                    showListCheck: false,
-                                    showListBullets: false,
-                                    showFontSize: false,
-                                    showClipboardPaste: false,
-                                    decoration:
-                                        const BoxDecoration(color: Colors.red)),
-                          ),
-                          // Editor o cargador
-                          Expanded(
-                            child: Container(
-                                height: 100,
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 2.0,
-                                    color: _editorHasFocus
-                                        ? AppColors.primaryColor
-                                        : Colors.grey,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: //Text('')
-                                    QuillEditor(
-                                  focusNode: _editorFocusNode,
-                                  scrollController: _editorScrollController,
-                                  controller: _controller,
-                                  configurations: QuillEditorConfigurations(
-                                    maxHeight: 90,
-                                  ),
-                                )),
-                          ),
-
-                          const SizedBox(height: 20),
-
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue[700],
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              padding: EdgeInsets.symmetric(vertical: 16),
-                            ),
-                            onPressed: _hasContent ? _guardarOracion : null,
-                            child: Text(
-                              'Guardar Oración',
-                              style: TextStyle(color: Colors.white),
-                            ),
-                          ),
-                        ],
-                      ),
-                    )),
+          appBar: AppBar(
+              surfaceTintColor: AppColors.backgroundColor,
+              backgroundColor: AppColors.backgroundColor,
+              title: Text(
+                widget.edit ? 'Editar Oración' : 'Nueva Oración',
+                style: const TextStyle(
+                    fontSize: 26,
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold),
               ),
-            );
-          },
-        ),
-      ),
-    );
+              leading: IconButton(
+                icon: Icon(Icons.arrow_back_ios_new),
+                tooltip: 'Salir',
+                onPressed: () {
+                  Future.delayed(Duration(milliseconds: 50), () {
+                    Navigator.pop(context);
+                  });
+                },
+              )),
+          body: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.all(16.0),
+                  child: ConstrainedBox(
+                    constraints:
+                        BoxConstraints(minHeight: constraints.maxHeight),
+                    child: FocusScope(
+                        node: _focusScopeNode,
+                        child: IntrinsicHeight(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              TextField(
+                                focusNode: _focusNode1,
+                                controller: _tituloCtrl,
+                                //onChanged: (_) => _actualizarEstado(),
+                                decoration: InputDecoration(
+                                    labelText: 'Nombre de la Oración',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(
+                                        color: AppColors
+                                            .primaryColor, // Aquí el color que quieras
+                                        width: 2.0,
+                                      ),
+                                    )),
+                              ),
+                              const SizedBox(height: 12),
+                              /*  TextField(
+                                focusNode: _focusNode2,
+                                controller: _enlaceCtrl,
+                                //onChanged: (_) => _actualizarEstado(),
+                                decoration: InputDecoration(
+                                  labelText: 'Enlace web (Opcional)',
+                                  hintText:
+                                      'Sitio web o enlace donde encontraste la oración',
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                              ),*/
+                              const SizedBox(height: 12), const Divider(),
+                              QuillSimpleToolbar(
+                                controller: _controller,
+                                configurations:
+                                    const QuillSimpleToolbarConfigurations(
+                                  headerStyleType: HeaderStyleType.buttons,
+                                  dialogTheme: QuillDialogTheme(
+                                      dialogBackgroundColor: Colors.red,
+                                      buttonStyle: ButtonStyle(
+                                          backgroundColor:
+                                              WidgetStatePropertyAll(
+                                                  Colors.amber))),
+                                  buttonOptions:
+                                      QuillSimpleToolbarButtonOptions(
+                                    selectHeaderStyleButtons:
+                                        QuillToolbarSelectHeaderStyleButtonsOptions(
+                                            iconTheme: QuillIconTheme(
+                                                iconButtonSelectedData: IconButtonData(
+                                                    style: ButtonStyle(
+                                                        backgroundColor:
+                                                            WidgetStatePropertyAll(
+                                                                Color.fromARGB(
+                                                                    255,
+                                                                    240,
+                                                                    203,
+                                                                    122)))))),
+                                    bold: QuillToolbarToggleStyleButtonOptions(
+
+                                        // tooltip: "Negroo",
+                                        iconTheme: QuillIconTheme(
+                                            iconButtonSelectedData:
+                                                IconButtonData(
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              WidgetStatePropertyAll(
+                                                  AppColors.primaryColor)),
+                                    ))),
+                                    italic:
+                                        QuillToolbarToggleStyleButtonOptions(
+                                            // tooltip: "Negroo",
+                                            iconTheme: QuillIconTheme(
+                                                iconButtonSelectedData:
+                                                    IconButtonData(
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              WidgetStatePropertyAll(
+                                                  AppColors.primaryColor)),
+                                    ))),
+                                    underLine:
+                                        QuillToolbarToggleStyleButtonOptions(
+                                            // tooltip: "Negroo",
+                                            iconTheme: QuillIconTheme(
+                                                iconButtonSelectedData:
+                                                    IconButtonData(
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              WidgetStatePropertyAll(
+                                                  AppColors.primaryColor)),
+                                    ))),
+                                  ),
+                                  showClipboardCopy: false,
+                                  showClipboardCut: false,
+                                  showCenterAlignment: false,
+                                  showBackgroundColorButton: false,
+                                  showFontFamily: false,
+                                  showCodeBlock: false,
+                                  showSubscript: false,
+                                  showSuperscript: false,
+                                  showInlineCode: false,
+                                  showSearchButton: false,
+                                  showLeftAlignment: false,
+                                  showStrikeThrough: false,
+                                  showQuote: false,
+                                  showLink: false,
+                                  showIndent: false,
+                                  showColorButton: false,
+                                  showListNumbers: false,
+                                  showListCheck: false,
+                                  showListBullets: false,
+                                  showFontSize: false,
+                                  showClipboardPaste: false,
+                                ),
+                              ),
+                              // Editor o cargador
+                              Expanded(
+                                child: Container(
+                                    height: 100,
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        width: 2.0,
+                                        color: _editorHasFocus
+                                            ? AppColors.primaryColor
+                                            : Colors.grey,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: //Text('')
+                                        QuillEditor(
+                                      focusNode: _editorFocusNode,
+                                      scrollController: _editorScrollController,
+                                      controller: _controller,
+                                      configurations: QuillEditorConfigurations(
+                                        maxHeight: 90,
+                                      ),
+                                    )),
+                              ),
+
+                              const SizedBox(height: 20),
+
+                              ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.primaryColor,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                ),
+                                onPressed: (_hasContent && titulocontent)
+                                    ? confirm
+                                    : null,
+                                child: Text(
+                                  'Guardar Oración',
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
+                  ),
+                );
+              },
+            ),
+          ),
+        ));
   }
 }

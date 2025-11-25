@@ -1,10 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/evengelioViewModel.dart';
 import 'package:html_unescape/html_unescape.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
+import 'package:provider/provider.dart';
 
 import '../views/evangelio_View/widget/fontSize.dart';
 
@@ -19,7 +21,9 @@ class _EvangelioState extends State<Evangelio> {
   final viewModel = EvengalioviewModel();
 
   late Future<void> _future;
-  double fontSizeN = 18; //
+  double fontSizeN = 16.0; //
+  double mediaQ = 1.2;
+
   final now = DateTime.now();
   final pref = PreferencesViewModel();
   String fguardada = '';
@@ -29,7 +33,7 @@ class _EvangelioState extends State<Evangelio> {
   void initState() {
     super.initState();
 
-    fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
+    fontSizeN = pref.obtenerPreferencia('FontSize') ?? 1.2;
 
     fguardada = pref.obtenerPreferencia('fechaSave') ?? 'sin fecha';
     String today = DateTime.now().toIso8601String().substring(0, 10);
@@ -51,6 +55,8 @@ class _EvangelioState extends State<Evangelio> {
   @override
   Widget build(BuildContext context) {
     final unescape = HtmlUnescape();
+
+    final fuente = context.watch<FuenteProvider>();
 
     String cleanHtml(String htmlText) {
       String sinEtiquetas = htmlText
@@ -104,7 +110,7 @@ class _EvangelioState extends State<Evangelio> {
 
         final data = viewModel.evangelio!;
         final ahora = DateTime.now();
-        final formatter = DateFormat('d \'de\' MMMM \'de\' y', 'es_ES');
+        final formatter = DateFormat('d \'de\' MMMM \'del\' y', 'es_ES');
         final fechaFormateada = formatter.format(ahora);
 
         return Stack(
@@ -125,32 +131,8 @@ class _EvangelioState extends State<Evangelio> {
                         Text(
                           "Hoy $fechaFormateada",
                           style: const TextStyle(
-                              fontSize: 20, fontWeight: FontWeight.bold),
+                              fontSize: 22, fontWeight: FontWeight.bold),
                         ),
-                        Container(
-                          margin: const EdgeInsets.only(left: 66),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryColor, // Color de fondo
-                            borderRadius:
-                                BorderRadius.circular(13), // Bordes redondeados
-                            boxShadow: const [
-                              BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 4,
-                                offset: Offset(0, 2),
-                              )
-                            ],
-                          ),
-                          child: IconButton(
-                              color: Colors.white,
-                              onPressed: () {
-                                _mostrarSelectorDeFuente(context);
-                              },
-                              icon: const Icon(
-                                CupertinoIcons.textformat_size,
-                                color: Colors.white,
-                              )),
-                        )
                       ],
                     ),
                   ),
@@ -170,40 +152,54 @@ class _EvangelioState extends State<Evangelio> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
-                                'Lectura del Día',
-                                style: TextStyle(
-                                    fontSize: 26, fontWeight: FontWeight.bold),
-                              ),
-                              SizedBox(width: 30),
-                              Image.asset('assets/book6.png',
-                                  width: 35, height: 32),
-                            ],
-                          ),
-                          const SizedBox(height: 15),
-                          Text(
-                            cleanHtml(data.lecturaDelDia),
-                            style: TextStyle(fontSize: fontSizeN),
-                          ),
-                          const SizedBox(height: 50),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Text(
-                                'Evangelio del Día',
-                                style: TextStyle(
-                                    fontSize: 26, fontWeight: FontWeight.bold),
-                              ),
+                              MediaQuery(
+                                  data: MediaQuery.of(context).copyWith(
+                                      textScaler: TextScaler.linear(mediaQ)),
+                                  child: Text(
+                                    'Lectura del Día',
+                                    style: TextStyle(
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.bold),
+                                  )),
                               const SizedBox(width: 30),
                               Image.asset('assets/book6.png',
                                   width: 35, height: 32),
                             ],
                           ),
                           const SizedBox(height: 15),
-                          Text(
-                            cleanHtml(data.santoEvangelio),
-                            style: TextStyle(fontSize: fontSizeN),
+                          MediaQuery(
+                              data: MediaQuery.of(context).copyWith(
+                                  textScaler: TextScaler.linear(mediaQ)),
+                              child: Text(
+                                cleanHtml(data.lecturaDelDia),
+                                style: TextStyle(fontSize: fuente.fontSize),
+                              )),
+                          const SizedBox(height: 50),
+                          Visibility(
+                            visible: data.santoEvangelio.isNotEmpty,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Text(
+                                  'Evangelio del Día',
+                                  style: TextStyle(
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(width: 30),
+                                Image.asset('assets/book6.png',
+                                    width: 35, height: 32),
+                              ],
+                            ),
                           ),
+                          const SizedBox(height: 15),
+                          MediaQuery(
+                              data: MediaQuery.of(context).copyWith(
+                                  textScaler: TextScaler.linear(mediaQ)),
+                              child: Text(
+                                cleanHtml(data.santoEvangelio),
+                                style: TextStyle(fontSize: fuente.fontSize),
+                              )),
                         ],
                       ),
                     ),
@@ -211,28 +207,13 @@ class _EvangelioState extends State<Evangelio> {
                 ],
               ),
             ),
-
-            // BOTÓN flotante en esquina inferior derecha
-            /* Positioned(
-              bottom: 20,
-              right: 20,
-              child: FloatingActionButton(
-                backgroundColor: const Color.fromARGB(255, 134, 66, 2),
-                foregroundColor: Colors.white,
-                heroTag: 'botonFuente',
-                onPressed: () {
-                  _mostrarSelectorDeFuente(context);
-                },
-                child: const Icon(CupertinoIcons.textformat),
-              ),
-            )*/
           ],
         );
       },
     );
   }
 
-  void _mostrarSelectorDeFuente(BuildContext context) {
+  /* void _mostrarSelectorDeFuente(BuildContext context) {
     showModalBottomSheet(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
@@ -244,8 +225,28 @@ class _EvangelioState extends State<Evangelio> {
               onFontSizeChanged: (nuevoValor) {
                 setState(() {
                   fontSizeN = nuevoValor;
+                  // mediaQ = (mediaQ + 0.1);
+                  switch (nuevoValor) {
+                    case 10:
+                      mediaQ = 0.9;
+                      break;
+
+                    case 16:
+                      mediaQ = 1.2;
+                      break;
+                    case 22:
+                      mediaQ = 1.6;
+                      break;
+
+                    case 26:
+                      mediaQ = 1.8;
+                      break;
+                    default:
+                      mediaQ = 1.2;
+                    // código si no coincide ningún caso
+                  }
                 });
               },
             ));
-  }
+  }*/
 }

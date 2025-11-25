@@ -1,0 +1,63 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class Funciones {
+  Future<void> verificarVersionYActualizar(Oracionviewmodel orvm) async {
+    final prefs = await SharedPreferences.getInstance();
+    final Oracionviewmodel orvm = Oracionviewmodel();
+    const urlVersion =
+        "https://raw.githubusercontent.com/Sprogramdor/oraciones_data/refs/heads/main/version.json";
+
+    try {
+      final resp = await http.get(Uri.parse(urlVersion));
+      print("HTTP status: ${resp.statusCode}");
+      print("Body: ${resp.body}");
+
+      if (resp.statusCode == 200) {
+        final data = jsonDecode(resp.body);
+
+        // 🔹 Leer versiones remotas
+        final oracionesRemota = data["oraciones_version"] ?? 0;
+        final eventosRemota = data["eventos_version"] ?? 0;
+        final santosRemota = data["santos_version"] ?? 0;
+
+        // 🔹 Leer versiones locales
+        final oracionesLocal = prefs.getInt("oraciones_version") ?? 0;
+        final eventosLocal = prefs.getInt("eventos_version") ?? 0;
+        final santosLocal = prefs.getInt("santos_version") ?? 0;
+
+        print("LOCAL -> O:$oracionesLocal  E:$eventosLocal  S:$santosLocal");
+        print(
+            "REMOTO -> O:$oracionesRemota  E:$eventosRemota  S:$santosRemota");
+
+        // 🔄 Verificar cambios por separado
+
+        if (oracionesRemota != oracionesLocal) {
+          print("🔄 Actualizar ORACIONES");
+          await orvm.descargarOraciones(oracionesRemota);
+          // await prefs.setInt("oraciones_version", oracionesRemota);
+        }
+
+        if (eventosRemota != eventosLocal) {
+          print("🔄 Actualizar EVENTOS");
+          // await descargarEventos();
+          await prefs.setInt("eventos_version", eventosRemota);
+        }
+
+        if (santosRemota != santosLocal) {
+          print("🔄 Actualizar SANTOS");
+          // await descargarSantos();
+          await prefs.setInt("santos_version", santosRemota);
+        }
+      } else {
+        print("❌ Error descargando version.json");
+      }
+    } catch (e) {
+      print("⚠️ Error verificando versión: $e");
+    }
+  }
+}

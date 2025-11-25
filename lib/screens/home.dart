@@ -1,6 +1,15 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+import 'package:mi_app_oraciones/views/Oraciones_View/widget/cardOracion.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
+
+import '../models/oracion.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -11,10 +20,70 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   int opcionSeleccionada = 0;
+  final viewModel = Oracionviewmodel();
+  late TextEditingController controller;
+
+  List<Oracion> oraciones = [];
+  String terminoBusqueda = '';
+
+  bool isLoading = true;
+
+  late FocusNode focusNode;
+  bool tieneFocus = false;
+
+  @override
+  void initState() {
+    super.initState();
+    focusNode = FocusNode();
+    controller = TextEditingController();
+    //borrarTodasLasOraciones();
+    focusNode.addListener(() {
+      setState(() {
+        tieneFocus = focusNode.hasFocus;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    focusNode.dispose();
+    controller.dispose();
+
+    super.dispose();
+  }
+
+  Future<void> borrarTodasLasOraciones() async {
+    final dir = await getApplicationDocumentsDirectory();
+    final carpeta = Directory('${dir.path}/oraciones');
+
+    if (await carpeta.exists()) {
+      final archivos = carpeta.listSync();
+
+      for (var f in archivos) {
+        if (f.path.endsWith(".json")) {
+          await File(f.path).delete();
+        }
+      }
+
+      print("Todas las oraciones fueron eliminadas.");
+    } else {
+      print("La carpeta no existe.");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    final provedor = context.watch<OracionProvider>();
+
+    return /*GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () {
+          FocusScope.of(context).unfocus();*/
+        /*Provider.of<OracionProvider>(context, listen: false).setQuery('');
+          controller.clear();
+        },
+        child:*/
+        Stack(
       children: [
         // Contenido principal
         Column(
@@ -24,9 +93,15 @@ class _HomeState extends State<Home> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 25.5),
               child: TextField(
+                controller: controller,
+                focusNode: focusNode,
                 decoration: InputDecoration(
                   hintText: 'Buscar por nombre de oración',
                   prefixIcon: Icon(Icons.search),
+                  filled: true,
+                  fillColor: tieneFocus
+                      ? const Color.fromARGB(255, 255, 255, 255)
+                      : Color.fromARGB(255, 241, 242, 244), // color de fondo
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -38,10 +113,26 @@ class _HomeState extends State<Home> {
                       width: 2.0,
                     ),
                   ),
+                  suffixIcon: controller.text.isNotEmpty
+                      ? IconButton(
+                          icon: Icon(Icons.close),
+                          onPressed: () {
+                            controller.clear(); // limpiar texto
+                            FocusScope.of(context).unfocus(); // quitar focus
+                            Provider.of<OracionProvider>(context, listen: false)
+                                .setQuery(''); // limpiar filtro
+                            setState(() {}); // refrescar para ocultar la X
+                          },
+                        )
+                      : null,
                 ),
                 onChanged: (value) {
+                  Provider.of<OracionProvider>(context, listen: false)
+                      .setQuery(value);
+                  Provider.of<OracionProvider>(context, listen: false)
+                      .setFiltro(0);
                   setState(() {
-                    // terminoBusqueda = value;
+                    opcionSeleccionada = 0;
                   });
                 },
               ),
@@ -56,7 +147,7 @@ class _HomeState extends State<Home> {
                         false, // <-- aquí le dices que no muestre el check
                     avatar: null,
                     selectedColor: Color.fromARGB(255, 187, 113, 17),
-                    backgroundColor: Colors.white,
+                    backgroundColor: Color.fromARGB(255, 241, 242, 244),
                     label: Text(
                       "Todas las Oraciones",
                       style: TextStyle(
@@ -69,6 +160,9 @@ class _HomeState extends State<Home> {
                     onSelected: (bool selected) {
                       setState(() {
                         opcionSeleccionada = 0;
+                        Provider.of<OracionProvider>(context, listen: false)
+                            .setFiltro(0);
+                        // _filtrarOraciones2();
                       });
                     },
                   ),
@@ -77,7 +171,7 @@ class _HomeState extends State<Home> {
                     showCheckmark:
                         false, // <-- aquí le dices que no muestre el check
                     selectedColor: Color.fromARGB(255, 187, 113, 17),
-                    backgroundColor: Colors.white,
+                    backgroundColor: Color.fromARGB(255, 241, 242, 244),
                     label: Text(
                       "Oraciones Guardadas",
                       style: TextStyle(
@@ -91,24 +185,37 @@ class _HomeState extends State<Home> {
                       setState(() {
                         opcionSeleccionada = 1;
                       });
+                      //_filtrarOraciones2();
+                      Provider.of<OracionProvider>(context, listen: false)
+                          .setFiltro(1);
                     },
                   ),
                 ],
               ),
             ),
-            // Aquí podrías colocar la lista de oraciones filtradas
-            /*Expanded(
-                child: ListView.builder(
-                  itemCount: oracionesFiltradas.length,
-                  itemBuilder: (context, index) {
-                    final oracion = oracionesFiltradas[index];
-                    return ListTile(
-                      title: Text(oracion.titulo),
-                      subtitle: Text(oracion.url),
-                    );
-                  },
-                ),
-              )*/
+            Expanded(
+              child: provedor.oracionesFiltradas.isEmpty
+                  ? Center(
+                      child: Text(
+                        "No hay resultados.",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    )
+                  : Consumer<OracionProvider>(
+                      builder: (_, provider, __) {
+                        return ListView.builder(
+                          itemCount: provider.oracionesFiltradas.length,
+                          itemBuilder: (_, i) {
+                            final o = provider.oracionesFiltradas[i];
+                            return Cardoracion(
+                              orc: o,
+                              titulo: o.titulo,
+                            );
+                          },
+                        );
+                      },
+                    ),
+            )
           ],
         ),
 
@@ -128,6 +235,7 @@ class _HomeState extends State<Home> {
               ),
             ),
             onPressed: () {
+              // borrarTodasLasOraciones();
               // acción del botón
               Navigator.pushNamed(context, '/Noracion');
             },

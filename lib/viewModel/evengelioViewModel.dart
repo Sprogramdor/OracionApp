@@ -283,8 +283,11 @@ class EvengalioviewModel {
     final lectura = descripcionHtml.substring(0, indexEvangelio);
     final resto = descripcionHtml.substring(indexEvangelio);
 
-    // Buscar el final del patrón de reflexión (1992)</p>)
-    final regexFinReflexion = RegExp(r'\d{4}\)</p>');
+    // Buscar el final del patrón de reflexión (1992)</p>) RegExp(r'\d{4}\)</i></p>');
+
+    // (1992)</i></p>)   RegExp(r'\d{4}\)(?:<\/\w+>)*<\/p>');
+    //Etiquetas con atributos complejos --- regexFinReflexion = RegExp(r'\d{4}\)(?:<\/[^>]+>)*<\/p>');
+    final regexFinReflexion = RegExp(r'\d{4}\)(?:<\/\w+>)*<\/p>');
     final matchFin = regexFinReflexion.firstMatch(resto);
 
     if (matchFin == null) {

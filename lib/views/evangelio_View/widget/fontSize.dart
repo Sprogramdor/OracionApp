@@ -1,42 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
+import 'package:provider/provider.dart';
 
 class sizeButtomSheet extends StatefulWidget {
-  final Function(double) onFontSizeChanged;
-  final double currentFontSize;
+  //final Function(double) onFontSizeChanged;
+  final String nameFontSize;
 
-  sizeButtomSheet(
-      {super.key,
-      required this.onFontSizeChanged,
-      required this.currentFontSize});
+  sizeButtomSheet({
+    super.key,
+    required this.nameFontSize,
+  });
 
   @override
   State<sizeButtomSheet> createState() => _sizeButtomSheetState();
 }
 
 class _sizeButtomSheetState extends State<sizeButtomSheet> {
-  late double selectF;
+  // late double selectF;
   final pref = PreferencesViewModel();
   @override
   void initState() {
     super.initState();
-
-    selectF = widget.currentFontSize;
   }
 
-  void seleccionar(double v) {
-    setState(() {
-      selectF = v;
-    });
-    widget.onFontSizeChanged(v);
-    pref.guardarPreferencia('FontSize', v);
-    Navigator.pop(context);
+  void addSelect(double v, String n) {
+    pref.guardarPreferencia(n, v);
+    // Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
-    double nuevoValor = 0;
+    final fuente = context.watch<FuenteProvider>();
 
     return Material(
         shape: const RoundedRectangleBorder(
@@ -69,26 +65,37 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                 ),
                 const SizedBox(height: 10),
                 ListTile(
-                  leading: selectF == 10
+                  leading: fuente.fontSize == 12
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
                   title: Text(
                     "Pequeño",
                     style: TextStyle(
-                        fontWeight: selectF == 10 ? FontWeight.bold : null),
+                        fontWeight:
+                            fuente.fontSize == 12 ? FontWeight.bold : null),
                   ),
-                  selected: selectF == 10,
-                  onTap: () => seleccionar(10),
+                  selected: fuente.fontSize == 12,
+                  onTap: () {
+                    fuente.cambiarFuente(12);
+                    addSelect(fuente.fontSize, widget.nameFontSize);
+                    Navigator.pop(context);
+                  },
                   selectedColor: AppColors.primaryColor,
                 ),
                 ListTile(
                   title: Text("Normal",
                       style: TextStyle(
-                          fontWeight: selectF == 18 ? FontWeight.bold : null)),
-                  onTap: () => seleccionar(18),
-                  selected: selectF == 18,
+                          fontWeight:
+                              fuente.fontSize == 16 ? FontWeight.bold : null)),
+
+                  onTap: () {
+                    fuente.cambiarFuente(16);
+                    addSelect(fuente.fontSize, widget.nameFontSize);
+                    Navigator.pop(context);
+                  },
+                  selected: fuente.fontSize == 16,
                   selectedColor: AppColors.primaryColor,
-                  leading: selectF == 18
+                  leading: fuente.fontSize == 16
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
                   //selectedTileColor: Colors.blueAccent,
@@ -96,26 +103,75 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                 ListTile(
                   title: Text("Grande",
                       style: TextStyle(
-                          fontWeight: selectF == 22 ? FontWeight.bold : null)),
-                  onTap: () => seleccionar(22),
+                          fontWeight:
+                              fuente.fontSize == 22 ? FontWeight.bold : null)),
+                  onTap: () {
+                    fuente.cambiarFuente(22);
+                    addSelect(fuente.fontSize, widget.nameFontSize);
+                    Navigator.pop(context);
+                  },
                   selectedColor: AppColors.primaryColor,
-                  selected: selectF == 22,
-                  leading: selectF == 22
+                  selected: fuente.fontSize == 22,
+                  leading: fuente.fontSize == 22
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
                 ),
                 ListTile(
                   title: Text("Muy grande",
                       style: TextStyle(
-                          fontWeight: selectF == 26 ? FontWeight.bold : null)),
-                  onTap: () => seleccionar(26),
-                  selected: selectF == 26,
+                          fontWeight:
+                              fuente.fontSize == 26 ? FontWeight.bold : null)),
+                  onTap: () {
+                    fuente.cambiarFuente(26);
+                    addSelect(fuente.fontSize, widget.nameFontSize);
+                    Navigator.pop(context);
+                  },
+                  selected: fuente.fontSize == 26,
                   selectedColor: AppColors.primaryColor,
-                  leading: selectF == 26
+                  leading: fuente.fontSize == 26
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
                 ),
               ],
             )));
   }
+/*
+  @override
+  Widget build(BuildContext context) {
+    final fuente = context.read<FuenteProvider>();
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListTile(
+          title: Text("Pequeña"),
+          onTap: () {
+            fuente.cambiarFuente(10);
+            Navigator.pop(context);
+          },
+        ),
+        ListTile(
+          title: Text("Normal"),
+          onTap: () {
+            fuente.cambiarFuente(16);
+            Navigator.pop(context);
+          },
+        ),
+        ListTile(
+          title: Text("Grande"),
+          onTap: () {
+            fuente.cambiarFuente(22);
+            Navigator.pop(context);
+          },
+        ),
+        ListTile(
+          title: Text("Gigante"),
+          onTap: () {
+            fuente.cambiarFuente(26);
+            Navigator.pop(context);
+          },
+        ),
+      ],
+    );
+  }*/
 }

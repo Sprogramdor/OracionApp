@@ -1,10 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
-import 'package:mi_app_oraciones/views/oraciones_View/newOracion.dart';
-
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
+import 'package:mi_app_oraciones/screens/evangelio.dart';
+import 'package:mi_app_oraciones/utils/funciones.dart';
+import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+import 'package:mi_app_oraciones/views/evangelio_View/widget/fontSize.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/config.dart';
-import 'screens/evangelio.dart';
+
 import 'screens/eventos.dart';
 import 'screens/home.dart';
 
@@ -17,28 +21,103 @@ class Mainapp extends StatefulWidget {
 
 class _MainappState extends State<Mainapp> {
   int pagindex = 0;
+  bool mostrarMenu =
+      true; // Aquí controlas cuándo mostrar el ícono de los tres puntos
 
-  List<Widget> _pags = [Home(), Evangelio(), Eventos(), Config()];
-  List<String> titulos = ['Oraciones', 'Evangelio', 'Eventos', 'Configuración'];
+  List<Widget> _pags = [Home(), Evangelio(), Config(), Eventos()];
+  List<String> titulos = ['Oraciones', 'Evangelio', 'Santo Rosario', 'Eventos'];
+
+  @override
+  void initState() {
+    super.initState();
+    limpiarPrefs(); //
+    final orvm = Provider.of<OracionProvider>(context, listen: false);
+
+    Funciones().verificarVersionYActualizar(
+        orvm.viewModel); // 👈 aquí llamas al método
+  }
+
+  void limpiarPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    print("🔥 SharedPreferences borrados");
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: pagindex == 1
           ? const Color.fromARGB(255, 255, 249, 232)
-          : Colors.white,
+          : Color.fromARGB(255, 235, 246, 251),
       appBar: AppBar(
+        actions: [
+          if (pagindex == 0)
+            PopupMenuButton<String>(
+              color: Colors.white,
+              onSelected: (value) {
+                if (value == 'opcion1') {
+                  // Acción para opción 1
+                } else if (value == 'opcion2') {
+                  // Acción para opción 2
+                }
+              },
+              itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                const PopupMenuItem<String>(
+                  value: 'opcion1',
+                  child: Text('Opción 1'),
+                ),
+                const PopupMenuItem<String>(
+                  value: 'opcion2',
+                  child: Text('Opción 2'),
+                ),
+              ],
+            ),
+          if (pagindex == 1)
+            Container(
+              padding: EdgeInsets.only(right: 15),
+              margin: const EdgeInsets.only(left: 80),
+              decoration: BoxDecoration(
+                //color: Color.fromARGB(255, 251, 166, 166),
+                borderRadius: BorderRadius.circular(13), // Bordes redondeados
+              ),
+              child: IconButton(
+                  color: Colors.white,
+                  onPressed: () {
+                    // _mostrarSelectorDeFuente(context);
+                    showModalBottomSheet(
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.vertical(top: Radius.circular(25)),
+                      ),
+                      context: context,
+                      builder: (_) => sizeButtomSheet(
+                        nameFontSize: "evangelioF",
+                      ),
+                    );
+                  },
+                  icon: const Icon(
+                    CupertinoIcons.textformat_size,
+                    color: Color.fromARGB(255, 0, 0, 0),
+                  )),
+            )
+        ],
         surfaceTintColor: Colors.white,
         backgroundColor: pagindex == 1
             ? const Color.fromARGB(255, 255, 249, 232)
-            : Colors.white,
+            : Color.fromARGB(255, 235, 246, 251),
         title: Text(titulos[pagindex]),
         titleTextStyle: TextStyle(
             fontSize: 26, color: Colors.black, fontWeight: FontWeight.bold),
       ),
-      body: _pags[pagindex],
+      body: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+          },
+          child: _pags[pagindex]),
       bottomNavigationBar: BottomNavigationBar(
-          backgroundColor: Colors.white, // o el color que tú uses
+          backgroundColor:
+              Color.fromARGB(255, 235, 246, 251), // o el color que tú uses
           selectedItemColor: Color(0xFFB96A00), // color cuando está activo
           unselectedItemColor: Colors.grey, // color cuando no está activo
           onTap: (index) {
@@ -65,10 +144,10 @@ class _MainappState extends State<Mainapp> {
                 ),
                 label: "Evangelio"),
             BottomNavigationBarItem(
-                icon: Icon(CupertinoIcons.calendar_today), label: "Eventos"),
-            BottomNavigationBarItem(
                 icon: Icon(CupertinoIcons.gear_alt_fill),
-                label: "Configuración")
+                label: "Santo Rosario"),
+            BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.calendar_today), label: "Eventos"),
           ]),
     );
   }

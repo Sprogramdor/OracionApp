@@ -15,6 +15,7 @@ import 'screens/config.dart';
 import 'screens/evangelio.dart';
 import 'screens/eventos.dart';
 import 'screens/home.dart';
+import 'views/Oraciones_View/readOracion.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -31,11 +32,16 @@ class _MyAppState extends State<MyApp> {
         title: 'Material App',
         initialRoute: '/',
         routes: {
-          '/Noracion': (context) => Neworacion(),
+          '/Noracion': (context) => const Neworacion(
+                edit: false,
+              ),
+          '/Roracion': (context) => Readoracion(
+                or: null,
+              )
         },
         onGenerateRoute: (settings) {
           //Manejo de error en rutas
-          return MaterialPageRoute(builder: (context) => Home());
+          return MaterialPageRoute(builder: (context) => const Home());
         },
         locale: const Locale('es'),
         localizationsDelegates: const [
@@ -45,16 +51,19 @@ class _MyAppState extends State<MyApp> {
           FlutterQuillLocalizations.delegate, // ✅ necesario
         ],
         supportedLocales: FlutterQuillLocalizations.supportedLocales,
-        home: Mainapp(),
+        home: const Mainapp(),
         theme: ThemeData(
-          textSelectionTheme: TextSelectionThemeData(
+          textTheme: TextTheme(),
+          textSelectionTheme: const TextSelectionThemeData(
               cursorColor: Colors.black, // 👈 cursor
-              selectionColor: const Color.fromARGB(
+              selectionColor: Color.fromARGB(
                   83, 241, 192, 146), // 👈 color al seleccionar texto
               selectionHandleColor: AppColors.primaryColor),
           primaryColor: AppColors.primaryColor,
           elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(
+                  textStyle: const TextStyle(
+                      color: Color.fromARGB(255, 255, 255, 255)),
                   backgroundColor: AppColors.primaryColor)),
           inputDecorationTheme: InputDecorationTheme(
             border: OutlineInputBorder(
@@ -62,26 +71,19 @@ class _MyAppState extends State<MyApp> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide(
+              borderSide: const BorderSide(
                 color: AppColors.primaryColor,
                 width: 2.0,
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide(color: Colors.grey), // sin foco
+              borderSide: const BorderSide(color: Colors.grey), // sin foco
             ),
             //labelStyle: TextStyle(color: AppColors.primaryColor),
-            floatingLabelStyle: TextStyle(color: AppColors.primaryColor),
+            floatingLabelStyle: const TextStyle(color: AppColors.primaryColor),
             focusColor: AppColors.primaryColor,
           ),
-          dropdownMenuTheme: const DropdownMenuThemeData(
-            inputDecorationTheme: InputDecorationTheme(
-              filled: true,
-              fillColor: Colors.white, // 👈 Fondo del campo desplegable
-            ),
-          ),
-          canvasColor: Colors.white,
         ));
   }
 }
