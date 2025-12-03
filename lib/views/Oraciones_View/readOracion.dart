@@ -80,7 +80,7 @@ class _ReadoracionState extends State<Readoracion> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
       ),
       context: context,
-      builder: (_) => sizeButtomSheet(
+      builder: (_) => const sizeButtomSheet(
         nameFontSize: "OracionF",
       ),
     );

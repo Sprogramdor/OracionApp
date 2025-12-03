@@ -1,10 +1,8 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
-import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/widget/cardOracion.dart';
 import 'package:path_provider/path_provider.dart';
