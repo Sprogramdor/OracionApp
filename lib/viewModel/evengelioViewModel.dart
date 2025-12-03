@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:mi_app_oraciones/screens/evangelio.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert'; // Para UTF-8
 
 import 'package:xml/xml.dart';

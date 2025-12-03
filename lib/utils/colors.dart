@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Colores principales
-  static const Color primaryColor = Color(0xFFB96A00); // Color primario
+  static const Color primaryColor =
+      Color.fromARGB(255, 19, 139, 237); // Color primario
   static const Color secondaryColor =
       Color.fromARGB(255, 85, 139, 88); //Color(0xFF81C784); // Color secundario
   static const Color tertiaryColor = Color(0xFF5C65FF); // Color terciario
@@ -16,6 +17,8 @@ class AppColors {
   static const Color errorColor = Color(0xFFB00020); // Color para errores
   static const Color inactivedColor = Color(0xFF979797); // Color para inactivos
 
+  static const Color inactive = Color(0xFFC8D8F1);
+  static const Color active = Color.fromARGB(255, 235, 246, 251);
   // Colores neutros
   static const Color whiteColor = Color(0xFFFFFFFF); // Color blanco
   static const Color blackColor = Color(0xFF000000); // Color black

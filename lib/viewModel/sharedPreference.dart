@@ -26,11 +26,7 @@ class PreferencesViewModel {
     }
   }
 
-  Future<void> _ensureInitialized() async {
-    if (_prefs == null) {
-      await init();
-    }
-  }
+  Future<void> _ensureInitialized() async {}
 
   /// Establecer el UID del usuario
   Future<void> establecerUid(String uid) async {

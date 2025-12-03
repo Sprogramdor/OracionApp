@@ -1,7 +1,3 @@
-import 'dart:convert';
-
-import 'package:flutter_quill/flutter_quill.dart';
-
 class Oracion {
   final String titulo;
   final String uid;

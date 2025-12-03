@@ -8,8 +8,6 @@ import 'package:html_unescape/html_unescape.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:provider/provider.dart';
 
-import '../views/evangelio_View/widget/fontSize.dart';
-
 class Evangelio extends StatefulWidget {
   const Evangelio({super.key});
 
@@ -80,7 +78,7 @@ class _EvangelioState extends State<Evangelio> {
         if (viewModel.error != null) {
           return Center(
             child: Padding(
-              padding: EdgeInsets.all(24),
+              padding: const EdgeInsets.all(24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -91,7 +89,7 @@ class _EvangelioState extends State<Evangelio> {
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 18),
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   ElevatedButton.icon(
                     style: ButtonStyle(
                       backgroundColor:
@@ -99,8 +97,8 @@ class _EvangelioState extends State<Evangelio> {
                       foregroundColor: WidgetStateProperty.all(Colors.white),
                     ),
                     onPressed: _recargar,
-                    icon: Icon(Icons.refresh),
-                    label: Text('Reintentar'),
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Reintentar'),
                   ),
                 ],
               ),
@@ -158,12 +156,11 @@ class _EvangelioState extends State<Evangelio> {
                                   child: Text(
                                     'Lectura del Día',
                                     style: TextStyle(
-                                        fontSize: 22,
+                                        fontSize: fuente.fontSize,
                                         fontWeight: FontWeight.bold),
                                   )),
                               const SizedBox(width: 30),
-                              Image.asset('assets/book6.png',
-                                  width: 35, height: 32),
+                              //Image.asset('assets/book6.png',width: 35, height: 32),
                             ],
                           ),
                           const SizedBox(height: 15),
@@ -180,15 +177,17 @@ class _EvangelioState extends State<Evangelio> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Text(
-                                  'Evangelio del Día',
-                                  style: TextStyle(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.bold),
+                                MediaQuery(
+                                  data: MediaQuery.of(context).copyWith(
+                                      textScaler: TextScaler.linear(mediaQ)),
+                                  child: Text(
+                                    'Evangelio del Día',
+                                    style: TextStyle(
+                                        fontSize: fuente.fontSize,
+                                        fontWeight: FontWeight.bold),
+                                  ),
                                 ),
                                 const SizedBox(width: 30),
-                                Image.asset('assets/book6.png',
-                                    width: 35, height: 32),
                               ],
                             ),
                           ),

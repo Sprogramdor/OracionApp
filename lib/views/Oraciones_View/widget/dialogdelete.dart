@@ -20,7 +20,7 @@ class BottomSheetEliminar extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
 
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(20), // 🔥 BORDES REDONDEADOS
@@ -46,7 +46,7 @@ class BottomSheetEliminar extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
 
           // 📄 DESCRIPCIÓN
           Text(
@@ -57,7 +57,7 @@ class BottomSheetEliminar extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 25),
+          const SizedBox(height: 25),
 
           // 🔚 BOTONES
           Row(
@@ -67,7 +67,7 @@ class BottomSheetEliminar extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(vertical: 14),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     side: BorderSide(color: Colors.grey.shade300),
                     backgroundColor: const Color.fromARGB(255, 208, 206, 206),
                     overlayColor: Colors.grey.shade300.withOpacity(0.3),
@@ -85,7 +85,7 @@ class BottomSheetEliminar extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(width: 12),
+              const SizedBox(width: 12),
 
               // 🗑 ELIMINAR – rojo suave
               Expanded(
@@ -95,7 +95,7 @@ class BottomSheetEliminar extends StatelessWidget {
                     onEliminar();
                   },
                   style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(vertical: 14),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     backgroundColor: Colors.red.shade600,
                     foregroundColor: Colors.white,
                     elevation: 0,

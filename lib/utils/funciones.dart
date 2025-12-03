@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -38,8 +37,8 @@ class Funciones {
 
         if (oracionesRemota != oracionesLocal) {
           print("🔄 Actualizar ORACIONES");
-          await orvm.descargarOraciones(oracionesRemota);
-          // await prefs.setInt("oraciones_version", oracionesRemota);
+          //await orvm.descargarOraciones(oracionesRemota);
+          await prefs.setInt("oraciones_version", oracionesRemota);
         }
 
         if (eventosRemota != eventosLocal) {

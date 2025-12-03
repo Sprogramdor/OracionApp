@@ -20,28 +20,28 @@ class Confirmdialogo extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       content: Text(mensaje),
       contentTextStyle:
-          TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
+          const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
       actions: [
         TextButton(
-          child: const Text("Cancelar"),
-          style: ButtonStyle(
-              overlayColor: WidgetStatePropertyAll(
-                  const Color.fromARGB(255, 218, 217, 217)),
+          style: const ButtonStyle(
+              overlayColor:
+                  WidgetStatePropertyAll(Color.fromARGB(255, 218, 217, 217)),
               backgroundColor: WidgetStatePropertyAll(Colors.white),
               foregroundColor: WidgetStatePropertyAll(AppColors.primaryColor)),
           onPressed: () => Navigator.of(context).pop(),
+          child: const Text("Cancelar"),
         ),
         ElevatedButton(
-          child: Text(textoBotonAccion),
-          style: ButtonStyle(
-              overlayColor: WidgetStatePropertyAll(
-                  const Color.fromARGB(255, 218, 217, 217)),
+          style: const ButtonStyle(
+              overlayColor:
+                  WidgetStatePropertyAll(Color.fromARGB(255, 218, 217, 217)),
               backgroundColor: WidgetStatePropertyAll(AppColors.primaryColor),
               foregroundColor: WidgetStatePropertyAll(Colors.white)),
           onPressed: () {
             Navigator.of(context).pop();
             onAceptar();
           },
+          child: Text(textoBotonAccion),
         ),
       ],
     );

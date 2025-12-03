@@ -26,14 +26,14 @@ class Cardoracion extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => Readoracion(or: this.orc),
+            builder: (_) => Readoracion(or: orc),
           ),
         ).then((_) {
           print("Imprimiendo el metodo de regreso XD");
         });
       },
       child: Container(
-        height: 155,
+        height: 150,
         margin: const EdgeInsets.all(15),
         width: double.infinity,
         padding: const EdgeInsets.all(16),
@@ -41,7 +41,7 @@ class Cardoracion extends StatelessWidget {
           color: const Color.fromARGB(
               255, 255, 255, 255), //const Color(0xFFFFFDEB),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.black26),
+          border: Border.all(color: const Color.fromARGB(255, 170, 188, 218)),
         ),
         child: Stack(
           children: [
@@ -50,21 +50,22 @@ class Cardoracion extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // Texto principal
+                const SizedBox(width: 75),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 5),
+                      const SizedBox(height: 36),
                       Text(
-                        limitarTexto(this.titulo, 55),
+                        limitarTexto(titulo, 55),
                         style: const TextStyle(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w400,
                           fontSize: 18,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 35),
+                      const Spacer()
                     ],
                   ),
                 ),
@@ -74,13 +75,14 @@ class Cardoracion extends StatelessWidget {
             ),
             // Imagen posicionada
             Positioned(
-              bottom: 1,
-              //top: -10,
-              right: 5,
+              bottom: 5,
+              top: 8,
+              // right: 5,
+              left: 6,
               child: Image.asset(
-                'assets/cri2.png',
-                width: 45,
-                height: 45,
+                'assets/hands.png',
+                width: 55,
+                height: 55,
                 fit: BoxFit.contain,
               ),
             ),

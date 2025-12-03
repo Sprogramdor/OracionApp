@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -106,7 +104,7 @@ class _NeworacionState extends State<Neworacion> {
     bool res =
         await provedor.addOracion(or2, _controller.document.toDelta(), bandera);
 
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
     context.loaderOverlay.hide();
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -164,10 +162,10 @@ class _NeworacionState extends State<Neworacion> {
                     fontWeight: FontWeight.bold),
               ),
               leading: IconButton(
-                icon: Icon(Icons.arrow_back_ios_new),
+                icon: const Icon(Icons.arrow_back_ios_new),
                 tooltip: 'Salir',
                 onPressed: () {
-                  Future.delayed(Duration(milliseconds: 50), () {
+                  Future.delayed(const Duration(milliseconds: 50), () {
                     Navigator.pop(context);
                   });
                 },
@@ -189,6 +187,7 @@ class _NeworacionState extends State<Neworacion> {
                               TextField(
                                 focusNode: _focusNode1,
                                 controller: _tituloCtrl,
+                                maxLength: 80,
                                 //onChanged: (_) => _actualizarEstado(),
                                 decoration: InputDecoration(
                                     labelText: 'Nombre de la Oración',
@@ -197,7 +196,7 @@ class _NeworacionState extends State<Neworacion> {
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(10),
-                                      borderSide: BorderSide(
+                                      borderSide: const BorderSide(
                                         color: AppColors
                                             .primaryColor, // Aquí el color que quieras
                                         width: 2.0,
@@ -320,7 +319,8 @@ class _NeworacionState extends State<Neworacion> {
                                       focusNode: _editorFocusNode,
                                       scrollController: _editorScrollController,
                                       controller: _controller,
-                                      configurations: QuillEditorConfigurations(
+                                      configurations:
+                                          const QuillEditorConfigurations(
                                         maxHeight: 90,
                                       ),
                                     )),
@@ -334,12 +334,13 @@ class _NeworacionState extends State<Neworacion> {
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 16),
                                 ),
                                 onPressed: (_hasContent && titulocontent)
                                     ? confirm
                                     : null,
-                                child: Text(
+                                child: const Text(
                                   'Guardar Oración',
                                   style: TextStyle(
                                       color: Colors.white,

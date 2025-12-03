@@ -8,7 +8,7 @@ class sizeButtomSheet extends StatefulWidget {
   //final Function(double) onFontSizeChanged;
   final String nameFontSize;
 
-  sizeButtomSheet({
+  const sizeButtomSheet({
     super.key,
     required this.nameFontSize,
   });
@@ -49,9 +49,9 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Cambiar Tamaño de Letra',
+                      'Tamaño de Letra',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 19,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

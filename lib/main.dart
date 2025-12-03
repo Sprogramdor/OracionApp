@@ -1,15 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mi_app_oraciones/app.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
-import 'package:mi_app_oraciones/screens/config.dart';
-import 'package:mi_app_oraciones/screens/evangelio.dart';
-import 'package:mi_app_oraciones/screens/eventos.dart';
-import 'package:mi_app_oraciones/screens/home.dart';
+import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:provider/provider.dart';
 
@@ -35,6 +31,7 @@ void main() async {
         ChangeNotifierProvider(
             create: (_) => OracionProvider()..cargarOraciones()),
         ChangeNotifierProvider(create: (_) => FuenteProvider()),
+        ChangeNotifierProvider(create: (_) => TtsProvider()),
       ],
       child: const MyApp(),
     ),

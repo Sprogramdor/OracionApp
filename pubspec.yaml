@@ -51,6 +51,10 @@ dependencies:
   loading_animation_widget: ^1.3.0
   loader_overlay: ^4.0.3
   uuid: ^4.5.1
+  segmented_button_slide: ^2.0.0
+  icons_plus: ^5.0.0
+  flutter_tts: ^4.2.3
+   
 
    
    

@@ -11,9 +11,6 @@ import 'package:mi_app_oraciones/MainApp.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/oraciones_View/newOracion.dart';
 
-import 'screens/config.dart';
-import 'screens/evangelio.dart';
-import 'screens/eventos.dart';
 import 'screens/home.dart';
 import 'views/Oraciones_View/readOracion.dart';
 
@@ -53,7 +50,7 @@ class _MyAppState extends State<MyApp> {
         supportedLocales: FlutterQuillLocalizations.supportedLocales,
         home: const Mainapp(),
         theme: ThemeData(
-          textTheme: TextTheme(),
+          textTheme: const TextTheme(),
           textSelectionTheme: const TextSelectionThemeData(
               cursorColor: Colors.black, // 👈 cursor
               selectionColor: Color.fromARGB(

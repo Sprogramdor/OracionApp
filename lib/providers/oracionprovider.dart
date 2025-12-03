@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/quill_delta.dart';
+import 'package:mi_app_oraciones/utils/funciones.dart';
 
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/oracion.dart';
 
@@ -37,19 +39,30 @@ class OracionProvider extends ChangeNotifier {
   }
 
   Future<void> cargarOraciones() async {
-    //_oraciones = await viewModel.cargarOracionesDesdeArchivos();
-    // 1. Cargar desde archivos del teléfono
+    //await viewModel.descargarOraciones(1);
+
     final locales = await viewModel.cargarOracionesDesdeArchivos();
 
     // 2. Cargar desde internet (si hay internet)
     final online = await viewModel.cargarOracionesOnline();
-    notifyListeners();
+
     // 3. Combinar ambas listas
     _oraciones = [
       ...locales,
       ...online,
     ];
 
+    notifyListeners();
+  }
+
+  Future<void> descaOraciones() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await Funciones().verificarVersionYActualizar(viewModel);
+    final oracionesLocal = prefs.getInt("oraciones_version") ?? 0;
+    await viewModel.descargarOraciones(oracionesLocal);
+
+    await cargarOraciones();
     notifyListeners();
   }
 

@@ -22,7 +22,7 @@ class Oracionviewmodel {
     try {
       String euid = iduid ?? '';
 
-      String uid = bandera ? euid : Uuid().v4();
+      String uid = bandera ? euid : const Uuid().v4();
 
       // Crear el mapa que representa la oración
       final Map<String, dynamic> oracion = {
@@ -52,7 +52,7 @@ class Oracionviewmodel {
 
       print('✅ Oración guardada en: ${archivo.path}');
 
-      print('codigo uid' + uid);
+      print('codigo uid$uid');
 
       or2 = Oracion(
           uid: uid,
@@ -60,7 +60,7 @@ class Oracionviewmodel {
           titulo: titulo,
           contenido: contenidoDelta.toJson());
 
-      print('desde API ' + or2.load.toString());
+      print('desde API ${or2.load}');
       return true; // Todo bien
     } catch (e) {
       print('❌ Error guardando oración: $e');
@@ -192,14 +192,6 @@ class Oracionviewmodel {
     try {
       final contenido = await file.readAsString();
       final data = jsonDecode(contenido);
-
-      // 👉 Imprime el contenido crudo del archivo
-      print("📄 Contenido crudo de oraciones.json:\n$contenido");
-
-      // 👉 También puedes decodificarlo y ver tipo y estructura
-
-      print("🔹 Tipo de data: ${data.runtimeType}");
-      print("🔹 Contenido decodificado: $data");
 
       if (data is List) {
         return data
