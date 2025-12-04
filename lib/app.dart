@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_quill/translations.dart'
+import 'package:flutter_quill/flutter_quill.dart';
+/*import 'package:flutter_quill/translations.dart'
     show
         FlutterQuillLocalizations,
         GlobalCupertinoLocalizations,
         GlobalMaterialLocalizations,
-        GlobalWidgetsLocalizations;
+        GlobalWidgetsLocalizations;*/
 import 'package:mi_app_oraciones/MainApp.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/oraciones_View/newOracion.dart';
+
+import 'package:flutter_quill_extensions/flutter_quill_extensions.dart';
 
 import 'screens/home.dart';
 import 'views/Oraciones_View/readOracion.dart';
@@ -42,10 +45,16 @@ class _MyAppState extends State<MyApp> {
         locale: const Locale('es'),
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          FlutterQuillLocalizations.delegate,
+        ],
+        /* localizationsDelegates:  [
+          GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
-          FlutterQuillLocalizations.delegate, // ✅ necesario
-        ],
+         // FlutterQuillLocalizations.delegate, // ✅ necesario
+        ],*/
         supportedLocales: FlutterQuillLocalizations.supportedLocales,
         home: const Mainapp(),
         theme: ThemeData(

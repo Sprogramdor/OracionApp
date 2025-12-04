@@ -203,7 +203,7 @@ class _NeworacionState extends State<Neworacion> {
                                       ),
                                     )),
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 5),
                               /*  TextField(
                                 focusNode: _focusNode2,
                                 controller: _enlaceCtrl,
@@ -217,11 +217,10 @@ class _NeworacionState extends State<Neworacion> {
                                   ),
                                 ),
                               ),*/
-                              const SizedBox(height: 12), const Divider(),
+                              const SizedBox(height: 5), const Divider(),
                               QuillSimpleToolbar(
                                 controller: _controller,
-                                configurations:
-                                    const QuillSimpleToolbarConfigurations(
+                                config: const QuillSimpleToolbarConfig(
                                   headerStyleType: HeaderStyleType.buttons,
                                   dialogTheme: QuillDialogTheme(
                                       dialogBackgroundColor: Colors.red,
@@ -319,8 +318,7 @@ class _NeworacionState extends State<Neworacion> {
                                       focusNode: _editorFocusNode,
                                       scrollController: _editorScrollController,
                                       controller: _controller,
-                                      configurations:
-                                          const QuillEditorConfigurations(
+                                      config: const QuillEditorConfig(
                                         maxHeight: 90,
                                       ),
                                     )),

@@ -439,7 +439,7 @@ class _ReadoracionState extends State<Readoracion> {
                       .copyWith(textScaler: TextScaler.linear(fuente.mediaQ)),
                   child: QuillEditor.basic(
                     controller: controller,
-                    configurations: const QuillEditorConfigurations(
+                    config: const QuillEditorConfig(
                       scrollable: false,
                       enableInteractiveSelection: false,
                       padding: EdgeInsets.all(8),

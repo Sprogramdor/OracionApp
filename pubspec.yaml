@@ -38,10 +38,10 @@ dependencies:
   provider: ^6.1.4
   http: ^1.6.0
   xml: ^6.5.0
-  intl: ^0.19.0
+  intl: 0.20.2
   html_unescape: ^2.0.0
   shared_preferences: ^2.5.3
-  flutter_quill: ^10.8.5
+  flutter_quill: 11.5.0      #^10.8.3
   flutter_localizations:
     sdk: flutter # 👈 esta línea es la clav
    #custom_rich_editor:
@@ -54,6 +54,7 @@ dependencies:
   segmented_button_slide: ^2.0.0
   icons_plus: ^5.0.0
   flutter_tts: ^4.2.3
+  flutter_quill_extensions: ^11.0.0
    
 
    
@@ -113,3 +114,4 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
