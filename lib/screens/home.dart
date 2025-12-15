@@ -2,8 +2,12 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
+import 'package:mi_app_oraciones/providers/ttsprovider.dart';
+import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/widget/cardOracion.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -18,7 +22,10 @@ class Home extends StatefulWidget {
   State<Home> createState() => _HomeState();
 }
 
-class _HomeState extends State<Home> {
+class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   int opcionSeleccionada = 0;
   final viewModel = Oracionviewmodel();
   late TextEditingController controller;
@@ -38,6 +45,14 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
+
+    Future.microtask(() async {
+      await PreferencesViewModel().init();
+
+      final provider = context.read<OracionProvider>();
+      provider.descaOraciones();
+    });
+
     focusNode = FocusNode();
     controller = TextEditingController();
     _scrollController = ScrollController();
@@ -93,7 +108,7 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     final provedor = context.watch<OracionProvider>();
-
+    super.build(context); // NECESARIO
     return Stack(
       children: [
         // Contenido principal
@@ -111,17 +126,25 @@ class _HomeState extends State<Home> {
                   prefixIcon: const Icon(Icons.search),
                   filled: true,
                   fillColor: tieneFocus
-                      ? const Color.fromARGB(255, 235, 246, 251)
-                      : const Color(0xFFC8D8F1), // color de fondo
+                      ? AppColors.active
+                      : AppColors.inactive, // color de fondo
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(16),
                   ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
+
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide(
                       color: tieneFocus
-                          ? const Color.fromARGB(255, 68, 164, 242)
-                              .withOpacity(1)
+                          ? AppColors.primaryColor.withOpacity(1)
                           : const Color(
                               0xFFC8D8F1), // Aquí el color que quieras
                       width: 2.0,
@@ -177,8 +200,8 @@ class _HomeState extends State<Home> {
                 ),
               ],
               colors: const SegmentedButtonSlideColors(
-                barColor: Color(0xFFC8D8F1),
-                backgroundSelectedColor: Color.fromARGB(255, 235, 246, 251),
+                barColor: AppColors.inactive,
+                backgroundSelectedColor: AppColors.active,
               ),
               /* slideShadow: [
                 BoxShadow(
@@ -203,62 +226,44 @@ class _HomeState extends State<Home> {
                 color: Colors.orange,
               ),
             ),
-            /*   Padding(
-              padding: EdgeInsets.symmetric(horizontal: 25.5),
-              child: Row(
-                children: [
-                  ChoiceChip(
-                    showCheckmark:
-                        false, // <-- aquí le dices que no muestre el check
-                    avatar: null,
-                    selectedColor: Color.fromARGB(255, 187, 113, 17),
-                    backgroundColor: Color.fromARGB(255, 241, 242, 244),
-                    label: Text(
-                      "Todas las Oraciones",
-                      style: TextStyle(
-                        color: opcionSeleccionada == 0
-                            ? Colors.white
-                            : Colors.black,
-                      ),
-                    ),
-                    selected: opcionSeleccionada == 0,
-                    onSelected: (bool selected) {
-                      setState(() {
-                        opcionSeleccionada = 0;
-                        Provider.of<OracionProvider>(context, listen: false)
-                            .setFiltro(0);
-                        // _filtrarOraciones2();
-                      });
-                    },
-                  ),
-                  SizedBox(width: 5),
-                  ChoiceChip(
-                    showCheckmark:
-                        false, // <-- aquí le dices que no muestre el check
-                    selectedColor: Color.fromARGB(255, 187, 113, 17),
-                    backgroundColor: Color.fromARGB(255, 241, 242, 244),
-                    label: Text(
-                      "Oraciones Guardadas",
-                      style: TextStyle(
-                        color: opcionSeleccionada == 1
-                            ? Colors.white
-                            : Colors.black,
-                      ),
-                    ),
-                    selected: opcionSeleccionada == 1,
-                    onSelected: (bool selected) {
-                      setState(() {
-                        opcionSeleccionada = 1;
-                      });
-                      //_filtrarOraciones2();
-                      Provider.of<OracionProvider>(context, listen: false)
-                          .setFiltro(1);
-                    },
-                  ),
-                ],
-              ),
-            ),*/
             Expanded(
+              child: Consumer<OracionProvider>(
+                builder: (_, provider, __) {
+                  // ESTADO 1 → cargando
+                  if (provider.cargando) {
+                    return Center(
+                      child: LoadingAnimationWidget.hexagonDots(
+                          color: AppColors.primaryColor, size: 45),
+                    );
+                  }
+
+                  // ESTADO 2 → terminó pero no hay nada
+                  if (provider.cargado && provider.oracionesFiltradas.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        "No hay resultados.",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    );
+                  }
+
+                  // ESTADO 3 → hay resultados
+                  return ListView.builder(
+                    itemCount: provider.oracionesFiltradas.length,
+                    controller: _scrollController,
+                    itemBuilder: (_, i) {
+                      final o = provider.oracionesFiltradas[i];
+                      return Cardoracion(
+                        orc: o,
+                        titulo: o.titulo,
+                      );
+                    },
+                  );
+                },
+              ),
+            )
+
+            /*/Expanded(
               child: provedor.oracionesFiltradas.isEmpty
                   ? const Center(
                       child: Text(
@@ -281,7 +286,7 @@ class _HomeState extends State<Home> {
                         );
                       },
                     ),
-            )
+            )*/
           ],
         ),
 
@@ -296,7 +301,7 @@ class _HomeState extends State<Home> {
             height: 56,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 19, 139, 237),
+                backgroundColor: AppColors.primaryColor,
                 elevation: 6,
                 padding: EdgeInsets.zero,
                 shape: RoundedRectangleBorder(

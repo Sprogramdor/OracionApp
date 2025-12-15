@@ -61,15 +61,21 @@ class _MyAppState extends State<MyApp> {
           textTheme: const TextTheme(),
           textSelectionTheme: const TextSelectionThemeData(
               cursorColor: Colors.black, // 👈 cursor
-              selectionColor: Color.fromARGB(
-                  83, 241, 192, 146), // 👈 color al seleccionar texto
+              selectionColor:
+                  AppColors.primaryColor, // 👈 color al seleccionar texto
               selectionHandleColor: AppColors.primaryColor),
           primaryColor: AppColors.primaryColor,
           elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(
+                  foregroundColor: Colors.white,
                   textStyle: const TextStyle(
                       color: Color.fromARGB(255, 255, 255, 255)),
                   backgroundColor: AppColors.primaryColor)),
+          textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.primaryColor, // texto
+            ),
+          ),
           inputDecorationTheme: InputDecorationTheme(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),

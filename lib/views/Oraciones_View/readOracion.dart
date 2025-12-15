@@ -1,22 +1,29 @@
+import 'dart:io';
 import 'dart:ui';
 
+import 'package:android_intent_plus/android_intent.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/models/oracion.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
-import 'package:mi_app_oraciones/utils/tts.dart';
+
 import 'package:mi_app_oraciones/views/Oraciones_View/newOracion.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/widget/dialogdelete.dart';
+import 'package:open_settings_plus/core/open_settings_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:segmented_button_slide/segmented_button_slide.dart';
+
 import '../../viewModel/sharedPreference.dart';
 import '../evangelio_View/widget/fontSize.dart';
+
+import 'package:android_intent_plus/flag.dart' as intent_flags;
 
 class Readoracion extends StatefulWidget {
   Oracion? or;
@@ -34,20 +41,114 @@ class _ReadoracionState extends State<Readoracion> {
   QuillController controller = QuillController.basic();
   late Oracion oracionActual;
   int opcionSeleccionada = 0;
+  late TtsProvider ttspeak;
 
-  TTSManager tts = TTSManager();
+  // TTSManager tts = TTSManager();
+  OpenSettingsPlusAndroid settings = OpenSettingsPlusAndroid();
+
+// Abrir la configuración general de Idioma
+
+  String ttsSettingsAction = 'android.settings.TTS_SETTINGS';
+
+  Future<void> tryopenTtsSettings(BuildContext context) async {
+    if (!Platform.isAndroid) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Funciona solo en Android.')),
+      );
+      return;
+    }
+
+    const intent = AndroidIntent(
+      action: 'android.settings.ACCESSIBILITY_SETTINGS',
+      flags: <int>[
+        intent_flags.Flag.FLAG_ACTIVITY_NEW_TASK,
+      ],
+    );
+
+    try {
+      await intent.launch();
+    } catch (e) {
+      print('Error al abrir TTS: $e');
+      /*ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No se pudo abrir TTS.')),*/
+    }
+  }
+
+  Future<void> openAnyTtsSettings(BuildContext context) async {
+    if (!Platform.isAndroid) return;
+
+    // Lista de intents + nombre amigable para mostrar
+    final intents = <Map<String, dynamic>>[
+      {
+        'name': 'TTS_SETTINGS',
+        'intent': AndroidIntent(
+          action: 'android.settings.TTS_SETTINGS',
+          flags: <int>[intent_flags.Flag.FLAG_ACTIVITY_NEW_TASK],
+        ),
+      },
+      {
+        'name': 'ACCESSIBILITY_SETTINGS',
+        'intent': AndroidIntent(
+          action: 'android.settings.ACCESSIBILITY_SETTINGS',
+          flags: <int>[intent_flags.Flag.FLAG_ACTIVITY_NEW_TASK],
+        ),
+      },
+      {
+        'name': 'LOCALE_SETTINGS',
+        'intent': AndroidIntent(
+          action: 'android.settings.LOCALE_SETTINGS',
+          flags: <int>[intent_flags.Flag.FLAG_ACTIVITY_NEW_TASK],
+        ),
+      },
+      {
+        'name': 'APPLICATION_SETTINGS',
+        'intent': AndroidIntent(
+          action: 'android.settings.APPLICATION_SETTINGS',
+          flags: <int>[intent_flags.Flag.FLAG_ACTIVITY_NEW_TASK],
+        ),
+      },
+    ];
+
+    for (final item in intents) {
+      final intent = item['intent'] as AndroidIntent;
+      final name = item['name'] as String;
+
+      try {
+        await intent.launch();
+
+        // Si funcionó, muestra cuál fue
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Abierto: $name')),
+        );
+
+        return;
+      } catch (_) {
+        // Ignorar y probar el siguiente
+      }
+    }
+
+    // Si ninguno funcionó
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+          content: Text("No se pudo abrir ninguna configuración relacionada.")),
+    );
+  }
 
   @override
   void initState() {
     super.initState();
 
-    tts.init();
+    //  tts.init();
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 16;
     oracionActual = widget.or!;
 
     controller.document = Document.fromJson(oracionActual.contenido);
 
     print('Codigo uid${widget.or!.uid}');
+    ttspeak = context.read<TtsProvider>();
+    Future.microtask(() async {
+      ttspeak.init();
+    });
     setState(() {
       //fontSizeN = nuevoValor;
       // mediaQ = (mediaQ + 0.1);
@@ -73,6 +174,12 @@ class _ReadoracionState extends State<Readoracion> {
     });
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+    ttspeak.stop();
+  }
+
   void _mostrarSelectorDeFuente(BuildContext context) {
     // _mostrarSelectorDeFuente(context);
     showModalBottomSheet(
@@ -85,43 +192,6 @@ class _ReadoracionState extends State<Readoracion> {
       ),
     );
   }
-
-  /*void _mostrarSelectorDeFuente(BuildContext context) {
-    showModalBottomSheet(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
-        ),
-        backgroundColor: Colors.white,
-        context: context,
-        builder: (_) => sizeButtomSheet(
-              currentFontSize: fontSizeN,
-              onFontSizeChanged: (nuevoValor) {
-                setState(() {
-                  fontSizeN = nuevoValor;
-                  // mediaQ = (mediaQ + 0.1);
-                  switch (nuevoValor) {
-                    case 10:
-                      mediaQ = 0.9;
-                      break;
-
-                    case 16:
-                      mediaQ = 1.2;
-                      break;
-                    case 22:
-                      mediaQ = 1.6;
-                      break;
-
-                    case 26:
-                      mediaQ = 1.8;
-                      break;
-                    default:
-                      mediaQ = 1.2;
-                    // código si no coincide ningún caso
-                  }
-                });
-              },
-            ));
-  }*/
 
   void eliminar() {
     showModalBottomSheet(
@@ -155,6 +225,7 @@ class _ReadoracionState extends State<Readoracion> {
   @override
   Widget build(BuildContext context) {
     final fuente = context.watch<FuenteProvider>();
+    final tts = context.watch<TtsProvider>();
 
     return LoaderOverlay(
         overlayColor: const Color.fromARGB(193, 29, 20, 1),
@@ -259,6 +330,12 @@ class _ReadoracionState extends State<Readoracion> {
                             tooltip: 'Color de fondo',
                             onPressed: () {
                               // _mostrarSelectorDeFuente(context);
+                              // openGoogleTtsSettings();
+                              //   openTtsSettings22(context);
+//settings.locale();
+                              // settings.inputMethod();
+
+                              print(controller.document.toPlainText());
                             },
                             icon: const Icon(
                               CupertinoIcons.brightness,
@@ -275,32 +352,33 @@ class _ReadoracionState extends State<Readoracion> {
                     // ÍCONOS DERECHA  CupertinoIcons.circle_lefthalf_fill
                     //CupertinoIcons.moon
                     //CupertinoIcons.speaker_1
+                    Consumer<TtsProvider>(
+                      builder: (_, tts, __) {
+                        return IconButton(
+                          tooltip: 'hablar',
+                          onPressed: () async {
+                            if (!tts.hasSpanish) {
+                              final ok =
+                                  await tts.promptInstallIfNeeded(context);
+                              if (!ok) return;
+                            }
 
-                    IconButton(
-                        tooltip: 'Color de fondo',
-                        onPressed: () async {
-                          /* final ttsProv = context.read<TtsProvider>();
+                            if (!tts.reproduce) {
+                              tts.speak(
+                                  "${oracionActual.titulo}\n\n${controller.document.toPlainText()}");
+                            } else {
+                              tts.stop();
+                            }
+                          },
+                          icon: !tts.reproduce
+                              ? const Icon(CupertinoIcons.speaker_1,
+                                  color: Colors.black, size: 28)
+                              : const Icon(CupertinoIcons.stop_circle,
+                                  color: Colors.black, size: 28),
+                        );
+                      },
+                    ),
 
-                          // Si no inicializó aún, opcionalmente esperar (o mostrar loader)
-                          if (!ttsProv.initialized) {
-                            // opcional: await Future.delayed(...) o mostrar un Snack/Loader
-                          }
-
-                          // Si no hay voz española, pedir instalación (muestra popup)
-                          if (!ttsProv.hasSpanish) {
-                            final opened =
-                                await ttsProv.promptInstallIfNeeded(context);
-                            // promptInstallIfNeeded abrirá ajustes si el usuario acepta
-                            // y regresa false: no seguimos con speak
-                            return;
-                          }
-
-                          // Sí hay voz -> hablar
-                          final texto = "Aquí va el texto que quieres leer";
-                          //await ttsProv.speak(texto);*/
-                        },
-                        icon: const Icon(CupertinoIcons.speaker_1,
-                            color: Color.fromARGB(255, 0, 0, 0), size: 28)),
                     const SizedBox(width: 20),
                     //Icon(FontAwesome.fonticons_brand, size: 28),
 

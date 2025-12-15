@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/screens/evangelio.dart';
+import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/utils/funciones.dart';
+
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/evangelio_View/widget/fontSize.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,21 +35,12 @@ class _MainappState extends State<Mainapp> {
     const Eventos()
   ];
   List<String> titulos = ['Oraciones', 'Evangelio', 'Santo Rosario', 'Eventos'];
-
+  //limpiarPrefs(); //
+  /* final orvm = Provider.of<OracionProvider>(context, listen: false);
+    orvm.descaOraciones();*/
   @override
   void initState() {
     super.initState();
-    //limpiarPrefs(); //
-    /* final orvm = Provider.of<OracionProvider>(context, listen: false);
-    orvm.descaOraciones();*/
-
-    Future.microtask(() {
-      final provider = context.read<OracionProvider>();
-      provider.descaOraciones(); // SIN await, todo bien
-
-      //final ttsProv = context.read<TtsProvider>();
-      //ttsProv.init();
-    });
 
     // 👈 aquí llamas al método
   }
@@ -74,7 +68,7 @@ class _MainappState extends State<Mainapp> {
         child: Scaffold(
           backgroundColor: pagindex == 1
               ? const Color.fromARGB(255, 255, 249, 232)
-              : const Color(0xFFE9EDF6),
+              : AppColors.backgroundColor,
 //Color.fromARGB(255, 235, 246, 251),
           appBar: AppBar(
             actions: [
@@ -133,21 +127,23 @@ class _MainappState extends State<Mainapp> {
             surfaceTintColor: Colors.white,
             backgroundColor: pagindex == 1
                 ? const Color.fromARGB(255, 255, 249, 232)
-                : const Color(0xFFE9EDF6),
+                : AppColors.backgroundColor,
             title: Text(titulos[pagindex]),
             titleTextStyle: const TextStyle(
-                fontSize: 26, color: Colors.black, fontWeight: FontWeight.bold),
+                fontSize: 26, color: Colors.black, fontWeight: FontWeight.w400),
           ),
           body: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
-              child: _pags[pagindex]),
+              child: IndexedStack(
+                  index: pagindex, children: _pags)), //_pags[pagindex]
+
           bottomNavigationBar: BottomNavigationBar(
               backgroundColor: const Color.fromARGB(
                   255, 235, 246, 251), // o el color que tú uses
-              selectedItemColor: const Color.fromARGB(255, 19, 139, 237)
+              selectedItemColor: const Color.fromARGB(255, 12, 112, 179)
                   .withOpacity(1), // color cuando está activo
               unselectedItemColor: Colors.grey, // color cuando no está activo
               onTap: (index) {

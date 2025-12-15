@@ -204,19 +204,7 @@ class _NeworacionState extends State<Neworacion> {
                                     )),
                               ),
                               const SizedBox(height: 5),
-                              /*  TextField(
-                                focusNode: _focusNode2,
-                                controller: _enlaceCtrl,
-                                //onChanged: (_) => _actualizarEstado(),
-                                decoration: InputDecoration(
-                                  labelText: 'Enlace web (Opcional)',
-                                  hintText:
-                                      'Sitio web o enlace donde encontraste la oración',
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                              ),*/
+
                               const SizedBox(height: 5), const Divider(),
                               QuillSimpleToolbar(
                                 controller: _controller,
@@ -239,9 +227,9 @@ class _NeworacionState extends State<Neworacion> {
                                                             WidgetStatePropertyAll(
                                                                 Color.fromARGB(
                                                                     255,
-                                                                    240,
-                                                                    203,
-                                                                    122)))))),
+                                                                    149,
+                                                                    210,
+                                                                    250)))))),
                                     bold: QuillToolbarToggleStyleButtonOptions(
 
                                         // tooltip: "Negroo",
@@ -251,7 +239,8 @@ class _NeworacionState extends State<Neworacion> {
                                       style: ButtonStyle(
                                           backgroundColor:
                                               WidgetStatePropertyAll(
-                                                  AppColors.primaryColor)),
+                                                  Color.fromARGB(
+                                                      255, 41, 135, 197))),
                                     ))),
                                     italic:
                                         QuillToolbarToggleStyleButtonOptions(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/utils/colors.dart';
 
 import '../../../models/oracion.dart';
 import '../readOracion.dart';
@@ -41,7 +42,7 @@ class Cardoracion extends StatelessWidget {
           color: const Color.fromARGB(
               255, 255, 255, 255), //const Color(0xFFFFFDEB),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color.fromARGB(255, 170, 188, 218)),
+          border: Border.all(color: const Color.fromARGB(255, 220, 228, 233)),
         ),
         child: Stack(
           children: [

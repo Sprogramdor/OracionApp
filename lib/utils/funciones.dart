@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Funciones {
-  Future<void> verificarVersionYActualizar(Oracionviewmodel orvm) async {
-    final prefs = await SharedPreferences.getInstance();
+  Future<void> verificarVersionYActualizar(
+      Oracionviewmodel orvm, SharedPreferences prefs) async {
+    //final prefs = await SharedPreferences.getInstance();
     final Oracionviewmodel orvm = Oracionviewmodel();
     const urlVersion =
         "https://raw.githubusercontent.com/Sprogramdor/oraciones_data/refs/heads/main/version.json";
@@ -38,18 +40,19 @@ class Funciones {
         if (oracionesRemota != oracionesLocal) {
           print("🔄 Actualizar ORACIONES");
           //await orvm.descargarOraciones(oracionesRemota);
+          await prefs.setInt("firsTimes", 0);
           await prefs.setInt("oraciones_version", oracionesRemota);
         }
 
         if (eventosRemota != eventosLocal) {
           print("🔄 Actualizar EVENTOS");
-          // await descargarEventos();
+          await prefs.setInt("firsTimes", 0);
           await prefs.setInt("eventos_version", eventosRemota);
         }
 
         if (santosRemota != santosLocal) {
           print("🔄 Actualizar SANTOS");
-          // await descargarSantos();
+          await prefs.setInt("firsTimes", 0);
           await prefs.setInt("santos_version", santosRemota);
         }
       } else {

@@ -26,8 +26,6 @@ class PreferencesViewModel {
     }
   }
 
-  Future<void> _ensureInitialized() async {}
-
   /// Establecer el UID del usuario
   Future<void> establecerUid(String uid) async {
     _currentUid = uid;

@@ -31,6 +31,9 @@ class OracionProvider extends ChangeNotifier {
   int _filtro = 0;
   String _query = ''; // texto del buscador
 
+  bool cargando = false;
+  bool cargado = false;
+
   final viewModel = Oracionviewmodel();
   // Actualiza toda la lista
   void setOraciones(List<Oracion> nuevas) {
@@ -39,30 +42,38 @@ class OracionProvider extends ChangeNotifier {
   }
 
   Future<void> cargarOraciones() async {
-    //await viewModel.descargarOraciones(1);
-
-    final locales = await viewModel.cargarOracionesDesdeArchivos();
+    cargando = true;
+    cargado = false;
+    notifyListeners();
+    final locales = await viewModel.cargarOracionesDesdeArchivos2();
 
     // 2. Cargar desde internet (si hay internet)
-    final online = await viewModel.cargarOracionesOnline();
+    final online = await viewModel.cargarOracionesOnline3();
 
     // 3. Combinar ambas listas
     _oraciones = [
       ...locales,
       ...online,
     ];
-
+    cargando = false;
+    cargado = true;
     notifyListeners();
   }
 
   Future<void> descaOraciones() async {
     final prefs = await SharedPreferences.getInstance();
 
-    await Funciones().verificarVersionYActualizar(viewModel);
+    await Funciones().verificarVersionYActualizar(viewModel, prefs);
     final oracionesLocal = prefs.getInt("oraciones_version") ?? 0;
-    await viewModel.descargarOraciones(oracionesLocal);
+    await viewModel.descargarOracionesoptmius(oracionesLocal);
 
-    await cargarOraciones();
+    final ft = prefs.getInt("firsTimes") ?? 0;
+
+    if (ft == 0) {
+      await cargarOraciones();
+      await prefs.setInt("firsTimes", 1);
+    }
+
     notifyListeners();
   }
 

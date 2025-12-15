@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/evengelioViewModel.dart';
@@ -68,10 +69,9 @@ class _EvangelioState extends State<Evangelio> {
       future: _future,
       builder: (context, snapshot) {
         if (viewModel.isLoading) {
-          return const Center(
-              child: CircularProgressIndicator(
-            color: AppColors.primaryColor,
-          ));
+          return Center(
+              child: LoadingAnimationWidget.hexagonDots(
+                  color: AppColors.primaryColor, size: 55));
         }
 
         if (viewModel.error != null) {
