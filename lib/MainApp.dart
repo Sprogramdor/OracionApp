@@ -1,14 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mi_app_oraciones/providers/oracionprovider.dart';
-import 'package:mi_app_oraciones/providers/ttsprovider.dart';
+import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/screens/evangelio.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
-import 'package:mi_app_oraciones/utils/funciones.dart';
-
-import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
-import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/evangelio_View/widget/fontSize.dart';
+import 'package:mi_app_oraciones/widgets/lecturamode.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/config.dart';
@@ -35,24 +31,30 @@ class _MainappState extends State<Mainapp> {
     const Eventos()
   ];
   List<String> titulos = ['Oraciones', 'Evangelio', 'Santo Rosario', 'Eventos'];
-  //limpiarPrefs(); //
-  /* final orvm = Provider.of<OracionProvider>(context, listen: false);
-    orvm.descaOraciones();*/
+
   @override
   void initState() {
     super.initState();
-
+    // loadpref();
     // 👈 aquí llamas al método
   }
 
   void limpiarPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
-    print("🔥 SharedPreferences borrados");
+  }
+
+  void loadpref() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    double? fp = prefs.getDouble("OracionF");
+
+    print("FUENTE TAMAÑO $fp");
   }
 
   @override
   Widget build(BuildContext context) {
+    final colorRead = context.watch<LecturaProvider>();
     return PopScope(
         onPopInvoked: (didPop) {
           final focus = FocusManager.instance.primaryFocus;
@@ -66,9 +68,8 @@ class _MainappState extends State<Mainapp> {
         },
         canPop: true, // permite retroceder normalmente
         child: Scaffold(
-          backgroundColor: pagindex == 1
-              ? const Color.fromARGB(255, 255, 249, 232)
-              : AppColors.backgroundColor,
+          backgroundColor:
+              pagindex == 1 ? colorRead.colorselect : AppColors.backgroundColor,
 //Color.fromARGB(255, 235, 246, 251),
           appBar: AppBar(
             actions: [
@@ -103,34 +104,60 @@ class _MainappState extends State<Mainapp> {
                     borderRadius:
                         BorderRadius.circular(13), // Bordes redondeados
                   ),
-                  child: IconButton(
-                      color: Colors.white,
-                      onPressed: () {
-                        // _mostrarSelectorDeFuente(context);
-                        showModalBottomSheet(
-                          shape: const RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.vertical(top: Radius.circular(25)),
-                          ),
-                          context: context,
-                          builder: (_) => const sizeButtomSheet(
-                            nameFontSize: "evangelioF",
-                          ),
-                        );
-                      },
-                      icon: const Icon(
-                        CupertinoIcons.textformat_size,
-                        color: Color.fromARGB(255, 0, 0, 0),
-                      )),
+                  child: Row(
+                    children: [
+                      IconButton(
+                          tooltip: 'Color de página',
+                          onPressed: () {
+                            showModalBottomSheet(
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(25)),
+                              ),
+                              context: context,
+                              builder: (_) => const lecturaButtomSheet(
+                                nameColor: "ColorLecture",
+                              ),
+                            );
+                          },
+                          icon: Icon(
+                            CupertinoIcons.brightness,
+                            color: colorRead.fontcolort,
+                          )),
+                      IconButton(
+                          tooltip: 'Tamaño de letra',
+                          color: Colors.white,
+                          onPressed: () {
+                            // _mostrarSelectorDeFuente(context);
+                            showModalBottomSheet(
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(25)),
+                              ),
+                              context: context,
+                              builder: (_) => const sizeButtomSheet(
+                                nameFontSize: "evangelioF",
+                              ),
+                            );
+                          },
+                          icon: Icon(
+                            CupertinoIcons.textformat_size,
+                            color: colorRead.fontcolort,
+                          )),
+                    ],
+                  ),
                 )
             ],
-            surfaceTintColor: Colors.white,
+            surfaceTintColor:
+                pagindex == 0 ? Colors.white : colorRead.colorselect,
             backgroundColor: pagindex == 1
-                ? const Color.fromARGB(255, 255, 249, 232)
+                ? colorRead.colorselect
                 : AppColors.backgroundColor,
             title: Text(titulos[pagindex]),
-            titleTextStyle: const TextStyle(
-                fontSize: 26, color: Colors.black, fontWeight: FontWeight.w400),
+            titleTextStyle: TextStyle(
+                fontSize: 26,
+                color: pagindex == 1 ? colorRead.fontcolort : Colors.black,
+                fontWeight: FontWeight.w400),
           ),
           body: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -140,43 +167,79 @@ class _MainappState extends State<Mainapp> {
               child: IndexedStack(
                   index: pagindex, children: _pags)), //_pags[pagindex]
 
-          bottomNavigationBar: BottomNavigationBar(
-              backgroundColor: const Color.fromARGB(
-                  255, 235, 246, 251), // o el color que tú uses
-              selectedItemColor: const Color.fromARGB(255, 12, 112, 179)
-                  .withOpacity(1), // color cuando está activo
-              unselectedItemColor: Colors.grey, // color cuando no está activo
-              onTap: (index) {
-                setState(() {
-                  pagindex = index;
-                });
-              },
-              currentIndex: pagindex,
-              selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
-              unselectedLabelStyle:
-                  const TextStyle(fontWeight: FontWeight.normal),
-              items: [
-                const BottomNavigationBarItem(
-                    icon: Icon(CupertinoIcons.book_fill), label: "Oraciones"),
-                BottomNavigationBarItem(
-                    icon: Image.asset(
-                      'assets/icons/bible_unselected.png',
-                      width: 26,
-                      height: 26,
-                    ),
-                    activeIcon: Image.asset(
-                      'assets/icons/bible_selected.png',
-                      width: 26,
-                      height: 26,
-                    ),
-                    label: "Evangelio"),
-                const BottomNavigationBarItem(
-                    icon: Icon(CupertinoIcons.gear_alt_fill),
-                    label: "Santo Rosario"),
-                const BottomNavigationBarItem(
-                    icon: Icon(CupertinoIcons.calendar_today),
-                    label: "Eventos"),
-              ]),
+          bottomNavigationBar: Container(
+              decoration: BoxDecoration(
+                color: Colors.white, // Fondo blanco para la barra
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08), // Sombra muy suave
+                    blurRadius: 10, // Qué tan difuminada es
+                    offset: const Offset(
+                        0, -5), // EL TRUCO: -5 hace que la sombra suba
+                  ),
+                ],
+              ),
+              child: BottomNavigationBar(
+                  type: BottomNavigationBarType.fixed, // 👈 CLAVE
+                  backgroundColor: const Color.fromARGB(255, 255, 255,
+                      255), // const Color.fromARGB(255, 209, 233, 248), // o el color que tú uses
+                  selectedItemColor: const Color.fromARGB(255, 12, 112, 179)
+                      .withOpacity(1), // color cuando está activo
+                  unselectedItemColor: const Color.fromARGB(
+                      255, 46, 46, 46), // color cuando no está activo
+                  onTap: (index) {
+                    setState(() {
+                      pagindex = index;
+                    });
+                  },
+                  currentIndex: pagindex,
+                  selectedLabelStyle:
+                      const TextStyle(fontWeight: FontWeight.bold),
+                  unselectedLabelStyle:
+                      const TextStyle(fontWeight: FontWeight.normal),
+                  items: [
+                    BottomNavigationBarItem(
+                        backgroundColor:
+                            const Color.fromARGB(255, 224, 244, 255),
+                        icon: Image.asset(
+                          'assets/icons/r3.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        activeIcon: Image.asset(
+                          'assets/icons/r1.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        label: "Oraciones"),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(
+                          'assets/icons/bible_unselected2.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        activeIcon: Image.asset(
+                          'assets/icons/bible_selected.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        label: "Evangelio"),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(
+                          'assets/icons/rosary23.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        activeIcon: Image.asset(
+                          'assets/icons/rosary235.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        label: "Santo Rosario"),
+                    const BottomNavigationBarItem(
+                        icon: Icon(Icons.calendar_month_sharp),
+                        label: "Eventos"),
+                  ])),
         ));
   }
 }

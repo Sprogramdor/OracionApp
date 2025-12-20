@@ -135,43 +135,4 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
               ],
             )));
   }
-/*
-  @override
-  Widget build(BuildContext context) {
-    final fuente = context.read<FuenteProvider>();
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ListTile(
-          title: Text("Pequeña"),
-          onTap: () {
-            fuente.cambiarFuente(10);
-            Navigator.pop(context);
-          },
-        ),
-        ListTile(
-          title: Text("Normal"),
-          onTap: () {
-            fuente.cambiarFuente(16);
-            Navigator.pop(context);
-          },
-        ),
-        ListTile(
-          title: Text("Grande"),
-          onTap: () {
-            fuente.cambiarFuente(22);
-            Navigator.pop(context);
-          },
-        ),
-        ListTile(
-          title: Text("Gigante"),
-          onTap: () {
-            fuente.cambiarFuente(26);
-            Navigator.pop(context);
-          },
-        ),
-      ],
-    );
-  }*/
 }

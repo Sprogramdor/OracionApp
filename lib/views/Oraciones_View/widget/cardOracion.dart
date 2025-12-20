@@ -51,7 +51,7 @@ class Cardoracion extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // Texto principal
-                const SizedBox(width: 75),
+                const SizedBox(width: 77),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +63,7 @@ class Cardoracion extends StatelessWidget {
                           fontWeight: FontWeight.w400,
                           fontSize: 18,
                         ),
-                        maxLines: 2,
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const Spacer()
@@ -74,19 +74,31 @@ class Cardoracion extends StatelessWidget {
                 //const Icon(Icons.chevron_right, size: 20),
               ],
             ),
-            // Imagen posicionada
             Positioned(
-              bottom: 5,
-              top: 8,
-              // right: 5,
-              left: 6,
-              child: Image.asset(
-                'assets/hands.png',
-                width: 55,
-                height: 55,
-                fit: BoxFit.contain,
+                bottom: 5,
+                top: 8,
+                // right: 5,
+                left: 4,
+                child: Image.asset(
+                  'assets/d1.png',
+                  width: 55,
+                  height: 55,
+                  fit: BoxFit.contain,
+                )),
+
+            // Imagen posicionada
+            if (!orc.load)
+              const Positioned(
+                // bottom: 93,
+                top: 95,
+                right: 3,
+                //left: 2,
+                child: Icon(
+                  // Icons.account_circle_outlined,
+                  Icons.star_border_purple500_rounded,
+                  color: AppColors.inactivedColor,
+                ),
               ),
-            ),
           ],
         ),
       ),

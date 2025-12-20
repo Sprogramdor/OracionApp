@@ -126,7 +126,7 @@ class _NeworacionState extends State<Neworacion> {
   @override
   Widget build(BuildContext context) {
     return LoaderOverlay(
-        overlayColor: const Color.fromARGB(193, 29, 20, 1),
+        overlayColor: const Color.fromARGB(150, 3, 2, 37),
         overlayWidgetBuilder: (progress) {
           return Center(
             child: Column(

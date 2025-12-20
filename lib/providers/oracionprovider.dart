@@ -122,6 +122,9 @@ class OracionProvider extends ChangeNotifier {
           lista.where((o) => o.titulo.toLowerCase().contains(_query)).toList();
     }
 
+    lista.sort(
+        (a, b) => a.titulo.toLowerCase().compareTo(b.titulo.toLowerCase()));
+
     return lista;
   }
 }

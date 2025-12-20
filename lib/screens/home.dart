@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
@@ -48,6 +50,17 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
 
     Future.microtask(() async {
       await PreferencesViewModel().init();
+
+      double fot = PreferencesViewModel().obtenerPreferencia("OracionF");
+      int idcolor = PreferencesViewModel().obtenerPreferencia("ColorLecture");
+      print(fot);
+
+      final providerfont = context.read<FuenteProvider>();
+
+      final providercolor = context.read<LecturaProvider>();
+
+      providerfont.cambiarFuente(fot);
+      providercolor.cambiarColor(idcolor);
 
       final provider = context.read<OracionProvider>();
       provider.descaOraciones();
@@ -117,7 +130,7 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
           children: [
             const SizedBox(height: 30),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25.5),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: TextField(
                 controller: controller,
                 focusNode: focusNode,
@@ -262,31 +275,6 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
                 },
               ),
             )
-
-            /*/Expanded(
-              child: provedor.oracionesFiltradas.isEmpty
-                  ? const Center(
-                      child: Text(
-                        "No hay resultados.",
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    )
-                  : Consumer<OracionProvider>(
-                      builder: (_, provider, __) {
-                        return ListView.builder(
-                          controller: _scrollController,
-                          itemCount: provider.oracionesFiltradas.length,
-                          itemBuilder: (_, i) {
-                            final o = provider.oracionesFiltradas[i];
-                            return Cardoracion(
-                              orc: o,
-                              titulo: o.titulo,
-                            );
-                          },
-                        );
-                      },
-                    ),
-            )*/
           ],
         ),
 

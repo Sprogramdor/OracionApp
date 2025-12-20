@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AppColors {
@@ -11,7 +12,8 @@ class AppColors {
   static const Color backgroundColor = Color.fromARGB(255, 244, 251, 255);
 //Color(0xFFE8F7FE);
 //Color(0xFFE9EDF6)
-
+  static const Color calidoLectura = Color.fromARGB(255, 255, 249, 232);
+  static const Color negroLectura = CupertinoColors.darkBackgroundGray;
   // Color de fondo
   static const Color bgPrimaryColor = Color(0xFF7454FF); // Color de fondo
 
@@ -41,4 +43,18 @@ class AppColors {
   static const Color textSnack = Color(0xFFFFFFFF);
   static const Color textSnackWarning = Color(0xFFFFFFFF);
   static const Color textSnackError = Color(0xFFFFFFFF);
+
+  Color getcolor(String nombre) {
+    Color c = AppColors.backgroundColor;
+
+    switch (nombre) {
+      case "backgroundColor":
+        c = AppColors.backgroundColor;
+        break;
+      case "negroLectura":
+        c = AppColors.blackColor;
+    }
+
+    return c;
+  }
 }

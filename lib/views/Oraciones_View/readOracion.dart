@@ -10,11 +10,14 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/models/oracion.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
+import 'package:mi_app_oraciones/utils/colors.dart';
 
 import 'package:mi_app_oraciones/views/Oraciones_View/newOracion.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/widget/dialogdelete.dart';
+import 'package:mi_app_oraciones/widgets/lecturamode.dart';
 import 'package:open_settings_plus/core/open_settings_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:icons_plus/icons_plus.dart';
@@ -42,6 +45,7 @@ class _ReadoracionState extends State<Readoracion> {
   late Oracion oracionActual;
   int opcionSeleccionada = 0;
   late TtsProvider ttspeak;
+  bool isLatin = false;
 
   // TTSManager tts = TTSManager();
   OpenSettingsPlusAndroid settings = OpenSettingsPlusAndroid();
@@ -143,6 +147,7 @@ class _ReadoracionState extends State<Readoracion> {
     oracionActual = widget.or!;
 
     controller.document = Document.fromJson(oracionActual.contenido);
+    controller.readOnly = true;
 
     print('Codigo uid${widget.or!.uid}');
     ttspeak = context.read<TtsProvider>();
@@ -193,6 +198,19 @@ class _ReadoracionState extends State<Readoracion> {
     );
   }
 
+  void _mostrarSelectorColor(BuildContext context) {
+    // _mostrarSelectorDeFuente(context);
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+      ),
+      context: context,
+      builder: (_) => const lecturaButtomSheet(
+        nameColor: "ColorLecture",
+      ),
+    );
+  }
+
   void eliminar() {
     showModalBottomSheet(
       context: context,
@@ -225,7 +243,7 @@ class _ReadoracionState extends State<Readoracion> {
   @override
   Widget build(BuildContext context) {
     final fuente = context.watch<FuenteProvider>();
-    final tts = context.watch<TtsProvider>();
+    final colorRead = context.watch<LecturaProvider>();
 
     return LoaderOverlay(
         overlayColor: const Color.fromARGB(193, 29, 20, 1),
@@ -252,12 +270,12 @@ class _ReadoracionState extends State<Readoracion> {
           );
         },
         child: Scaffold(
-          backgroundColor: const Color.fromARGB(255, 255, 249, 232),
+          backgroundColor: colorRead.colorselect,
           appBar: AppBar(
-            surfaceTintColor: const Color.fromARGB(255, 255, 249, 232),
-            backgroundColor: const Color.fromARGB(255, 255, 249, 232),
+            surfaceTintColor: colorRead.colorselect,
+            backgroundColor: colorRead.colorselect,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new),
+              icon: Icon(Icons.arrow_back_ios_new, color: colorRead.fontcolort),
               tooltip: 'Salir',
               onPressed: () {
                 setState(() {});
@@ -267,38 +285,51 @@ class _ReadoracionState extends State<Readoracion> {
               },
             ),
             actions: [
-              SizedBox(
-                width: 140, // ⬅️ ajusta el ancho aquí
-                child: SegmentedButtonSlide(
-                  selectedEntry: opcionSeleccionada,
-                  onChange: (selected) {
-                    setState(() => opcionSeleccionada = selected);
+              if (oracionActual.contenidolatin.isNotEmpty)
+                SizedBox(
+                  width: 140, // ⬅️ ajusta el ancho aquí
+                  child: SegmentedButtonSlide(
+                    selectedEntry: opcionSeleccionada,
+                    onChange: (selected) {
+                      setState(() {
+                        opcionSeleccionada = selected;
 
-                    Provider.of<OracionProvider>(context, listen: false)
-                        .setFiltro(selected == 0 ? 0 : 1);
-                  },
-                  entries: const [
-                    SegmentedButtonSlideEntry(label: "Español"),
-                    SegmentedButtonSlideEntry(label: "Latín"),
-                  ],
-                  colors: const SegmentedButtonSlideColors(
-                    barColor: Color.fromARGB(255, 199, 185, 140),
-                    backgroundSelectedColor: Color.fromARGB(255, 255, 253, 196),
-                  ),
-                  margin: const EdgeInsets.only(right: 16, top: 10),
-                  height: 20,
-                  padding: const EdgeInsets.all(5),
-                  borderRadius: BorderRadius.circular(5),
-                  selectedTextStyle: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black,
-                  ),
-                  unselectedTextStyle: const TextStyle(
-                    fontWeight: FontWeight.w400,
-                    color: Color.fromARGB(255, 74, 72, 72),
+                        if (selected == 1) {
+                          controller.document =
+                              Document.fromJson(oracionActual.contenidolatin);
+                          controller.readOnly = true;
+                          ttspeak.stop();
+                          isLatin = true;
+                        } else {
+                          controller.document =
+                              Document.fromJson(oracionActual.contenido);
+                          controller.readOnly = true;
+                          isLatin = false;
+                        }
+                      });
+                    },
+                    entries: const [
+                      SegmentedButtonSlideEntry(label: "Español"),
+                      SegmentedButtonSlideEntry(label: "Latín"),
+                    ],
+                    colors: const SegmentedButtonSlideColors(
+                      barColor: Color.fromARGB(75, 80, 80, 80),
+                      backgroundSelectedColor: AppColors.active,
+                    ),
+                    margin: const EdgeInsets.only(right: 16, top: 10),
+                    height: 20,
+                    padding: const EdgeInsets.all(5),
+                    borderRadius: BorderRadius.circular(4),
+                    selectedTextStyle: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black,
+                    ),
+                    unselectedTextStyle: const TextStyle(
+                      fontWeight: FontWeight.w400,
+                      color: Color.fromARGB(255, 74, 72, 72),
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
           bottomNavigationBar: ClipRect(
@@ -308,8 +339,16 @@ class _ReadoracionState extends State<Readoracion> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.08), // Sombra muy suave
+                      blurRadius: 10, // Qué tan difuminada es
+                      offset: const Offset(
+                          0, -5), // EL TRUCO: -5 hace que la sombra suba
+                    )
+                  ],
                   color:
-                      const Color.fromARGB(255, 255, 255, 255).withOpacity(0.2),
+                      const Color.fromARGB(255, 255, 255, 255).withOpacity(0.3),
                   border: const Border(
                       top: BorderSide(color: Color.fromARGB(23, 15, 15, 15))),
                 ),
@@ -322,13 +361,14 @@ class _ReadoracionState extends State<Readoracion> {
                             onPressed: () {
                               _mostrarSelectorDeFuente(context);
                             },
-                            icon: const Icon(
+                            icon: Icon(
                               CupertinoIcons.textformat_size,
-                              color: Color.fromARGB(255, 0, 0, 0),
+                              color: colorRead.fontcolort,
                             )),
                         IconButton(
-                            tooltip: 'Color de fondo',
+                            tooltip: 'Color de página',
                             onPressed: () {
+                              _mostrarSelectorColor(context);
                               // _mostrarSelectorDeFuente(context);
                               // openGoogleTtsSettings();
                               //   openTtsSettings22(context);
@@ -337,9 +377,9 @@ class _ReadoracionState extends State<Readoracion> {
 
                               print(controller.document.toPlainText());
                             },
-                            icon: const Icon(
+                            icon: Icon(
                               CupertinoIcons.brightness,
-                              color: Color.fromARGB(255, 0, 0, 0),
+                              color: colorRead.fontcolort,
                             )),
                       ],
                     ),
@@ -350,45 +390,46 @@ class _ReadoracionState extends State<Readoracion> {
                     const Spacer(),
 
                     // ÍCONOS DERECHA  CupertinoIcons.circle_lefthalf_fill
-                    //CupertinoIcons.moon
-                    //CupertinoIcons.speaker_1
-                    Consumer<TtsProvider>(
-                      builder: (_, tts, __) {
-                        return IconButton(
-                          tooltip: 'hablar',
-                          onPressed: () async {
-                            if (!tts.hasSpanish) {
-                              final ok =
-                                  await tts.promptInstallIfNeeded(context);
-                              if (!ok) return;
-                            }
 
-                            if (!tts.reproduce) {
-                              tts.speak(
-                                  "${oracionActual.titulo}\n\n${controller.document.toPlainText()}");
-                            } else {
-                              tts.stop();
-                            }
-                          },
-                          icon: !tts.reproduce
-                              ? const Icon(CupertinoIcons.speaker_1,
-                                  color: Colors.black, size: 28)
-                              : const Icon(CupertinoIcons.stop_circle,
-                                  color: Colors.black, size: 28),
-                        );
-                      },
-                    ),
+                    if (!isLatin)
+                      Consumer<TtsProvider>(
+                        builder: (_, tts, __) {
+                          return IconButton(
+                            tooltip: 'Leer oración',
+                            onPressed: () async {
+                              if (!tts.hasSpanish) {
+                                final ok =
+                                    await tts.promptInstallIfNeeded(context);
+                                if (!ok) return;
+                              }
+
+                              if (!tts.reproduce) {
+                                tts.speak(
+                                    "${oracionActual.titulo}\n\n${controller.document.toPlainText()}");
+                              } else {
+                                tts.stop();
+                              }
+                            },
+                            icon: !tts.reproduce
+                                ? Icon(CupertinoIcons.speaker_1,
+                                    color: colorRead.fontcolort, size: 28)
+                                : Icon(CupertinoIcons.stop_circle,
+                                    color: colorRead.fontcolort, size: 28),
+                          );
+                        },
+                      ),
 
                     const SizedBox(width: 20),
-                    //Icon(FontAwesome.fonticons_brand, size: 28),
 
                     Row(
                       children: [
                         if (!(oracionActual.load))
                           PopupMenuButton<String>(
                             color: Colors.white,
+                            iconColor: colorRead.fontcolort,
                             onSelected: (value) async {
                               if (value == '1') {
+                                ttspeak.stop();
                                 final oracionedit = await Navigator.push(
                                   context,
                                   MaterialPageRoute(
@@ -408,6 +449,7 @@ class _ReadoracionState extends State<Readoracion> {
                                       oracionActual.contenido);
                                 }
                               } else if (value == '2') {
+                                ttspeak.stop();
                                 // Acción para opción 2 --------------------------
                                 eliminar();
                               }
@@ -462,44 +504,6 @@ class _ReadoracionState extends State<Readoracion> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /* Row(
-                  children: [
-                    const Spacer(), // empuja el widget a la derecha
-                    SizedBox(
-                      width: 150, // ⬅️ ajusta el ancho aquí
-                      child: SegmentedButtonSlide(
-                        selectedEntry: opcionSeleccionada,
-                        onChange: (selected) {
-                          setState(() => opcionSeleccionada = selected);
-
-                          Provider.of<OracionProvider>(context, listen: false)
-                              .setFiltro(selected == 0 ? 0 : 1);
-                        },
-                        entries: const [
-                          SegmentedButtonSlideEntry(label: "Español"),
-                          SegmentedButtonSlideEntry(label: "Latín"),
-                        ],
-                        colors: SegmentedButtonSlideColors(
-                          barColor: const Color.fromARGB(255, 199, 185, 140),
-                          backgroundSelectedColor:
-                              const Color.fromARGB(255, 250, 247, 163),
-                        ),
-                        margin: const EdgeInsets.only(right: 16, top: 10),
-                        height: 20,
-                        padding: const EdgeInsets.all(6),
-                        borderRadius: BorderRadius.circular(6),
-                        selectedTextStyle: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: Colors.black,
-                        ),
-                        unselectedTextStyle: const TextStyle(
-                          fontWeight: FontWeight.w400,
-                          color: Color.fromARGB(255, 74, 72, 72),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),*/
                 MediaQuery(
                   data: MediaQuery.of(context)
                       .copyWith(textScaler: TextScaler.linear(fuente.mediaQ)),
@@ -507,8 +511,10 @@ class _ReadoracionState extends State<Readoracion> {
                     textAlign: TextAlign.center,
                     //maxLines: 2,
                     oracionActual.titulo,
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: colorRead.fontcolort),
                   ),
                 ),
                 const SizedBox(height: 15),
@@ -517,12 +523,27 @@ class _ReadoracionState extends State<Readoracion> {
                       .copyWith(textScaler: TextScaler.linear(fuente.mediaQ)),
                   child: QuillEditor.basic(
                     controller: controller,
-                    config: const QuillEditorConfig(
+                    config: QuillEditorConfig(
                       scrollable: false,
                       enableInteractiveSelection: false,
                       padding: EdgeInsets.all(8),
-                      customStyles:
-                          DefaultStyles(), // no toques estilos individuales
+                      customStyles: DefaultStyles(
+                        paragraph: DefaultTextBlockStyle(
+                            TextStyle(
+                              color: colorRead
+                                  .fontcolort, // Tu color personalizado
+                            ),
+                            const HorizontalSpacing(
+                                0, 0), // Espaciado vertical (antes, después)
+                            const VerticalSpacing(0, 0),
+                            const VerticalSpacing(0, 0),
+                            BoxDecoration(
+                                border: Border
+                                    .all())), // Espaciado interno// Espaciado interno
+                        // Atributos
+                      ),
+
+                      // no toques estilos individuales
                       checkBoxReadOnly: true,
                     ),
                   ),

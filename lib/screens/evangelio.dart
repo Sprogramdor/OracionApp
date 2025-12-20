@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/evengelioViewModel.dart';
 import 'package:html_unescape/html_unescape.dart';
@@ -55,6 +56,7 @@ class _EvangelioState extends State<Evangelio> {
     final unescape = HtmlUnescape();
 
     final fuente = context.watch<FuenteProvider>();
+    final colorRead = context.watch<LecturaProvider>();
 
     String cleanHtml(String htmlText) {
       String sinEtiquetas = htmlText
@@ -83,10 +85,10 @@ class _EvangelioState extends State<Evangelio> {
                 children: [
                   const Icon(Icons.wifi_off, size: 60, color: Colors.grey),
                   const SizedBox(height: 16),
-                  const Text(
+                  Text(
                     'No hay conexión o hubo un error',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18),
+                    style: TextStyle(fontSize: 18, color: colorRead.fontcolort),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -96,8 +98,14 @@ class _EvangelioState extends State<Evangelio> {
                       foregroundColor: WidgetStateProperty.all(Colors.white),
                     ),
                     onPressed: _recargar,
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Reintentar'),
+                    icon: Icon(
+                      Icons.refresh,
+                      color: colorRead.fontcolort,
+                    ),
+                    label: Text(
+                      'Reintentar',
+                      style: TextStyle(color: colorRead.fontcolort),
+                    ),
                   ),
                 ],
               ),
@@ -127,8 +135,10 @@ class _EvangelioState extends State<Evangelio> {
                       children: [
                         Text(
                           "Hoy $fechaFormateada",
-                          style: const TextStyle(
-                              fontSize: 22, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: colorRead.fontcolort),
                         ),
                       ],
                     ),
@@ -156,7 +166,8 @@ class _EvangelioState extends State<Evangelio> {
                                     'Lectura del Día',
                                     style: TextStyle(
                                         fontSize: fuente.fontSize,
-                                        fontWeight: FontWeight.bold),
+                                        fontWeight: FontWeight.bold,
+                                        color: colorRead.fontcolort),
                                   )),
                               const SizedBox(width: 30),
                               //Image.asset('assets/book6.png',width: 35, height: 32),
@@ -168,7 +179,9 @@ class _EvangelioState extends State<Evangelio> {
                                   textScaler: TextScaler.linear(mediaQ)),
                               child: Text(
                                 cleanHtml(data.lecturaDelDia),
-                                style: TextStyle(fontSize: fuente.fontSize),
+                                style: TextStyle(
+                                    fontSize: fuente.fontSize,
+                                    color: colorRead.fontcolort),
                               )),
                           const SizedBox(height: 50),
                           Visibility(
@@ -183,7 +196,8 @@ class _EvangelioState extends State<Evangelio> {
                                     'Evangelio del Día',
                                     style: TextStyle(
                                         fontSize: fuente.fontSize,
-                                        fontWeight: FontWeight.bold),
+                                        fontWeight: FontWeight.bold,
+                                        color: colorRead.fontcolort),
                                   ),
                                 ),
                                 const SizedBox(width: 30),
@@ -196,7 +210,9 @@ class _EvangelioState extends State<Evangelio> {
                                   textScaler: TextScaler.linear(mediaQ)),
                               child: Text(
                                 cleanHtml(data.santoEvangelio),
-                                style: TextStyle(fontSize: fuente.fontSize),
+                                style: TextStyle(
+                                    fontSize: fuente.fontSize,
+                                    color: colorRead.fontcolort),
                               )),
                         ],
                       ),
@@ -210,41 +226,4 @@ class _EvangelioState extends State<Evangelio> {
       },
     );
   }
-
-  /* void _mostrarSelectorDeFuente(BuildContext context) {
-    showModalBottomSheet(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
-        ),
-        backgroundColor: Colors.white,
-        context: context,
-        builder: (_) => sizeButtomSheet(
-              currentFontSize: fontSizeN,
-              onFontSizeChanged: (nuevoValor) {
-                setState(() {
-                  fontSizeN = nuevoValor;
-                  // mediaQ = (mediaQ + 0.1);
-                  switch (nuevoValor) {
-                    case 10:
-                      mediaQ = 0.9;
-                      break;
-
-                    case 16:
-                      mediaQ = 1.2;
-                      break;
-                    case 22:
-                      mediaQ = 1.6;
-                      break;
-
-                    case 26:
-                      mediaQ = 1.8;
-                      break;
-                    default:
-                      mediaQ = 1.2;
-                    // código si no coincide ningún caso
-                  }
-                });
-              },
-            ));
-  }*/
 }
