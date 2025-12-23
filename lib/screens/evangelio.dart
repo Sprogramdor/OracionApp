@@ -37,6 +37,10 @@ class _EvangelioState extends State<Evangelio> {
     fguardada = pref.obtenerPreferencia('fechaSave') ?? 'sin fecha';
     String today = DateTime.now().toIso8601String().substring(0, 10);
 
+//final prefs = await SharedPreferences.getInstance();
+
+    //  double? fp = prefs.getDouble("OracionF");
+
     if (fguardada == today) {
       bandera = true;
     } else {

@@ -107,29 +107,6 @@ class Oracionviewmodel {
     return result;
   }
 
-  Future<List<Oracion>> cargarOracionesDesdeArchivos() async {
-    final baseDir = await getApplicationDocumentsDirectory();
-    final oracionesDir = Directory('${baseDir.path}/oraciones');
-
-    // Asegúrate de que la carpeta exista
-    if (!await oracionesDir.exists()) {
-      await oracionesDir.create(recursive: true); // crea si no existe
-    }
-
-    final files = oracionesDir.listSync(); // 👈 archivos dentro de /oraciones
-
-    final List<Oracion> oraciones = [];
-
-    for (var file in files) {
-      if (file is File && file.path.endsWith('.json')) {
-        final contenido = await file.readAsString();
-        final Map<String, dynamic> json = jsonDecode(contenido);
-        oraciones.add(Oracion.fromJson(json));
-      }
-    }
-    return oraciones;
-  }
-
   Future<bool> borrarOracionPorId(String id) async {
     final dir = await getApplicationDocumentsDirectory();
     final carpeta = Directory('${dir.path}/oraciones');
@@ -149,40 +126,6 @@ class Oracionviewmodel {
     }
 
     return bandera;
-  }
-
-  Future<void> descargarOraciones(int v) async {
-    final dir = await getApplicationDocumentsDirectory();
-    final carpetaOraciones = Directory('${dir.path}/oraciones/online');
-    print("📁 Carpeta oraciones: ${carpetaOraciones.path}");
-
-    if (!await carpetaOraciones.exists()) {
-      await carpetaOraciones.create(recursive: true);
-    }
-
-    final url = Uri.parse(
-        "https://raw.githubusercontent.com/Sprogramdor/oraciones_data/refs/heads/main/oraciones.json");
-
-    try {
-      final response = await http.get(url);
-
-      if (response.statusCode == 200) {
-        // Guardar archivo en la carpeta local
-        final archivo = File('${carpetaOraciones.path}/oraciones.json');
-        await archivo.writeAsString(response.body);
-
-        // Actualizar versión local
-        final prefs = await SharedPreferences.getInstance();
-        prefs.setInt(
-            "oraciones_version", v); // <- pones la que venga del servidor
-
-        print("📥 Oraciones descargadas y guardadas.");
-      } else {
-        print("❌ Error al descargar oraciones");
-      }
-    } catch (e) {
-      print("⚠️ Error: $e");
-    }
   }
 
   Future<void> descargarOracionesoptmius(int v) async {
@@ -225,67 +168,6 @@ class Oracionviewmodel {
   void _writeFileIsolate(Map<String, String> payload) {
     final file = File(payload['path']!);
     file.writeAsStringSync(payload['data']!);
-  }
-
-  Future<List<Oracion>> cargarOracionesOnlinez() async {
-    final baseDir = await getApplicationDocumentsDirectory();
-    final file = File('${baseDir.path}/oraciones/online/oraciones.json');
-    print("📄 Buscando archivo en: ${file.path}");
-
-    if (!await file.exists()) {
-      print("⚠️ No existe oraciones.json aún");
-      return [];
-    }
-
-    try {
-      final contenido = await file.readAsString();
-      final data = jsonDecode(contenido);
-
-      // 👉 Si viene como { "oraciones": [ ... ] }
-      if (data is Map<String, dynamic> && data.containsKey("oraciones")) {
-        final lista = data["oraciones"] as List;
-        return lista.map((e) => Oracion.fromJson(e)).toList();
-      }
-
-      // 👉 Si viene como lista directa: [ {...}, {...} ]
-      if (data is List) {
-        return data.map((e) => Oracion.fromJson(e)).toList();
-      }
-
-      print("⚠️ Formato inesperado en oraciones.json");
-      return [];
-    } catch (e) {
-      print("⚠️ Error leyendo oraciones.json: $e");
-      return [];
-    }
-  }
-
-  Future<List<Oracion>> cargarOracionesOnline() async {
-    final baseDir = await getApplicationDocumentsDirectory();
-    final file = File('${baseDir.path}/oraciones/online/oraciones.json');
-    print("📄 Buscando archivo en: ${file.path}");
-
-    if (!await file.exists()) {
-      print("⚠️ No existe oraciones.json aún");
-      return [];
-    }
-
-    try {
-      final contenido = await file.readAsString();
-      final data = jsonDecode(contenido);
-
-      if (data is List) {
-        return data
-            .map((e) => Oracion.fromJson(Map<String, dynamic>.from(e)))
-            .toList();
-      }
-
-      print("⚠️ Formato inesperado en oraciones.json");
-      return [];
-    } catch (e) {
-      print("⚠️ Error leyendo oraciones.json: $e");
-      return [];
-    }
   }
 
   Future<List<Oracion>> cargarOracionesOnline3() async {

@@ -136,7 +136,7 @@ class _MainappState extends State<Mainapp> {
                               ),
                               context: context,
                               builder: (_) => const sizeButtomSheet(
-                                nameFontSize: "evangelioF",
+                                nameFontSize: "OracionF",
                               ),
                             );
                           },

@@ -63,7 +63,7 @@ class OracionProvider extends ChangeNotifier {
   Future<void> descaOraciones() async {
     final prefs = await SharedPreferences.getInstance();
 
-    await Funciones().verificarVersionYActualizar(viewModel, prefs);
+    await Funciones().verificarVersionYActualizar(prefs);
     final oracionesLocal = prefs.getInt("oraciones_version") ?? 0;
     await viewModel.descargarOracionesoptmius(oracionesLocal);
 

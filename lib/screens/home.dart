@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:mi_app_oraciones/providers/eventosprovider.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
@@ -50,20 +51,22 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
 
     Future.microtask(() async {
       await PreferencesViewModel().init();
-
-      double fot = PreferencesViewModel().obtenerPreferencia("OracionF");
-      int idcolor = PreferencesViewModel().obtenerPreferencia("ColorLecture");
-      print(fot);
-
       final providerfont = context.read<FuenteProvider>();
 
       final providercolor = context.read<LecturaProvider>();
+      double fot = PreferencesViewModel().obtenerPreferencia("OracionF") ??
+          providerfont.fontSize;
+      int idcolor = PreferencesViewModel().obtenerPreferencia("ColorLecture") ??
+          providercolor.fontSize;
 
       providerfont.cambiarFuente(fot);
       providercolor.cambiarColor(idcolor);
 
       final provider = context.read<OracionProvider>();
       provider.descaOraciones();
+
+      final provider2 = context.read<Eventosprovider>();
+      provider2.descaOraciones();
     });
 
     focusNode = FocusNode();
@@ -120,7 +123,6 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
 
   @override
   Widget build(BuildContext context) {
-    final provedor = context.watch<OracionProvider>();
     super.build(context); // NECESARIO
     return Stack(
       children: [

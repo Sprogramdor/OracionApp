@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mi_app_oraciones/app.dart';
+import 'package:mi_app_oraciones/providers/eventosprovider.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
@@ -21,6 +22,7 @@ void main() async {
             create: (_) => OracionProvider()..cargarOraciones()),
         ChangeNotifierProvider(create: (_) => FuenteProvider()),
         ChangeNotifierProvider(create: (_) => LecturaProvider()),
+        ChangeNotifierProvider(create: (_) => Eventosprovider()),
         ChangeNotifierProvider(create: (_) => TtsProvider()),
       ],
       child: const MyApp(),
