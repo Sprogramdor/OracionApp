@@ -18,7 +18,7 @@ class _EventosState extends State<Eventos> {
 
   //
   late int indiceMesActual;
-
+  bool v = false;
   @override
   void initState() {
     super.initState();
@@ -43,11 +43,42 @@ class _EventosState extends State<Eventos> {
   ];
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      // Recomendado para evitar desbordamiento
-      child: Column(
-        children: [
-          // SECCIÓN 1: Saludo
+    return Column(
+      children: [
+        const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: EdgeInsetsGeometry.only(left: 20),
+            child: Text(
+              "Santo del Día",
+              //textAlign: TextAlign.left,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ]),
+
+        if (v == true)
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              children: [
+                Image.asset(
+                  "assets/cri.png",
+                  height: 120,
+                  width: 120,
+                  // Si no tienes la imagen aún, puedes usar un Icon para probar:
+                  // child: Icon(Icons.person, size: 100, color: Colors.grey),
+                ),
+                const SizedBox(height: 15),
+                const Text(
+                  "¡Tarjeta card.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+                ),
+              ],
+            ),
+          )
+        // SECCIÓN 1: Saludo
+        else
           Padding(
             padding: const EdgeInsets.all(20.0),
             child: Column(
@@ -69,163 +100,175 @@ class _EventosState extends State<Eventos> {
             ),
           ),
 
-          // const Divider(thickness: 1), // Línea divisoria
+        // const Divider(thickness: 1), // Línea divisoria
 
-          // SECCIÓN 2: Selector de Mes
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
-            child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start, // Alinea a la izquierda
-              children: [
-                Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.spaceBetween, // Separa título de botón
-                  children: [
-                    const Text(
-                      "Fiestas Litúrgicas",
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
-                    // Botón sutil para regresar al mes actual
-                    TextButton.icon(
-                      onPressed: () {
-                        setState(() {
-                          indiceMesActual = DateTime.now().month - 1;
-                        });
-                      },
-                      icon: const Icon(Icons.today,
-                          size: 18, color: AppColors.primaryColor),
-                      label: const Text(
-                        "Hoy",
-                        style: TextStyle(
-                            color: AppColors.primaryColor,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        visualDensity: VisualDensity.compact,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  "Seleccionar mes:",
-                  style: TextStyle(
-                      fontSize: 14, color: Color.fromARGB(255, 90, 89, 89)),
-                ),
-                // Contenedor para que el dropdown se vea como en la imagen
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 10),
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      decoration: BoxDecoration(
-                        color: AppColors
-                            .inactive, // Un fondo suave para resaltar el control
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // Flecha Izquierda
-                          IconButton(
-                            icon: const Icon(Icons.chevron_left),
-                            onPressed: () {
-                              setState(() {
-                                // Si es Enero (0), vuelve a Diciembre (11), si no, resta 1
-                                indiceMesActual = (indiceMesActual == 0)
-                                    ? 11
-                                    : indiceMesActual - 1;
-                              });
-                            },
-                          ),
-
-                          // Nombre del Mes
-                          Expanded(
-                              child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 300),
-                            child: Text(
-                              meses[indiceMesActual],
-                              key: ValueKey<int>(
-                                  indiceMesActual), // Importante para que Flutter sepa que cambió
-                              style: const TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.w500),
-                            ),
-                          )),
-
-                          // Flecha Derecha
-                          IconButton(
-                            icon: const Icon(Icons.chevron_right),
-                            onPressed: () {
-                              setState(() {
-                                // Si es Diciembre (11), vuelve a Enero (0), si no, suma 1
-                                indiceMesActual = (indiceMesActual == 11)
-                                    ? 0
-                                    : indiceMesActual + 1;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-
-          // SECCIÓN 3: Sin eventos
-
-          Consumer<Eventosprovider>(
-            builder: (_, provider, __) {
-              // ESTADO 1 → cargando
-              if (provider.cargando) {
-                return Center(
-                  child: LoadingAnimationWidget.hexagonDots(
-                      color: AppColors.primaryColor, size: 45),
-                );
-              }
-
-              // ESTADO 2 → terminó pero no hay nada
-              if (provider.cargado && provider.oracionesFiltradas.isEmpty) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 40.0),
-                  child: Column(
-                    children: [
-                      Icon(Icons.calendar_today_outlined,
-                          size: 80, color: Colors.grey[600]),
-                      const SizedBox(height: 10),
-                      const Text(
-                        "Sin eventos",
-                        style: TextStyle(
-                            color: Color.fromARGB(255, 90, 90, 90),
-                            fontSize: 16),
-                      ),
-                    ],
+        // SECCIÓN 2: Selector de Mes
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+          child: Column(
+            crossAxisAlignment:
+                CrossAxisAlignment.start, // Alinea a la izquierda
+            children: [
+              Row(
+                mainAxisAlignment:
+                    MainAxisAlignment.spaceBetween, // Separa título de botón
+                children: [
+                  const Text(
+                    "Fiestas Litúrgicas",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                );
-              }
+                  // Botón sutil para regresar al mes actual
+                  TextButton.icon(
+                    onPressed: () {
+                      setState(() {
+                        indiceMesActual = DateTime.now().month - 1;
+                        Provider.of<Eventosprovider>(context, listen: false)
+                            .setQuery(meses[indiceMesActual]);
+                      });
+                    },
+                    icon: const Icon(Icons.today,
+                        size: 18, color: AppColors.primaryColor),
+                    label: const Text(
+                      "Hoy",
+                      style: TextStyle(
+                          color: AppColors.primaryColor,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                "Seleccionar mes:",
+                style: TextStyle(
+                    fontSize: 14, color: Color.fromARGB(255, 90, 89, 89)),
+              ),
+              // Contenedor para que el dropdown se vea como en la imagen
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 10),
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                    decoration: BoxDecoration(
+                      color: AppColors
+                          .inactive, // Un fondo suave para resaltar el control
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Flecha Izquierda
+                        IconButton(
+                          icon: const Icon(Icons.chevron_left),
+                          color: AppColors.primaryColor,
+                          onPressed: () {
+                            setState(() {
+                              // Si es Enero (0), vuelve a Diciembre (11), si no, resta 1
+                              indiceMesActual = (indiceMesActual == 0)
+                                  ? 11
+                                  : indiceMesActual - 1;
 
-              // ESTADO 3 → hay resultados
-              return ListView.builder(
-                itemCount: provider.oracionesFiltradas.length,
-                shrinkWrap: true, // <--- SOLUCIÓN CLAVE
-                physics: const NeverScrollableScrollPhysics(),
-                //controller: _scrollController,
-                itemBuilder: (_, i) {
-                  final o = provider.oracionesFiltradas[i];
-                  return Cardevento(
-                    titulo: o.titulo,
-                  );
-                },
-              );
-            },
+                              Provider.of<Eventosprovider>(context,
+                                      listen: false)
+                                  .setQuery(meses[indiceMesActual]);
+                            });
+                          },
+                        ),
+
+                        // Nombre del Mes
+                        Expanded(
+                            child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 300),
+                          child: Text(
+                            meses[indiceMesActual],
+                            key: ValueKey<int>(
+                                indiceMesActual), // Importante para que Flutter sepa que cambió
+                            style: const TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.w500),
+                          ),
+                        )),
+
+                        // Flecha Derecha
+                        IconButton(
+                          /* style: ButtonStyle(
+                              backgroundColor: WidgetStatePropertyAll(
+                                  const Color.fromARGB(255, 255, 255, 255))),*/
+                          color: AppColors.primaryColor,
+                          icon: const Icon(Icons.chevron_right),
+                          onPressed: () {
+                            setState(() {
+                              // Si es Diciembre (11), vuelve a Enero (0), si no, suma 1
+                              indiceMesActual = (indiceMesActual == 11)
+                                  ? 0
+                                  : indiceMesActual + 1;
+
+                              Provider.of<Eventosprovider>(context,
+                                      listen: false)
+                                  .setQuery(meses[indiceMesActual]);
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+
+        // SECCIÓN 3: Sin eventos
+        Expanded(child: // <--- IMPORTANTE: Expanded vuelve aquí
+            Consumer<Eventosprovider>(
+          builder: (_, provider, __) {
+            // ESTADO 1 → cargando
+            if (provider.cargando) {
+              return Center(
+                child: LoadingAnimationWidget.hexagonDots(
+                    color: AppColors.primaryColor, size: 45),
+              );
+            }
+
+            // ESTADO 2 → terminó pero no hay nada
+            if (provider.cargado && provider.oracionesFiltradas.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 40.0),
+                child: Column(
+                  children: [
+                    Icon(Icons.calendar_today_outlined,
+                        size: 80, color: Colors.grey[600]),
+                    const SizedBox(height: 10),
+                    const Text(
+                      "Sin eventos",
+                      style: TextStyle(
+                          color: Color.fromARGB(255, 90, 90, 90), fontSize: 16),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            // ESTADO 3 → hay resultados
+            return ListView.builder(
+              itemCount: provider.oracionesFiltradas.length,
+              //shrinkWrap: true, // <--- SOLUCIÓN CLAVE
+              //  physics: const NeverScrollableScrollPhysics(),
+              //controller: _scrollController,
+              itemBuilder: (_, i) {
+                final o = provider.oracionesFiltradas[i];
+                return Cardevento(
+                  titulo: o.titulo,
+                );
+              },
+            );
+          },
+        )),
+      ],
     );
   }
 }

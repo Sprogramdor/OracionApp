@@ -293,7 +293,6 @@ class _ReadoracionState extends State<Readoracion> {
                     onChange: (selected) {
                       setState(() {
                         opcionSeleccionada = selected;
-
                         if (selected == 1) {
                           controller.document =
                               Document.fromJson(oracionActual.contenidolatin);
@@ -313,7 +312,7 @@ class _ReadoracionState extends State<Readoracion> {
                       SegmentedButtonSlideEntry(label: "Latín"),
                     ],
                     colors: const SegmentedButtonSlideColors(
-                      barColor: Color.fromARGB(75, 80, 80, 80),
+                      barColor: Color.fromARGB(86, 94, 92, 92),
                       backgroundSelectedColor: AppColors.active,
                     ),
                     margin: const EdgeInsets.only(right: 16, top: 10),
@@ -324,9 +323,11 @@ class _ReadoracionState extends State<Readoracion> {
                       fontWeight: FontWeight.w700,
                       color: Colors.black,
                     ),
-                    unselectedTextStyle: const TextStyle(
+                    unselectedTextStyle: TextStyle(
                       fontWeight: FontWeight.w400,
-                      color: Color.fromARGB(255, 74, 72, 72),
+                      color: colorRead.fontSize != 3
+                          ? colorRead.fontcolort
+                          : const Color.fromARGB(255, 158, 153, 153),
                     ),
                   ),
                 ),
@@ -374,8 +375,6 @@ class _ReadoracionState extends State<Readoracion> {
                               //   openTtsSettings22(context);
 //settings.locale();
                               // settings.inputMethod();
-
-                              print(controller.document.toPlainText());
                             },
                             icon: Icon(
                               CupertinoIcons.brightness,
@@ -441,7 +440,6 @@ class _ReadoracionState extends State<Readoracion> {
                                 );
 
                                 if (oracionedit != null) {
-                                  print('Estoy regresando el objeto cruckkk ');
                                   setState(() {
                                     oracionActual = oracionedit;
                                   });

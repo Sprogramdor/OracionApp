@@ -55,9 +55,8 @@ class Eventosprovider extends ChangeNotifier {
     await viewModel.descargarEventosoptmius(oracionesLocal);
 
     final ft = prefs.getInt("firsTimesE") ?? 0;
-
+    await cargarOraciones();
     if (ft == 0) {
-      await cargarOraciones();
       await prefs.setInt("firsTimesE", 1);
     } else {
       print("no es mi primera vez uwu");
@@ -80,16 +79,19 @@ class Eventosprovider extends ChangeNotifier {
     // 1 Filtrar según chip
     List<Eventos> lista = [];
 
-    lista = _eventos.where((o) => o.mes.toLowerCase() == "abril").toList();
+    lista = _eventos
+        .where((o) => o.mes.toLowerCase().contains(mes.toLowerCase()))
+        .toList();
 
     // 2 Filtro del buscador
-    /*if (_query.isNotEmpty) {
-      lista =
-          lista.where((o) => o.titulo.toLowerCase().contains(_query)).toList();
-    }*/
+    if (_query.isNotEmpty) {
+      lista = _eventos
+          .where((o) => o.mes.toLowerCase().contains(_query.toLowerCase()))
+          .toList();
+      print(_query);
+    }
 
-    lista.sort(
-        (a, b) => a.titulo.toLowerCase().compareTo(b.titulo.toLowerCase()));
+    lista.sort((a, b) => a.dia.compareTo(b.dia));
 
     return lista;
   }

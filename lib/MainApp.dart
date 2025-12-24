@@ -149,7 +149,7 @@ class _MainappState extends State<Mainapp> {
                 )
             ],
             surfaceTintColor:
-                pagindex == 0 ? Colors.white : colorRead.colorselect,
+                pagindex != 1 ? Colors.white : colorRead.colorselect,
             backgroundColor: pagindex == 1
                 ? colorRead.colorselect
                 : AppColors.backgroundColor,
