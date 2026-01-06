@@ -205,7 +205,8 @@ class _NeworacionState extends State<Neworacion> {
                               ),
                               const SizedBox(height: 5),
 
-                              const SizedBox(height: 5), const Divider(),
+                              const SizedBox(height: 5),
+                              //const Divider(),
                               QuillSimpleToolbar(
                                 controller: _controller,
                                 config: const QuillSimpleToolbarConfig(
@@ -307,9 +308,17 @@ class _NeworacionState extends State<Neworacion> {
                                       focusNode: _editorFocusNode,
                                       scrollController: _editorScrollController,
                                       controller: _controller,
-                                      config: const QuillEditorConfig(
-                                        maxHeight: 90,
-                                      ),
+                                      config: QuillEditorConfig(
+                                          placeholder:
+                                              "Aqui puedes escribe tu Oración",
+                                          maxHeight: 90,
+                                          textSelectionThemeData:
+                                              TextSelectionThemeData(
+                                            selectionColor:
+                                                const Color.fromARGB(
+                                                        246, 171, 214, 243)
+                                                    .withOpacity(0.4),
+                                          )),
                                     )),
                               ),
 

@@ -2,9 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/eventosprovider.dart';
+import 'package:mi_app_oraciones/providers/santosprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/eventos_View/cardE.dart';
+import 'package:mi_app_oraciones/views/eventos_View/cardSanto.dart';
+import 'package:mi_app_oraciones/views/eventos_View/cardvacioS.dart';
 import 'package:provider/provider.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class Eventos extends StatefulWidget {
   const Eventos({super.key});
@@ -19,6 +23,10 @@ class _EventosState extends State<Eventos> {
   //
   late int indiceMesActual;
   bool v = false;
+
+  final PageController _santosController = PageController();
+  int indiceSantoActual = 0;
+
   @override
   void initState() {
     super.initState();
@@ -43,64 +51,130 @@ class _EventosState extends State<Eventos> {
   ];
   @override
   Widget build(BuildContext context) {
+    final lsp = context.watch<Santosprovider>();
+
     return Column(
       children: [
-        const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
-            padding: EdgeInsetsGeometry.only(left: 20),
-            child: Text(
-              "Santo del Día",
-              //textAlign: TextAlign.left,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-          ),
-        ]),
-
-        if (v == true)
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
-              children: [
-                Image.asset(
-                  "assets/cri.png",
-                  height: 120,
-                  width: 120,
-                  // Si no tienes la imagen aún, puedes usar un Icon para probar:
-                  // child: Icon(Icons.person, size: 100, color: Colors.grey),
-                ),
-                const SizedBox(height: 15),
-                const Text(
-                  "¡Tarjeta card.",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
-                ),
-              ],
-            ),
-          )
         // SECCIÓN 1: Saludo
-        else
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
-              children: [
-                Image.asset(
-                  "assets/cri.png",
-                  height: 120,
-                  width: 120,
-                  // Si no tienes la imagen aún, puedes usar un Icon para probar:
-                  // child: Icon(Icons.person, size: 100, color: Colors.grey),
-                ),
-                const SizedBox(height: 15),
-                const Text(
-                  "¡Buen día! Que la paz de Dios te acompañe en cada momento de hoy.",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
-                ),
-              ],
+        Container(
+            margin: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(vertical: 5),
+            decoration: BoxDecoration(
+              color:
+                  AppColors.inactive, // Un fondo suave para resaltar el control
+              borderRadius: BorderRadius.circular(20),
             ),
-          ),
+            child: Row(
+              // Dentro de tu Row de flechas
+              children: [
+                // Flecha Izquierda: Solo aparece si hay más de un santo
+                if (lsp.oracionesFiltradas.length > 1)
+                  IconButton(
+                    icon: const Icon(
+                      Icons.chevron_left,
+                      color: AppColors.primaryColor,
+                    ),
+                    onPressed: () {
+                      _santosController.previousPage(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                      );
+                    },
+                  ),
 
+                Expanded(
+                  child: Center(
+                    child: Text(
+                      lsp.oracionesFiltradas.length > 1
+                          ? "Santos del Día"
+                          : "Santo del Día",
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                ),
+
+                // Flecha Derecha: Solo aparece si hay más de un santo
+                if (lsp.oracionesFiltradas.length > 1)
+                  IconButton(
+                    icon: const Icon(
+                      Icons.chevron_right,
+                      color: AppColors.primaryColor,
+                    ),
+                    onPressed: () {
+                      _santosController.nextPage(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                      );
+                    },
+                  ),
+              ],
+            )),
         // const Divider(thickness: 1), // Línea divisoria
+
+        // SECCIÓN 3: Sin eventos
+        Column(children: [
+          // <--- IMPORTANTE: Expanded vuelve aquí
+          Consumer<Santosprovider>(builder: (_, provider, __) {
+            // ESTADO 1 → cargando
+            if (provider.cargando) {
+              return Center(
+                child: LoadingAnimationWidget.hexagonDots(
+                    color: AppColors.primaryColor, size: 45),
+              );
+            }
+
+            // ESTADO 2 → terminó pero no hay nada
+            if (provider.cargado && provider.oracionesFiltradas.isEmpty) {
+              print("vacios");
+              return Cardvacios();
+            }
+
+            if (provider.oracionesFiltradas.isEmpty) {
+              return Cardvacios();
+            }
+
+            // ESTADO 3 → hay resultados
+            // En tu sección de "hay resultados" del Santo del Día
+            return SizedBox(
+              height: 170, // Ajusta según el alto de tu Card de Santo
+              child: PageView.builder(
+                controller: _santosController,
+                itemCount: provider.oracionesFiltradas.length,
+                onPageChanged: (index) {
+                  setState(() => indiceSantoActual = index);
+                },
+                itemBuilder: (_, i) {
+                  final santo = provider.oracionesFiltradas[i];
+                  return CardSanto(
+                    // Tu widget de la imagen circular
+                    titulo: '', ev: santo,
+                  );
+                },
+              ),
+            );
+          }
+
+              // INDICADORES: Solo se muestran si hay más de un santo
+
+              ),
+
+          if (lsp.oracionesFiltradas.length > 1)
+            Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: SmoothPageIndicator(
+                  controller:
+                      _santosController, // El mismo controlador del PageView
+                  count: lsp.oracionesFiltradas.length,
+                  effect: const ScrollingDotsEffect(
+                    // Estilo moderno que se desplaza
+                    activeDotColor: AppColors.primaryColor,
+                    dotColor: Color.fromARGB(255, 193, 202, 207),
+                    dotHeight: 8,
+                    dotWidth: 8,
+                  ),
+                ))
+        ]),
 
         // SECCIÓN 2: Selector de Mes
         Padding(
@@ -263,6 +337,7 @@ class _EventosState extends State<Eventos> {
                 final o = provider.oracionesFiltradas[i];
                 return Cardevento(
                   titulo: o.titulo,
+                  ev: o,
                 );
               },
             );

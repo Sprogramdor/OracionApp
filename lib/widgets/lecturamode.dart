@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 
 class LecturaProvider extends ChangeNotifier {
-  int fontSize = 1;
+  int fontSize = 2;
   Color colorselect = AppColors.backgroundColor;
   Color fontcolort = AppColors.blackColor;
 

@@ -87,7 +87,7 @@ class _MainappState extends State<Mainapp> {
                       <PopupMenuEntry<String>>[
                     const PopupMenuItem<String>(
                       value: 'opcion1',
-                      child: Text('Opción 1'),
+                      child: Text('Configuración'),
                     ),
                     const PopupMenuItem<String>(
                       value: 'opcion2',

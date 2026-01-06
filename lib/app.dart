@@ -61,8 +61,8 @@ class _MyAppState extends State<MyApp> {
           textTheme: const TextTheme(),
           textSelectionTheme: const TextSelectionThemeData(
               cursorColor: Colors.black, // 👈 cursor
-              selectionColor:
-                  AppColors.primaryColor, // 👈 color al seleccionar texto
+              selectionColor: Color.fromARGB(
+                  255, 171, 214, 243), // 👈 color al seleccionar texto
               selectionHandleColor: AppColors.primaryColor),
           primaryColor: AppColors.primaryColor,
           elevatedButtonTheme: ElevatedButtonThemeData(

@@ -1,84 +1,92 @@
 import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/models/eventos.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
-
-import '../../../models/oracion.dart';
+import 'package:mi_app_oraciones/views/eventos_View/Eview.dart';
 
 class Cardevento extends StatelessWidget {
   final String titulo;
+  final Eventos ev;
 
-  const Cardevento({
-    super.key,
-    required this.titulo,
-  });
+  const Cardevento({super.key, required this.titulo, required this.ev});
 
   // 👇 Función para limitar texto a ciertos caracteres
 
   String limitarTexto(String texto, int max) {
     if (texto.length <= max) return texto;
-    return '${texto.substring(0, max)}...';
+    return '${texto.substring(0, max)} ...';
+  }
+
+  void _mostrarTodo(BuildContext context, Eventos e) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+      ),
+      context: context,
+      builder: (_) => eventoViewSheet(
+        eve: e,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        FocusScope.of(context).unfocus();
+        _mostrarTodo(context, ev);
       },
       child: Container(
-        height: 150,
+        // height: 135,
         margin: const EdgeInsets.all(15),
+        padding: EdgeInsets.all(18),
         width: double.infinity,
-        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: const Color.fromARGB(
               255, 255, 255, 255), //const Color(0xFFFFFDEB),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: const Color.fromARGB(255, 220, 228, 233)),
         ),
-        child: Stack(
+        child: Row(
           children: [
-            // Contenido principal (fila con texto e ícono)
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Texto principal
-                const SizedBox(width: 77),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            // LADO IZQUIERDO: Todo el contenido de texto
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Cabecera con Icono y Fecha
+                  Row(
                     children: [
-                      const SizedBox(height: 36),
+                      const Icon(Icons.calendar_month_sharp,
+                          color: AppColors.primaryColor, size: 25),
+                      const SizedBox(width: 12),
                       Text(
-                        limitarTexto(titulo, 55),
+                        ev.dia == 0 ? "Fecha movible" : "${ev.dia} ${ev.mes}",
                         style: const TextStyle(
-                          fontWeight: FontWeight.w400,
-                          fontSize: 18,
-                        ),
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
+                            color: AppColors.primaryColor, fontSize: 18),
                       ),
-                      const Spacer()
                     ],
                   ),
-                ),
-                const SizedBox(width: 12),
-                //const Icon(Icons.chevron_right, size: 20),
-              ],
-            ),
-            Positioned(
-              bottom: 5,
-              top: 8,
-              // right: 5,
-              left: 4,
-              child: Icon(
-                size: 55,
-                // Icons.account_circle_outlined,
-                Icons.calendar_month_sharp,
-                color: AppColors.inactivedColor,
+                  const SizedBox(height: 10),
+                  // Título del evento
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 5), // Un poco de aire
+                    child: Text(
+                      limitarTexto(titulo, 55),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 20),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               ),
             ),
 
-            // Imagen posicionada
+            // LADO DERECHO: La flecha
+            const Icon(
+              Icons.chevron_right_outlined,
+              color: AppColors.primaryColor,
+            ),
           ],
         ),
       ),

@@ -7,6 +7,7 @@ import 'package:mi_app_oraciones/providers/eventosprovider.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
+import 'package:mi_app_oraciones/providers/santosprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
@@ -67,6 +68,9 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
 
       final provider2 = context.read<Eventosprovider>();
       provider2.descaOraciones();
+
+      final provider3 = context.read<Santosprovider>();
+      provider3.descaOraciones();
     });
 
     focusNode = FocusNode();

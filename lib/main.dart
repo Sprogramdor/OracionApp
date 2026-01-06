@@ -7,6 +7,7 @@ import 'package:mi_app_oraciones/providers/eventosprovider.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
+import 'package:mi_app_oraciones/providers/santosprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 
 import 'package:provider/provider.dart';
@@ -23,6 +24,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => FuenteProvider()),
         ChangeNotifierProvider(create: (_) => LecturaProvider()),
         ChangeNotifierProvider(create: (_) => Eventosprovider()),
+        ChangeNotifierProvider(create: (_) => Santosprovider()),
         ChangeNotifierProvider(create: (_) => TtsProvider()),
       ],
       child: const MyApp(),

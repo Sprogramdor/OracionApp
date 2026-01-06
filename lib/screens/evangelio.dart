@@ -140,8 +140,8 @@ class _EvangelioState extends State<Evangelio> {
                         Text(
                           "Hoy $fechaFormateada",
                           style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              //fontWeight: FontWeight.bold,
                               color: colorRead.fontcolort),
                         ),
                       ],
@@ -185,7 +185,8 @@ class _EvangelioState extends State<Evangelio> {
                                 cleanHtml(data.lecturaDelDia),
                                 style: TextStyle(
                                     fontSize: fuente.fontSize,
-                                    color: colorRead.fontcolort),
+                                    color: colorRead.fontcolort,
+                                    height: 1.5),
                               )),
                           const SizedBox(height: 50),
                           Visibility(
@@ -216,7 +217,8 @@ class _EvangelioState extends State<Evangelio> {
                                 cleanHtml(data.santoEvangelio),
                                 style: TextStyle(
                                     fontSize: fuente.fontSize,
-                                    color: colorRead.fontcolort),
+                                    color: colorRead.fontcolort,
+                                    height: 1.5),
                               )),
                         ],
                       ),

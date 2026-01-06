@@ -1,5 +1,5 @@
 class Santos {
-  final String uid;
+  final String url;
   final String nombre;
   final String descrip;
   final int mes;
@@ -8,7 +8,7 @@ class Santos {
   final int dia;
 
   Santos(
-      {required this.uid,
+      {required this.url,
       required this.nombre,
       required this.descrip,
       required this.patronazgo,
@@ -19,7 +19,7 @@ class Santos {
   // ignore: empty_constructor_bodies
   factory Santos.fromJson(Map<String, dynamic> json) {
     return Santos(
-      uid: json['uid'],
+      url: json['url'] ?? "",
       nombre: json['titulo'],
       descrip: json['descrip'] ?? "",
       orden: json['orden'] ?? "",
