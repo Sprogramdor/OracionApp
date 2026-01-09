@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/screens/evangelio.dart';
+import 'package:mi_app_oraciones/screens/srosario.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/evangelio_View/widget/fontSize.dart';
 import 'package:mi_app_oraciones/widgets/lecturamode.dart';
@@ -27,7 +28,7 @@ class _MainappState extends State<Mainapp> {
   final List<Widget> _pags = [
     const Home(),
     const Evangelio(),
-    const Config(),
+    const Srosario(),
     const Eventos()
   ];
   List<String> titulos = ['Oraciones', 'Evangelio', 'Santo Rosario', 'Eventos'];
@@ -56,17 +57,17 @@ class _MainappState extends State<Mainapp> {
   Widget build(BuildContext context) {
     final colorRead = context.watch<LecturaProvider>();
     return PopScope(
-        onPopInvoked: (didPop) {
-          final focus = FocusManager.instance.primaryFocus;
+        canPop:
+            pagindex == 0, // Si es 0, permite salir. Si no, bloquea el "pop".
+        onPopInvokedWithResult: (didPop, result) {
+          // Si ya salió (didPop es true), no hacemos nada
+          if (didPop) return;
 
-          if (focus != null && focus.hasFocus) {
-            // 🔥 ESTA ES LA CLAVE
-            FocusScope.of(context).requestFocus(FocusNode());
-
-            return; // no salir
-          }
+          // Si no ha salido (porque el índice no era 0), regresamos al primer ítem
+          setState(() {
+            pagindex = 0;
+          });
         },
-        canPop: true, // permite retroceder normalmente
         child: Scaffold(
           backgroundColor:
               pagindex == 1 ? colorRead.colorselect : AppColors.backgroundColor,
@@ -146,7 +147,7 @@ class _MainappState extends State<Mainapp> {
                           )),
                     ],
                   ),
-                )
+                ),
             ],
             surfaceTintColor:
                 pagindex != 1 ? Colors.white : colorRead.colorselect,

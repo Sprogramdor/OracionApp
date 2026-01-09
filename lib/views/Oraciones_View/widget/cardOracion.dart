@@ -177,7 +177,7 @@ class Cardoracion extends StatelessWidget {
                   // Imagen de fondo (d2.png)
                   Positioned(
                     top: 15,
-                    left: -16,
+                    left: -21,
                     child: Image.asset(
                       'assets/d2.png',
                       color: Colors.white.withOpacity(0.1),

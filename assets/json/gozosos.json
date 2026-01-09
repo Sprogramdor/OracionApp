@@ -1,0 +1,46 @@
+{
+
+    "nombre": "Misterios Gozosos",
+    "dias": "Lunes y sábados",
+    "concepto": "Nos invita a contemplar la alegría del anuncio de la salvación.",
+    "imagen_fondo": "assets/im2.jpg",
+    "misterios": [
+      {
+        "id": 1,
+        "nombre": "La Anunciación del Ángel a María",
+        "descripcion": "El Arcángel Gabriel anuncia a María que será la Madre de Dios.",
+        "imagen": "assets/r1.png",
+        "orden": "Primer Misterio Gozoso"
+      },
+      {
+        "id": 2,
+        "nombre": "La Visitación de María a Santa Isabel",
+        "descripcion": "María visita a su prima Isabel para ayudarla y compartir su alegría.",
+        "imagen": "assets/r1.png",
+        "orden": "Segundo Misterio Gozoso"
+      },
+      {
+        "id": 3,
+        "nombre": "El Nacimiento de Jesús",
+        "descripcion": "Jesús nace en un humilde pesebre en Belén.",
+        "imagen": "assets/r1.png",
+        "orden": "Tercer Misterio Gozoso"
+      },
+      {
+        "id": 4,
+        "nombre": "La Presentación de Jesús en el Templo",
+        "descripcion": "María y José presentan al Niño ante el Señor.",
+        "imagen": "assets/r1.png",
+        "orden": "Cuarto Misterio Gozoso"
+      },
+      {
+        "id": 5,
+        "nombre": "El Niño Jesús perdido y hallado en el Templo",
+        "descripcion": "Tras tres días de búsqueda, encuentran a Jesús enseñando a los doctores.",
+        "imagen": "assets/r1.png",
+        "orden": "Quinto Misterio Gozoso"
+      }
+    ]
+  
+    
+}

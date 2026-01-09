@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/models/grupomisterio.dart';
+
+class Cardrosario extends StatefulWidget {
+  final String titulo;
+  final String dias;
+  final GrupoMisterio gm;
+  // final String imagenUrl; // Puede ser asset o network
+
+  const Cardrosario({
+    super.key,
+    required this.titulo,
+    required this.dias,
+    required this.gm,
+    //  required this.imagenUrl
+  });
+
+  @override
+  State<Cardrosario> createState() => _CardrosarioState();
+}
+
+class _CardrosarioState extends State<Cardrosario> {
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+        onTap: () {
+          print(widget.gm.misterios[0].orden);
+        },
+        child: Container(
+          width: 200,
+          height: 295, // Ajusta el alto a tu gusto
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            image: DecorationImage(
+              image: AssetImage(
+                  'assets/g1.jpg'), // Cambia a NetworkImage si vienen de internet
+              fit: BoxFit.cover,
+              // AQUÍ OSCURECEMOS LA IMAGEN
+              colorFilter: ColorFilter.mode(
+                Colors.black.withOpacity(0.4), // 0.5 es el nivel de oscuridad
+                BlendMode.darken,
+              ),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.2),
+                blurRadius: 10,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(25.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end, // Texto abajo
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.titulo,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Align(
+                  alignment: Alignment.bottomLeft, // Días a la derecha
+                  child: Text(
+                    widget.dias,
+                    style: const TextStyle(
+                      color: Color.fromARGB(255, 255, 255, 255),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ));
+  }
+}

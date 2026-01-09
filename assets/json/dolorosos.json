@@ -1,0 +1,43 @@
+{
+  "nombre": "Misterios Dolorosos",
+  "dias": "Martes y viernes",
+  "concepto": "Nos invitan a meditar sobre la entrega extrema de amor de Cristo en su Pasión.",
+  "imagen_fondo": "assets/fondos/dolorosos.jpg",
+  "misterios": [
+    {
+      "id": 1,
+      "nombre": "La Agonía en el Huerto",
+      "descripcion": "Jesús ora en Getsemaní antes de iniciar su pasión.",
+      "imagen": "assets/misterios/d1.png",
+      "orden": "Primer Misterio Doloroso"
+    },
+    {
+      "id": 2,
+      "nombre": "La Flagelación",
+      "descripcion": "Jesús es atado a la columna y azotado cruelmente.",
+      "imagen": "assets/misterios/d2.png",
+      "orden": "Segundo Misterio Doloroso"
+    },
+    {
+      "id": 3,
+      "nombre": "La Coronación de Espinas",
+      "descripcion": "Los soldados se burlan de Jesús poniéndole una corona de espinas.",
+      "imagen": "assets/misterios/d3.png",
+      "orden": "Tercer Misterio Doloroso"
+    },
+    {
+      "id": 4,
+      "nombre": "Jesús con la Cruz a cuestas",
+      "descripcion": "Jesús carga con el madero camino al monte Calvario.",
+      "imagen": "assets/misterios/d4.png",
+      "orden": "Cuarto Misterio Doloroso"
+    },
+    {
+      "id": 5,
+      "nombre": "La Crucifixión y Muerte",
+      "descripcion": "Jesús muere en la Cruz para darnos la vida eterna.",
+      "imagen": "assets/misterios/d5.png",
+      "orden": "Quinto Misterio Doloroso"
+    }
+  ]
+}
