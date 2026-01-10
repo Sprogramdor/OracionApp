@@ -345,10 +345,14 @@ class _SrosarioState extends State<Srosario> {
                       // Si la visibilidad es 0, el usuario cambió de pestaña
                       if (info.visibleFraction == 0) {
                         _timer?.cancel(); // Pausamos el timer
+
                         print("pausando timer");
                       } else {
                         // Si vuelve a ser visible, reiniciamos el timer
-
+// Usamos jumpToPage(0) para que empiece desde el inicio
+                        if (_mController.hasClients) {
+                          _mController.jumpToPage(0);
+                        }
                         _iniciarTimer();
                       }
                     },

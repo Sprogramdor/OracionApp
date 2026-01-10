@@ -74,21 +74,35 @@ class Cardvacios extends StatelessWidget {
                         height: 25,
                       ),
                       Padding(
-                        padding: EdgeInsetsGeometry.all(10),
-                        child:
-                            // const SizedBox(height: 36),
-                            Text(
-                          "Hoy no hay un santo asignado,\n¡pero es un gran día para que tú seas luz para los demás!",
-                          style: const TextStyle(
-                            fontStyle: FontStyle.italic,
-                            //
-                            //  fontWeight: FontWeight.w100,
-                            fontSize: 19,
+                          padding: EdgeInsetsGeometry.all(10),
+                          child: Column(
+                            children: [
+                              Text(
+                                "Hoy no hay un santo asignado.",
+                                style: const TextStyle(
+                                  // fontStyle: FontStyle.italic,
+                                  //
+                                  //  fontWeight: FontWeight.w100,
+                                  fontSize: 19,
+                                ),
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                textAlign: TextAlign.center,
+                                "¡Pero es un gran día para que tú seas luz para los demás!",
+                                style: const TextStyle(
+                                  fontStyle: FontStyle.italic,
+                                  //
+                                  //  fontWeight: FontWeight.w100,
+                                  fontSize: 19,
+                                ),
+                              ),
+                            ],
+                          )
+                          // const SizedBox(height: 36),
+
                           ),
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
                       // const Spacer()
                     ],
                   ),

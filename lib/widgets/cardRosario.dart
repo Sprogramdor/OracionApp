@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/models/grupomisterio.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisterio.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisteriocontenido.dart';
 
 class Cardrosario extends StatefulWidget {
   final String titulo;
@@ -25,6 +27,14 @@ class _CardrosarioState extends State<Cardrosario> {
     return GestureDetector(
         onTap: () {
           print(widget.gm.misterios[0].orden);
+
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true, // Requerido para DraggableScrollableSheet
+            backgroundColor:
+                Colors.transparent, // Para ver los bordes redondeados
+            builder: (context) => MisterioSheet(grupo: widget.gm),
+          );
         },
         child: Container(
           width: 200,
