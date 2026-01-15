@@ -351,7 +351,14 @@ class _SrosarioState extends State<Srosario> {
                         // Si vuelve a ser visible, reiniciamos el timer
 // Usamos jumpToPage(0) para que empiece desde el inicio
                         if (_mController.hasClients) {
-                          _mController.jumpToPage(0);
+                          _mController.animateToPage(
+                            0,
+                            duration: const Duration(
+                                milliseconds:
+                                    800), // Controla la velocidad aquí
+                            curve: Curves
+                                .easeInOutQuart, // Una curva suave al iniciar y frenar
+                          );
                         }
                         _iniciarTimer();
                       }

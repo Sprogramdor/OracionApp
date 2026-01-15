@@ -2,7 +2,7 @@
   "nombre": "Misterios Luminosos",
   "dias": "Jueves",
   "concepto": "Nos invitan a meditar sobre la vida pública de Jesús como Luz del mundo.",
-  "imagen_fondo": "assets/fondos/luminosos.jpg",
+  "imagen_fondo": "assets/lumi.jpg",
   "misterios": [
     {
       "id": 1,
@@ -15,7 +15,7 @@
       "id": 2,
       "nombre": "Las Bodas de Caná",
       "descripcion": "Jesús realiza su primer milagro transformando el agua en vino.",
-      "imagen": "assets/misterios/l2.png",
+      "imagen": "assets/g1.jpg",
       "orden": "Segundo Misterio Luminoso"
     },
     {

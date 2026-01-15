@@ -1,0 +1,113 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
+import 'package:mi_app_oraciones/providers/misterioprovider.dart';
+import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/Listareprod.dart';
+import 'package:provider/provider.dart';
+
+class Bartittle extends StatefulWidget {
+  final BuildContext context;
+  final String tituloPrincipal;
+  final String subtitulo;
+
+  const Bartittle({
+    super.key,
+    required this.context,
+    required this.tituloPrincipal,
+    required this.subtitulo,
+  });
+
+  @override
+  State<Bartittle> createState() => _BartittleState();
+}
+
+class _BartittleState extends State<Bartittle> {
+  @override
+  Widget build(BuildContext context) {
+    final grosario = context.watch<MisterioProvider>();
+    final colorRead = context.watch<LecturaProvider>();
+
+    return GestureDetector(
+        onTap: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true, // Requerido para DraggableScrollableSheet
+            backgroundColor:
+                Colors.transparent, // Para ver los bordes redondeados
+            builder: (context) =>
+                ListareprodSheet(grupo: grosario.misterioDeHoy!),
+          );
+        },
+        child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: ClipRRect(
+                // 👈 CAMBIO AQUÍ: Usa ClipRRect para recortar el desenfoque
+                borderRadius: BorderRadius.circular(20),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black
+                              .withOpacity(0.08), // Sombra muy suave
+                          blurRadius: 10, // Qué tan difuminada es
+                          offset: const Offset(
+                              0, 0), // EL TRUCO: -5 hace que la sombra suba
+                        )
+                      ],
+                      color: colorRead.tittlecolor,
+                      border: const Border(
+                          top:
+                              BorderSide(color: Color.fromARGB(23, 15, 15, 15)),
+                          bottom: BorderSide(
+                              color: Color.fromARGB(23, 15, 15, 15))),
+                    ),
+                    child: Container(
+                      padding: EdgeInsets.all(10),
+                      height: 45,
+                      width: double
+                          .infinity, // 👈 Esto obliga a ocupar todo el ancho disponible
+                      /*  margin: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5),*/ // Espacio opcional fuera de la barra
+                      // Espacio interno
+                      // Eliminamos el height fijo para que crezca si el texto es muy largo
+
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(
+                            width: 15,
+                          ),
+                          Expanded(
+                            child: Text(
+                              widget.tituloPrincipal,
+                              maxLines: 1,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                overflow: TextOverflow.ellipsis,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: colorRead.fontcolort,
+                              ),
+                            ),
+                          ),
+
+                          // Botón de opciones
+                          Icon(
+                            size: 35,
+                            Icons.arrow_drop_down,
+                            color: colorRead.fontcolort,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ))));
+  }
+}

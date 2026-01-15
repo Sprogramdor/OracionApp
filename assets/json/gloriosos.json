@@ -2,7 +2,7 @@
   "nombre": "Misterios Gloriosos",
   "dias": "Miércoles y domingos",
   "concepto": "Nos invitan a celebrar el triunfo de Cristo sobre la muerte y la esperanza del Cielo.",
-  "imagen_fondo": "assets/fondos/gloriosos.jpg",
+  "imagen_fondo": "assets/g1.jpg",
   "misterios": [
     {
       "id": 1,
@@ -15,7 +15,7 @@
       "id": 2,
       "nombre": "La Ascensión",
       "descripcion": "Jesús sube al cielo a la vista de sus apóstoles.",
-      "imagen": "assets/misterios/gl2.png",
+      "imagen": "assets/g1.jpg",
       "orden": "Segundo Misterio Glorioso"
     },
     {

@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart';
+import 'package:mi_app_oraciones/models/oracion.dart';
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/readOracionG.dart';
+import 'package:provider/provider.dart';
 
 class MisterioSheet extends StatelessWidget {
   final dynamic grupo; // Cambia 'dynamic' por tu modelo GrupoMisterio
 
-  const MisterioSheet({super.key, required this.grupo});
+  MisterioSheet({super.key, required this.grupo});
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<OracionProvider>();
+    final Oracion? or = provider.obtenerOracionid("s1");
+
     return DraggableScrollableSheet(
       initialChildSize: 0.9, // Casi toda la pantalla
       maxChildSize: 0.95,
@@ -57,13 +65,15 @@ class MisterioSheet extends StatelessWidget {
                                   30)), // 👈 La curva que buscas
                         ),
                         child: ListView(
+                          shrinkWrap: true,
                           controller: scrollController,
                           padding: const EdgeInsets.fromLTRB(25, 30, 25,
-                              80), // 👈 Padding superior para compensar
+                              60), // 👈 Padding superior para compensar
                           children: [
-                            const SizedBox(height: 10),
+                            //const SizedBox(height: 10),
                             Text(
                               grupo.concepto,
+                              textAlign: TextAlign.justify,
                               style: const TextStyle(
                                   fontSize: 18, color: AppColors.blackColor),
                             ),
@@ -95,7 +105,7 @@ class MisterioSheet extends StatelessWidget {
 
                             const SizedBox(
                                 height:
-                                    80), // Espacio para que el botón no tape el final
+                                    25), // Espacio para que el botón no tape el final
                           ],
                         ),
                       )),
@@ -130,7 +140,13 @@ class MisterioSheet extends StatelessWidget {
                     ),
                     elevation: 5,
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ReadoracionG(or: or),
+                        ));
+                  },
                   child: const Text(
                     "COMENZAR ROSARIO",
                     style: TextStyle(

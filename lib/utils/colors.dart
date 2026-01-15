@@ -16,8 +16,9 @@ class AppColors {
   static const Color negroLectura = CupertinoColors.darkBackgroundGray;
   // Color de fondo
   static const Color bgPrimaryColor = Color(0xFF7454FF); // Color de fondo
+  static const Color stepcolor1 = Color.fromARGB(175, 134, 134, 134);
+  static const Color stepcolor2 = Color.fromARGB(255, 139, 154, 181);
 
-  // Feedback
   static const Color successColor =
       Color.fromARGB(255, 15, 129, 19); // Color para éxito
   static const Color warningColor = Color(0xFFFB8C00); // Color para warning

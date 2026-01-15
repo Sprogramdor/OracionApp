@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/models/grupomisterio.dart';
-import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisterio.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/Listareprod.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisteriocontenido.dart';
 
 class Cardrosario extends StatefulWidget {

@@ -284,72 +284,26 @@ class _ReadoracionState extends State<Readoracion> {
                 });
               },
             ),
-            actions: [
-              if (oracionActual.contenidolatin.isNotEmpty)
-                SizedBox(
-                  width: 140, // ⬅️ ajusta el ancho aquí
-                  child: SegmentedButtonSlide(
-                    selectedEntry: opcionSeleccionada,
-                    onChange: (selected) {
-                      setState(() {
-                        opcionSeleccionada = selected;
-                        if (selected == 1) {
-                          controller.document =
-                              Document.fromJson(oracionActual.contenidolatin);
-                          controller.readOnly = true;
-                          ttspeak.stop();
-                          isLatin = true;
-                        } else {
-                          controller.document =
-                              Document.fromJson(oracionActual.contenido);
-                          controller.readOnly = true;
-                          isLatin = false;
-                        }
-                      });
-                    },
-                    entries: const [
-                      SegmentedButtonSlideEntry(label: "Español"),
-                      SegmentedButtonSlideEntry(label: "Latín"),
-                    ],
-                    colors: const SegmentedButtonSlideColors(
-                      barColor: Color.fromARGB(86, 94, 92, 92),
-                      backgroundSelectedColor: AppColors.active,
-                    ),
-                    margin: const EdgeInsets.only(right: 16, top: 10),
-                    height: 20,
-                    padding: const EdgeInsets.all(5),
-                    borderRadius: BorderRadius.circular(4),
-                    selectedTextStyle: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: Colors.black,
-                    ),
-                    unselectedTextStyle: TextStyle(
-                      fontWeight: FontWeight.w400,
-                      color: colorRead.fontSize != 3
-                          ? colorRead.fontcolort
-                          : const Color.fromARGB(255, 158, 153, 153),
-                    ),
-                  ),
-                ),
-            ],
+            actions: [],
           ),
           bottomNavigationBar: ClipRect(
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 45, sigmaY: 45),
+              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.08), // Sombra muy suave
+                      blurStyle: BlurStyle.normal,
+                      color: Colors.black.withOpacity(0.05), // Sombra muy suave
                       blurRadius: 10, // Qué tan difuminada es
                       offset: const Offset(
                           0, -5), // EL TRUCO: -5 hace que la sombra suba
                     )
                   ],
                   color:
-                      const Color.fromARGB(255, 255, 255, 255).withOpacity(0.3),
+                      const Color.fromARGB(60, 255, 255, 255).withOpacity(0.2),
                   border: const Border(
                       top: BorderSide(color: Color.fromARGB(23, 15, 15, 15))),
                 ),
@@ -386,7 +340,6 @@ class _ReadoracionState extends State<Readoracion> {
                     // Icon(Icons.edit, size: 28), CupertinoIcons.create
 
                     // ESPACIO FLEXIBLE
-                    const Spacer(),
 
                     // ÍCONOS DERECHA  CupertinoIcons.circle_lefthalf_fill
 
@@ -417,7 +370,7 @@ class _ReadoracionState extends State<Readoracion> {
                           );
                         },
                       ),
-
+                    const Spacer(),
                     const SizedBox(width: 20),
 
                     Row(
@@ -489,7 +442,55 @@ class _ReadoracionState extends State<Readoracion> {
                         else
                           const SizedBox(
                             width: 25,
-                          )
+                          ),
+                        if (oracionActual.contenidolatin.isNotEmpty)
+                          SizedBox(
+                            height: 50,
+                            width: 140, // ⬅️ ajusta el ancho aquí
+                            child: SegmentedButtonSlide(
+                              selectedEntry: opcionSeleccionada,
+                              onChange: (selected) {
+                                setState(() {
+                                  opcionSeleccionada = selected;
+                                  if (selected == 1) {
+                                    controller.document = Document.fromJson(
+                                        oracionActual.contenidolatin);
+                                    controller.readOnly = true;
+                                    ttspeak.stop();
+                                    isLatin = true;
+                                  } else {
+                                    controller.document = Document.fromJson(
+                                        oracionActual.contenido);
+                                    controller.readOnly = true;
+                                    isLatin = false;
+                                  }
+                                });
+                              },
+                              entries: const [
+                                SegmentedButtonSlideEntry(label: "Español"),
+                                SegmentedButtonSlideEntry(label: "Latín"),
+                              ],
+                              colors: const SegmentedButtonSlideColors(
+                                barColor: Color.fromARGB(86, 94, 92, 92),
+                                backgroundSelectedColor: AppColors.active,
+                              ),
+                              margin: const EdgeInsets.only(
+                                  right: 16, top: 10, bottom: 11),
+                              height: 20,
+                              padding: const EdgeInsets.all(5),
+                              borderRadius: BorderRadius.circular(4),
+                              selectedTextStyle: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black,
+                              ),
+                              unselectedTextStyle: TextStyle(
+                                fontWeight: FontWeight.w400,
+                                color: colorRead.fontSize != 3
+                                    ? colorRead.fontcolort
+                                    : const Color.fromARGB(255, 158, 153, 153),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ],
@@ -506,11 +507,11 @@ class _ReadoracionState extends State<Readoracion> {
                   data: MediaQuery.of(context)
                       .copyWith(textScaler: TextScaler.linear(fuente.mediaQ)),
                   child: Text(
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.left,
                     //maxLines: 2,
                     oracionActual.titulo,
                     style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: colorRead.fontcolort),
                   ),
@@ -533,7 +534,7 @@ class _ReadoracionState extends State<Readoracion> {
                             ),
                             const HorizontalSpacing(
                                 0, 0), // Espaciado vertical (antes, después)
-                            const VerticalSpacing(0, 0),
+                            const VerticalSpacing(3, 9),
                             const VerticalSpacing(0, 0),
                             BoxDecoration(
                                 border: Border

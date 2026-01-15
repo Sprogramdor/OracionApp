@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:mi_app_oraciones/utils/funciones.dart';
-
+import 'package:collection/collection.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -35,6 +35,15 @@ class OracionProvider extends ChangeNotifier {
   bool cargado = false;
 
   final viewModel = Oracionviewmodel();
+
+// Lista específica para el flujo actual (ej: Oraciones Iniciales)
+  List<Oracion> _flujoActual = [];
+  int _indiceActual = 0;
+
+  int get indiceActual => _indiceActual;
+  Oracion get oracionActual => _flujoActual[_indiceActual];
+  bool get esUltimaOracion => _indiceActual == _flujoActual.length - 1;
+
   // Actualiza toda la lista
   void setOraciones(List<Oracion> nuevas) {
     _oraciones = nuevas;
@@ -57,6 +66,8 @@ class OracionProvider extends ChangeNotifier {
     ];
     cargando = false;
     cargado = true;
+
+    configurarFlujoInicial();
     notifyListeners();
   }
 
@@ -126,5 +137,50 @@ class OracionProvider extends ChangeNotifier {
         (a, b) => a.titulo.toLowerCase().compareTo(b.titulo.toLowerCase()));
 
     return lista;
+  }
+
+  Oracion? obtenerOracionid(String uidBuscado) {
+    for (var oracion in _oraciones) {
+      if (oracion.uid == uidBuscado) {
+        return oracion; // En cuanto lo encuentra, se sale y lo devuelve
+      }
+    }
+    return null; // Si termina el ciclo y no encontró nada, devuelve nulo
+  }
+
+  List<Oracion> get oracionesRosario {
+    // 1 Filtrar según chip
+    List<Oracion> listaR = [];
+
+    listaR = _flujoActual;
+
+    return listaR;
+  }
+
+  void configurarFlujoInicial() {
+    _flujoActual.insert(0, obtenerOracionid("s1")!);
+    _flujoActual.insert(1, obtenerOracionid("s2")!);
+    _flujoActual.insert(2, obtenerOracionid("s3")!);
+    _flujoActual.insert(3, obtenerOracionid("s4")!);
+    _flujoActual.insert(4, obtenerOracionid("s5")!);
+    _indiceActual = 0;
+    notifyListeners();
+  }
+
+  void siguiente(BuildContext context) {
+    if (_indiceActual < _flujoActual.length - 1) {
+      _indiceActual++;
+      notifyListeners();
+    } else {
+      // 🚩 AQUÍ el truco: Si es la última, saltamos a la otra pantalla
+      Navigator.pushReplacementNamed(context, '/misterios');
+    }
+  }
+
+  void anterior() {
+    if (_indiceActual > 0) {
+      _indiceActual--;
+      notifyListeners();
+    }
   }
 }

@@ -2,6 +2,8 @@ class Oracion {
   final String titulo;
   final String uid;
   final bool load;
+  final String recomendacion;
+  final String horario;
   final List<dynamic> contenido;
   final List<dynamic> contenidolatin; // 👈 ya no nullable
 
@@ -10,6 +12,8 @@ class Oracion {
     required this.load,
     required this.titulo,
     required this.contenido,
+    this.recomendacion = '', // Valor por defecto si no se pasa
+    this.horario = '', // Valor por defecto si no se pasa
     List<dynamic>? contenidolatin, // 👈 opcional
   }) : contenidolatin = contenidolatin ?? [];
 
@@ -19,6 +23,8 @@ class Oracion {
       titulo: json['title'],
       load: json['load'] ?? false,
       contenido: json['contenido'] ?? [],
+      recomendacion: json['recomendacion'] ?? '',
+      horario: json['horario'] ?? '',
       contenidolatin: json['contenidolatin'], // puede no venir
     );
   }
@@ -29,6 +35,8 @@ class Oracion {
       'load': load,
       'uid': uid,
       'contenido': contenido,
+      'recomendacion': recomendacion,
+      'horario': horario,
       if (contenidolatin.isNotEmpty)
         'contenidolatin': contenidolatin, // 👈 solo si existe
     };
