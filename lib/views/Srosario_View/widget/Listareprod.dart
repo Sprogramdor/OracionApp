@@ -1,19 +1,27 @@
+import 'package:easy_stepper/easy_stepper.dart';
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/models/grupomisterio.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/readOracionG.dart';
 // Asegúrate de importar tus modelos
 // import 'package:tu_app/models/misterio_model.dart';
 
 class ListareprodSheet extends StatelessWidget {
   final GrupoMisterio grupo;
+  final List<Map<String, dynamic>> miEstructura;
+  final int step;
 
-  const ListareprodSheet({super.key, required this.grupo});
+  const ListareprodSheet(
+      {super.key,
+      required this.grupo,
+      required this.miEstructura,
+      required this.step});
 
   @override
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
-      initialChildSize: 0.7, // Casi toda la pantalla
-      maxChildSize: 0.95,
+      initialChildSize: 0.6, // Casi toda la pantalla
+      maxChildSize: 0.7,
       minChildSize: 0.5,
       expand: false,
       builder: (context, scrollController) {
@@ -27,105 +35,144 @@ class ListareprodSheet extends StatelessWidget {
               // 1. Contenido Scrolleable
 
               Column(children: [
-                SizedBox(
-                  height: 50,
-                ),
-                // Imagen tipo Vitral arriba
+                // Cuerpo con los datos
                 Container(
-                    padding: EdgeInsets.all(30),
-                    height: 195,
+                    padding: EdgeInsets.all(20),
+                    height: 50,
                     width: double.infinity,
                     decoration: BoxDecoration(
+                      color: const Color.fromARGB(255, 255, 255, 255),
                       borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(30),
                         //  bottom: Radius.circular(10)
                       ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          grupo.nombre,
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: Color.fromARGB(221, 0, 0, 0),
-                          ),
+                    child: Container(
+                      margin: EdgeInsets.only(left: 160, right: 160, top: 3),
+                      height: 3,
+                      width: 10,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(12),
+                          //  bottom: Radius.circular(10)
                         ),
-                        Text(
-                          grupo.dias,
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: const Color.fromARGB(255, 0, 0, 0),
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                      ],
+                      ),
                     )),
-
-                // Cuerpo con los datos
                 Expanded(
-                  child: Transform.translate(
-                      offset: const Offset(
-                          0, -30), // 👈 Sube el contenido 30 pixeles
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(
-                                  30)), // 👈 La curva que buscas
-                        ),
-                        child: ListView(
-                          shrinkWrap: true,
-                          controller: scrollController,
-                          padding: const EdgeInsets.fromLTRB(25, 30, 25,
-                              60), // 👈 Padding superior para compensar
-                          children: [
-                            //const SizedBox(height: 10),
-
-                            const Text(
-                              "Contenido:",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold, fontSize: 18),
+                  child: ListView(
+                    shrinkWrap: true,
+                    controller: scrollController,
+                    padding: const EdgeInsets.fromLTRB(
+                        25, 10, 25, 60), // 👈 Padding superior para compensar
+                    children: [
+                      //const SizedBox(height: 10),
+                      Column(
+                        children: [
+                          Text(
+                            grupo.nombre,
+                            style: const TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold,
+                              color: Color.fromARGB(221, 0, 0, 0),
                             ),
-                            const SizedBox(height: 10),
+                          ),
+                          Text(
+                            grupo.dias,
+                            style: TextStyle(
+                              fontSize: 18,
+                              color: const Color.fromARGB(255, 0, 0, 0),
+                              fontStyle: FontStyle.italic,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        "Contenido:",
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 18),
+                      ),
+                      const SizedBox(height: 10),
 
-                            // Lista de los misterios individuales
-                            ...grupo.misterios
-                                .map((m) => ListTile(
-                                      contentPadding: EdgeInsets.zero,
-                                      leading: CircleAvatar(
-                                        backgroundColor: Colors.blue[50],
-                                        child: Text("${m.id}",
-                                            style: const TextStyle(
-                                                color: AppColors.primaryColor)),
+                      // Lista de los misterios individuales
+                      ...miEstructura
+                          .map((m) => ListTile(
+                                onTap: () {
+                                  Navigator.of(context).maybePop().then((_) {
+                                    // Una vez cerrado, navegamos
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => ReadoracionG(
+                                          step: m['uid'],
+                                        ),
                                       ),
-                                      title: Text(m.nombre,
-                                          style: const TextStyle(
-                                              fontWeight: FontWeight.w600)),
-                                      subtitle: Text(m.descripcion),
-                                    ))
-                                .toList(),
-
-                            const SizedBox(
-                                height:
-                                    25), // Espacio para que el botón no tape el final
-                          ],
-                        ),
-                      )),
+                                    );
+                                  });
+                                },
+                                contentPadding: EdgeInsets.zero,
+                                leading: CircleAvatar(
+                                  backgroundColor: m['now']
+                                      ? Colors.blue[50]
+                                      : const Color.fromARGB(
+                                          255, 170, 170, 170),
+                                  child: Text("${m['uid']}",
+                                      style: TextStyle(
+                                          color: m['now']
+                                              ? AppColors.primaryColor
+                                              : Colors.white)),
+                                ),
+                                title: Padding(
+                                    padding: EdgeInsetsGeometry.only(left: 10),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(m['titulo']!,
+                                                style: const TextStyle(
+                                                    fontWeight:
+                                                        FontWeight.w600)),
+                                            Text(
+                                              m['sub']!.length > 30
+                                                  ? '${m['sub']!.substring(0, 30)}...'
+                                                  : m['sub']!,
+                                              maxLines: 1,
+                                              style: TextStyle(
+                                                  overflow:
+                                                      TextOverflow.ellipsis),
+                                            )
+                                          ],
+                                        ),
+                                        Icon(Icons.arrow_right)
+                                      ],
+                                    )),
+                              ))
+                          .toList(),
+                    ],
+                  ),
                 ),
               ]),
 
               // 2. Botón de Cerrar (X) arriba a la derecha
               Positioned(
                 top: 15,
-                right: 15,
+                right: 26,
                 child: GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: CircleAvatar(
+                    radius: 14,
                     backgroundColor: const Color.fromARGB(255, 123, 120, 120)
                         .withOpacity(0.4),
-                    child: const Icon(Icons.close, color: Colors.white),
+                    child: const Icon(
+                      Icons.close,
+                      color: Color.fromARGB(255, 88, 86, 86),
+                      size: 20,
+                    ),
                   ),
                 ),
               ),

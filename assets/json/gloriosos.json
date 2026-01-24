@@ -9,6 +9,7 @@
       "nombre": "La Resurrección",
       "descripcion": "Jesús triunfa sobre la muerte y resucita al tercer día.",
       "imagen": "assets/misterios/gl1.png",
+      "reflexion": "Jesús vence a la muerte y nos abre el camino a la vida eterna. La resurrección es fundamento de nuestra fe. Este misterio nos llena de esperanza y alegría.",
       "orden": "Primer Misterio Glorioso"
     },
     {
@@ -16,6 +17,8 @@
       "nombre": "La Ascensión",
       "descripcion": "Jesús sube al cielo a la vista de sus apóstoles.",
       "imagen": "assets/g1.jpg",
+          "reflexion": "Jesús sube al cielo y promete permanecer con nosotros. Nos llama a ser testigos de su Evangelio. Este misterio nos invita a vivir con la mirada puesta en lo eterno."
+,
       "orden": "Segundo Misterio Glorioso"
     },
     {
@@ -23,6 +26,8 @@
       "nombre": "La Venida del Espíritu Santo",
       "descripcion": "El Espíritu Santo desciende sobre María y los apóstoles.",
       "imagen": "assets/misterios/gl3.png",
+          "reflexion": "El Espíritu Santo fortalece a la Iglesia y la llena de valentía. Guía a los creyentes por el camino de la verdad. Este misterio nos anima a dejarnos conducir por Él."
+,
       "orden": "Tercer Misterio Glorioso"
     },
     {
@@ -30,6 +35,8 @@
       "nombre": "La Asunción de María",
       "descripcion": "La Virgen María es llevada en cuerpo y alma al cielo.",
       "imagen": "assets/misterios/gl4.png",
+          "reflexion": "María es llevada al cielo como recompensa a su fidelidad. En ella contemplamos la promesa de la resurrección. Este misterio nos invita a vivir con esperanza cristiana."
+,
       "orden": "Cuarto Misterio Glorioso"
     },
     {
@@ -37,6 +44,8 @@
       "nombre": "La Coronación de María",
       "descripcion": "María es coronada como Reina y Señora de todo lo creado.",
       "imagen": "assets/misterios/gl5.png",
+          "reflexion": "María es coronada Reina por su humildad y obediencia. Intercede por nosotros como madre amorosa. Este misterio nos llama a confiar en su protección."
+,
       "orden": "Quinto Misterio Glorioso"
     }
   ]

@@ -8,12 +8,15 @@ import 'package:flutter_quill/flutter_quill.dart';
         GlobalMaterialLocalizations,
         GlobalWidgetsLocalizations;*/
 import 'package:mi_app_oraciones/MainApp.dart';
+import 'package:mi_app_oraciones/screens/eventos.dart';
+import 'package:mi_app_oraciones/screens/inicio.dart';
+import 'package:mi_app_oraciones/screens/srosario.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/oraciones_View/newOracion.dart';
 
 import 'package:flutter_quill_extensions/flutter_quill_extensions.dart';
 
-import 'screens/home.dart';
+import 'screens/Oraciones.dart';
 import 'views/Oraciones_View/readOracion.dart';
 
 class MyApp extends StatefulWidget {
@@ -31,6 +34,7 @@ class _MyAppState extends State<MyApp> {
         title: 'Material App',
         initialRoute: '/',
         routes: {
+          '/evento': (context) => const Eventos(),
           '/Noracion': (context) => const Neworacion(
                 edit: false,
               ),

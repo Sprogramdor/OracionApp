@@ -7,7 +7,7 @@ class MisterioProvider extends ChangeNotifier {
 
   List<GrupoMisterio> _misterios = [];
   bool _cargando = false;
-
+  late GrupoMisterio misterioSelect;
   // Getters para proteger la información
   List<GrupoMisterio> get misterios => _misterios;
   bool get cargando => _cargando;
@@ -18,6 +18,15 @@ class MisterioProvider extends ChangeNotifier {
     // Aquí pondrías tu lógica de obtenerMisterioDelDia()
     // Por ahora retornamos el primero como ejemplo
     return _misterios[0];
+  }
+
+  set defmisterioselect(GrupoMisterio gm) {
+    misterioSelect = gm;
+    notifyListeners();
+  }
+
+  GrupoMisterio get misterioNow {
+    return misterioSelect;
   }
 
   Future<void> inicializar2() async {

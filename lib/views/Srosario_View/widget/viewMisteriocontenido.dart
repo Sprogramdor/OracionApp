@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:mi_app_oraciones/models/oracion.dart';
+import 'package:mi_app_oraciones/providers/misterioprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/readOracionG.dart';
@@ -13,8 +14,8 @@ class MisterioSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<OracionProvider>();
-    final Oracion? or = provider.obtenerOracionid("s1");
+    /*  final provider = context.read<MisterioProvider>();
+    provider.defmisterioselect = grupo;*/
 
     return DraggableScrollableSheet(
       initialChildSize: 0.9, // Casi toda la pantalla
@@ -141,14 +142,27 @@ class MisterioSheet extends StatelessWidget {
                     elevation: 5,
                   ),
                   onPressed: () {
+                    // Cerramos el modal y esperamos a que desaparezca
+                    Navigator.of(context).maybePop().then((_) {
+                      // Una vez cerrado, navegamos
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ReadoracionG(
+                            step: 0,
+                          ),
+                        ),
+                      );
+                    });
+                    /* Navigator.pop(context);
                     Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (_) => ReadoracionG(or: or),
-                        ));
+                        ));*/
                   },
                   child: const Text(
-                    "COMENZAR ROSARIO",
+                    "Comenzar Rosario",
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,

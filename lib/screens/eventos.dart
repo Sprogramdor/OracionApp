@@ -9,6 +9,7 @@ import 'package:mi_app_oraciones/views/eventos_View/cardSanto.dart';
 import 'package:mi_app_oraciones/views/eventos_View/cardvacioS.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:vibration/vibration.dart';
 
 class Eventos extends StatefulWidget {
   const Eventos({super.key});
@@ -193,7 +194,10 @@ class _EventosState extends State<Eventos> {
                   ),
                   // Botón sutil para regresar al mes actual
                   TextButton.icon(
-                    onPressed: () {
+                    onPressed: () async {
+                      if (await Vibration.hasVibrator()) {
+                        Vibration.vibrate(duration: 20, amplitude: 128);
+                      }
                       setState(() {
                         indiceMesActual = DateTime.now().month - 1;
                         Provider.of<Eventosprovider>(context, listen: false)

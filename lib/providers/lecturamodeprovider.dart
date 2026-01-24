@@ -9,6 +9,10 @@ class LecturaProvider extends ChangeNotifier {
   Color tittlecolor = AppColors.stepcolor1;
   Color switchkcolor = AppColors.stepcolor1;
   Color fontcolortS = AppColors.blackColor;
+  Color crux = AppColors.blackColor;
+  Color stepnow = AppColors.blackColor;
+  Color steps = AppColors.blackColor;
+  Color stepOk = AppColors.blackColor;
   void cambiarColor(int nuevo) {
     fontSize = nuevo;
 
@@ -16,28 +20,40 @@ class LecturaProvider extends ChangeNotifier {
       case 1:
         colorselect = AppColors.calidoLectura;
         fontcolort = AppColors.blackColor;
-        stepcolor = AppColors.stepcolor1;
+        stepcolor = const Color.fromARGB(174, 128, 183, 222);
         tittlecolor = const Color.fromARGB(108, 177, 174, 174);
         switchkcolor = const Color.fromARGB(214, 96, 95, 95);
         fontcolortS = const Color.fromARGB(255, 255, 255, 255);
+        crux = AppColors.blackColor;
+        stepnow = AppColors.blackColor;
+        steps = AppColors.blackColor;
+        stepOk = AppColors.primaryColor;
         break;
       case 2:
         colorselect = AppColors.backgroundColor;
         fontcolort = AppColors.blackColor;
-        stepcolor = AppColors.stepcolor2;
+        stepcolor = const Color.fromARGB(174, 128, 183, 222);
         tittlecolor = const Color.fromARGB(226, 255, 255, 255);
-        switchkcolor = const Color.fromARGB(185, 14, 124, 198);
-        fontcolortS = AppColors.whiteColor;
+        switchkcolor = Colors.white;
+        fontcolortS = AppColors.blackColor;
+        crux = AppColors.blackColor;
+        stepnow = AppColors.blackColor;
+        steps = AppColors.blackColor;
+        stepOk = AppColors.primaryColor;
         break;
       case 3:
         colorselect = AppColors.negroLectura;
         fontcolort = Colors.white;
-        stepcolor = AppColors.stepcolor1;
+        stepcolor = const Color.fromARGB(174, 128, 183, 222);
         tittlecolor = AppColors.stepcolor1;
         switchkcolor =
             AppColors.whiteColor; // const Color.fromARGB(142, 10, 10, 10);
         fontcolortS =
             AppColors.blackColor; //const Color.fromARGB(255, 255, 255, 255);
+        crux = AppColors.whiteColor;
+        stepnow = AppColors.blackColor;
+        steps = AppColors.blackColor;
+        stepOk = const Color.fromARGB(255, 43, 144, 210);
         break;
       default:
         colorselect = AppColors.backgroundColor;

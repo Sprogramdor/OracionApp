@@ -98,7 +98,7 @@ class TarjetaSantoCompartir extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(18),
                           image: const DecorationImage(
-                            image: AssetImage('assets/sanfrancisco.jpeg'),
+                            image: AssetImage('assets/user4.png'),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -199,22 +199,6 @@ class TarjetaSantoCompartir extends StatelessWidget {
                 ],
               ),
             ),
-
-            /* Positioned(
-              // Ajusta esta posición para que quede justo sobre el borde
-              bottom: 300,
-              left: -79,
-              //right: 10,
-              child: Transform.rotate(
-                  angle: math.pi / 2, // Gira 90 grados a la derecha
-                  child: SvgPicture.asset(
-                    'assets/d1.svg',
-                    width: 30,
-                    height: 31,
-                    colorFilter: ColorFilter.mode(
-                        AppColors.primaryColor, BlendMode.srcIn),
-                  )),
-            ),*/
 
             Positioned(
               // Ajusta esta posición para que quede justo sobre el borde

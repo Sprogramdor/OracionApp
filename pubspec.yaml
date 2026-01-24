@@ -64,6 +64,8 @@ dependencies:
   flutter_svg: ^2.2.3
   visibility_detector: ^0.4.0+2
   easy_stepper: ^1.0.1
+  animations: ^2.1.1
+  vibration: ^3.1.5
   
   
   

@@ -253,12 +253,20 @@ class _SrosarioState extends State<Srosario> {
               height: 15,
             ),
             Container(
+                margin: const EdgeInsets.symmetric(horizontal: 5),
+                padding: EdgeInsets.symmetric(vertical: 5),
+                decoration: BoxDecoration(
+                  color: AppColors
+                      .inactive, // Un fondo suave para resaltar el control
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 alignment: Alignment.center,
+
                 // padding: EdgeInsets.all(10),
                 child: Text(
                   textAlign: TextAlign.center,
                   "Hoy ${nombreDia}\n meditamos los misterios ${listaMisterios[obtenerMisterioDelDia()]}.",
-                  style: TextStyle(fontSize: 20),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w400),
                 )),
             const SizedBox(
               height: 15,

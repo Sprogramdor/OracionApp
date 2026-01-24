@@ -65,18 +65,18 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                 ),
                 const SizedBox(height: 10),
                 ListTile(
-                  leading: fuente.fontSize == 12
+                  leading: fuente.fontSize == 16
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
                   title: Text(
                     "Pequeño",
                     style: TextStyle(
                         fontWeight:
-                            fuente.fontSize == 12 ? FontWeight.bold : null),
+                            fuente.fontSize == 16 ? FontWeight.bold : null),
                   ),
-                  selected: fuente.fontSize == 12,
+                  selected: fuente.fontSize == 16,
                   onTap: () {
-                    fuente.cambiarFuente(12);
+                    fuente.cambiarFuente(16);
                     addSelect(fuente.fontSize, widget.nameFontSize);
                     Navigator.pop(context);
                   },
@@ -86,16 +86,16 @@ class _sizeButtomSheetState extends State<sizeButtomSheet> {
                   title: Text("Normal",
                       style: TextStyle(
                           fontWeight:
-                              fuente.fontSize == 16 ? FontWeight.bold : null)),
+                              fuente.fontSize == 18 ? FontWeight.bold : null)),
 
                   onTap: () {
-                    fuente.cambiarFuente(16);
+                    fuente.cambiarFuente(18);
                     addSelect(fuente.fontSize, widget.nameFontSize);
                     Navigator.pop(context);
                   },
-                  selected: fuente.fontSize == 16,
+                  selected: fuente.fontSize == 18,
                   selectedColor: AppColors.primaryColor,
-                  leading: fuente.fontSize == 16
+                  leading: fuente.fontSize == 18
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
                   //selectedTileColor: Colors.blueAccent,

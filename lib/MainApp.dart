@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/screens/evangelio.dart';
+import 'package:mi_app_oraciones/screens/inicio.dart';
 import 'package:mi_app_oraciones/screens/srosario.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/evangelio_View/widget/fontSize.dart';
@@ -11,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/config.dart';
 
 import 'screens/eventos.dart';
-import 'screens/home.dart';
+import 'screens/Oraciones.dart';
 
 class Mainapp extends StatefulWidget {
   const Mainapp({super.key});
@@ -27,11 +28,18 @@ class _MainappState extends State<Mainapp> {
 
   final List<Widget> _pags = [
     const Home(),
+    const Oraciones(),
     const Evangelio(),
     const Srosario(),
     const Eventos()
   ];
-  List<String> titulos = ['Oraciones', 'Evangelio', 'Santo Rosario', 'Eventos'];
+  List<String> titulos = [
+    'Paz y Bien',
+    'Oraciones',
+    'Evangelio',
+    'Santo Rosario',
+    'Eventos'
+  ];
 
   @override
   void initState() {
@@ -70,33 +78,13 @@ class _MainappState extends State<Mainapp> {
         },
         child: Scaffold(
           backgroundColor:
-              pagindex == 1 ? colorRead.colorselect : AppColors.backgroundColor,
+              pagindex == 2 ? colorRead.colorselect : AppColors.backgroundColor,
 //Color.fromARGB(255, 235, 246, 251),
           appBar: AppBar(
             actions: [
               if (pagindex == 0)
-                PopupMenuButton<String>(
-                  color: Colors.white,
-                  onSelected: (value) {
-                    if (value == 'opcion1') {
-                      // Acción para opción 1
-                    } else if (value == 'opcion2') {
-                      // Acción para opción 2
-                    }
-                  },
-                  itemBuilder: (BuildContext context) =>
-                      <PopupMenuEntry<String>>[
-                    const PopupMenuItem<String>(
-                      value: 'opcion1',
-                      child: Text('Configuración'),
-                    ),
-                    const PopupMenuItem<String>(
-                      value: 'opcion2',
-                      child: Text('Opción 2'),
-                    ),
-                  ],
-                ),
-              if (pagindex == 1)
+                IconButton(onPressed: () {}, icon: Icon(Icons.settings)),
+              if (pagindex == 2)
                 Container(
                   padding: const EdgeInsets.only(right: 15),
                   margin: const EdgeInsets.only(left: 80),
@@ -150,14 +138,14 @@ class _MainappState extends State<Mainapp> {
                 ),
             ],
             surfaceTintColor:
-                pagindex != 1 ? Colors.white : colorRead.colorselect,
-            backgroundColor: pagindex == 1
+                pagindex != 2 ? Colors.white : colorRead.colorselect,
+            backgroundColor: pagindex == 2
                 ? colorRead.colorselect
                 : AppColors.backgroundColor,
             title: Text(titulos[pagindex]),
             titleTextStyle: TextStyle(
                 fontSize: 26,
-                color: pagindex == 1 ? colorRead.fontcolort : Colors.black,
+                color: pagindex == 2 ? colorRead.fontcolort : Colors.black,
                 fontWeight: FontWeight.w400),
           ),
           body: GestureDetector(
@@ -181,6 +169,8 @@ class _MainappState extends State<Mainapp> {
                 ],
               ),
               child: BottomNavigationBar(
+                  showSelectedLabels: true,
+                  showUnselectedLabels: false,
                   type: BottomNavigationBarType.fixed, // 👈 CLAVE
                   backgroundColor: const Color.fromARGB(255, 255, 255,
                       255), // const Color.fromARGB(255, 209, 233, 248), // o el color que tú uses
@@ -199,6 +189,19 @@ class _MainappState extends State<Mainapp> {
                   unselectedLabelStyle:
                       const TextStyle(fontWeight: FontWeight.normal),
                   items: [
+                    BottomNavigationBarItem(
+                        backgroundColor:
+                            const Color.fromARGB(255, 224, 244, 255),
+                        icon: Icon(
+                          Icons.home,
+                          weight: 26,
+                        ),
+                        activeIcon: Icon(
+                          Icons.home,
+                          weight: 26,
+                          color: AppColors.primaryColor,
+                        ),
+                        label: "Inicio"),
                     BottomNavigationBarItem(
                         backgroundColor:
                             const Color.fromARGB(255, 224, 244, 255),

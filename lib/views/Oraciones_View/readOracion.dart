@@ -22,6 +22,7 @@ import 'package:open_settings_plus/core/open_settings_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:segmented_button_slide/segmented_button_slide.dart';
+import 'package:vibration/vibration.dart';
 
 import '../../viewModel/sharedPreference.dart';
 import '../evangelio_View/widget/fontSize.dart';
@@ -143,7 +144,7 @@ class _ReadoracionState extends State<Readoracion> {
     super.initState();
 
     //  tts.init();
-    fontSizeN = pref.obtenerPreferencia('FontSize') ?? 16;
+    fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
     oracionActual = widget.or!;
 
     controller.document = Document.fromJson(oracionActual.contenido);
@@ -449,7 +450,11 @@ class _ReadoracionState extends State<Readoracion> {
                             width: 140, // ⬅️ ajusta el ancho aquí
                             child: SegmentedButtonSlide(
                               selectedEntry: opcionSeleccionada,
-                              onChange: (selected) {
+                              onChange: (selected) async {
+                                if (await Vibration.hasVibrator()) {
+                                  Vibration.vibrate(
+                                      duration: 20, amplitude: 128);
+                                }
                                 setState(() {
                                   opcionSeleccionada = selected;
                                   if (selected == 1) {
@@ -529,6 +534,7 @@ class _ReadoracionState extends State<Readoracion> {
                       customStyles: DefaultStyles(
                         paragraph: DefaultTextBlockStyle(
                             TextStyle(
+                              height: 1.5,
                               color: colorRead
                                   .fontcolort, // Tu color personalizado
                             ),

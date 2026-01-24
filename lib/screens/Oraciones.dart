@@ -17,17 +17,19 @@ import 'package:mi_app_oraciones/views/Oraciones_View/widget/cardOracion.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:segmented_button_slide/segmented_button_slide.dart';
+import 'package:vibration/vibration.dart';
 
 import '../models/oracion.dart';
 
-class Home extends StatefulWidget {
-  const Home({super.key});
+class Oraciones extends StatefulWidget {
+  const Oraciones({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
+  State<Oraciones> createState() => _OracionesState();
 }
 
-class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
+class _OracionesState extends State<Oraciones>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -200,7 +202,10 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
             const SizedBox(height: 10),
             SegmentedButtonSlide(
               selectedEntry: opcionSeleccionada,
-              onChange: (selected) {
+              onChange: (selected) async {
+                if (await Vibration.hasVibrator()) {
+                  Vibration.vibrate(duration: 20, amplitude: 128);
+                }
                 setState(() => opcionSeleccionada = selected);
 
                 if (opcionSeleccionada == 0) {
@@ -214,7 +219,7 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
               },
               entries: const [
                 SegmentedButtonSlideEntry(
-                  //icon: Icons.home_rounded,
+                  //icon: Icons.Oraciones_rounded,
                   label: "Todas las Oraciones",
                 ),
                 SegmentedButtonSlideEntry(
@@ -307,7 +312,10 @@ class _HomeState extends State<Home> with AutomaticKeepAliveClientMixin {
                       BorderRadius.circular(_showLargeButton ? 15 : 50),
                 ),
               ),
-              onPressed: () {
+              onPressed: () async {
+                if (await Vibration.hasVibrator()) {
+                  Vibration.vibrate(duration: 20, amplitude: 128);
+                }
                 Navigator.pushNamed(context, '/Noracion');
               },
               child: _showLargeButton

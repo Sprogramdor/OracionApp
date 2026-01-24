@@ -2,7 +2,7 @@ class Oracion {
   final String titulo;
   final String uid;
   final bool load;
-  final String recomendacion;
+  String recomendacion;
   final String horario;
   final List<dynamic> contenido;
   final List<dynamic> contenidolatin; // 👈 ya no nullable
@@ -27,6 +27,11 @@ class Oracion {
       horario: json['horario'] ?? '',
       contenidolatin: json['contenidolatin'], // puede no venir
     );
+  }
+
+  String recom(String v) {
+    recomendacion = v;
+    return recomendacion;
   }
 
   Map<String, dynamic> toJson() {

@@ -38,6 +38,8 @@ class OracionProvider extends ChangeNotifier {
 
 // Lista específica para el flujo actual (ej: Oraciones Iniciales)
   List<Oracion> _flujoActual = [];
+  List<Oracion> _flujoActualm = [];
+  List<Oracion> _flujoActualf = [];
   int _indiceActual = 0;
 
   int get indiceActual => _indiceActual;
@@ -68,6 +70,8 @@ class OracionProvider extends ChangeNotifier {
     cargado = true;
 
     configurarFlujoInicial();
+    configurarFlujomedio();
+    configurarFlujofinal();
     notifyListeners();
   }
 
@@ -157,6 +161,24 @@ class OracionProvider extends ChangeNotifier {
     return listaR;
   }
 
+  List<Oracion> get oracionesRosarioM {
+    // 1 Filtrar según chip
+    List<Oracion> listaR = [];
+
+    listaR = _flujoActualm;
+
+    return listaR;
+  }
+
+  List<Oracion> get oracionesRosarioF {
+    // 1 Filtrar según chip
+    List<Oracion> listaR = [];
+
+    listaR = _flujoActualf;
+
+    return listaR;
+  }
+
   void configurarFlujoInicial() {
     _flujoActual.insert(0, obtenerOracionid("s1")!);
     _flujoActual.insert(1, obtenerOracionid("s2")!);
@@ -167,20 +189,34 @@ class OracionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void siguiente(BuildContext context) {
-    if (_indiceActual < _flujoActual.length - 1) {
-      _indiceActual++;
-      notifyListeners();
-    } else {
-      // 🚩 AQUÍ el truco: Si es la última, saltamos a la otra pantalla
-      Navigator.pushReplacementNamed(context, '/misterios');
-    }
+  void configurarFlujomedio() {
+    _flujoActualm.insert(0, obtenerOracionid("s4")!);
+    _flujoActualm.insert(1, obtenerOracionid("s5")!);
+    _flujoActualm.insert(2, obtenerOracionid("s5")!);
+    _flujoActualm.insert(3, obtenerOracionid("s5")!);
+    _flujoActualm.insert(4, obtenerOracionid("s5")!);
+    _flujoActualm.insert(5, obtenerOracionid("s5")!);
+    _flujoActualm.insert(6, obtenerOracionid("s5")!);
+    _flujoActualm.insert(7, obtenerOracionid("s5")!);
+    _flujoActualm.insert(8, obtenerOracionid("s5")!);
+    _flujoActualm.insert(9, obtenerOracionid("s5")!);
+    _flujoActualm.insert(10, obtenerOracionid("s5")!);
+    _flujoActualm.insert(11, obtenerOracionid("s7")!);
+    _flujoActualm.insert(12, obtenerOracionid("s8")!);
+    _flujoActualm.insert(13, obtenerOracionid("s6")!);
+    _indiceActual = 0;
+    notifyListeners();
   }
 
-  void anterior() {
-    if (_indiceActual > 0) {
-      _indiceActual--;
-      notifyListeners();
-    }
+  void configurarFlujofinal() {
+    _flujoActualf.insert(0, obtenerOracionid("s9")!);
+    _flujoActualf.insert(1, obtenerOracionid("s10")!);
+    _flujoActualf.insert(2, obtenerOracionid("s11")!);
+    _flujoActualf.insert(3, obtenerOracionid("s14")!);
+    _flujoActualf.insert(4, obtenerOracionid("s12")!);
+    _flujoActualf.insert(5, obtenerOracionid("s13")!);
+
+    _indiceActual = 0;
+    notifyListeners();
   }
 }

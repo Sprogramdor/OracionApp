@@ -11,19 +11,40 @@ class Bartittle extends StatefulWidget {
   final BuildContext context;
   final String tituloPrincipal;
   final String subtitulo;
+  final List<Map<String, dynamic>> miEstructura;
+  final int step;
 
-  const Bartittle({
-    super.key,
-    required this.context,
-    required this.tituloPrincipal,
-    required this.subtitulo,
-  });
+  const Bartittle(
+      {super.key,
+      required this.context,
+      required this.tituloPrincipal,
+      required this.subtitulo,
+      required this.miEstructura,
+      required this.step});
 
   @override
   State<Bartittle> createState() => _BartittleState();
 }
 
 class _BartittleState extends State<Bartittle> {
+  void _pintar() {
+    setState(() {
+      // Importante para que la UI se entere del cambio
+      for (var m in widget.miEstructura) {
+        // Convertimos el uid a int (si es String) para comparar
+        int currentUid = int.parse(m["uid"].toString());
+
+        // Si el UID es menor o igual al step actual, lo marcamos como activo
+        if (currentUid <= widget.step) {
+          m["now"] = true;
+        } else {
+          // Esto es vital: si retrocedes, los que quedan adelante se deben "despintar"
+          m["now"] = false;
+        }
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final grosario = context.watch<MisterioProvider>();
@@ -31,13 +52,17 @@ class _BartittleState extends State<Bartittle> {
 
     return GestureDetector(
         onTap: () {
+          _pintar();
           showModalBottomSheet(
             context: context,
             isScrollControlled: true, // Requerido para DraggableScrollableSheet
             backgroundColor:
                 Colors.transparent, // Para ver los bordes redondeados
-            builder: (context) =>
-                ListareprodSheet(grupo: grosario.misterioDeHoy!),
+            builder: (context) => ListareprodSheet(
+              grupo: grosario.misterioNow,
+              miEstructura: widget.miEstructura,
+              step: widget.step,
+            ),
           );
         },
         child: Padding(
@@ -99,11 +124,14 @@ class _BartittleState extends State<Bartittle> {
                           ),
 
                           // Botón de opciones
-                          Icon(
-                            size: 35,
-                            Icons.arrow_drop_down,
-                            color: colorRead.fontcolort,
-                          ),
+                          Padding(
+                            padding: EdgeInsetsGeometry.only(bottom: 25),
+                            child: Icon(
+                              size: 35,
+                              Icons.arrow_drop_up,
+                              color: colorRead.fontcolort,
+                            ),
+                          )
                         ],
                       ),
                     ),

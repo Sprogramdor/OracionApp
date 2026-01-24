@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/models/grupomisterio.dart';
+import 'package:mi_app_oraciones/providers/misterioprovider.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/Listareprod.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisteriocontenido.dart';
+import 'package:provider/provider.dart';
 
 class Cardrosario extends StatefulWidget {
   final String titulo;
@@ -22,12 +24,21 @@ class Cardrosario extends StatefulWidget {
 }
 
 class _CardrosarioState extends State<Cardrosario> {
+  late MisterioProvider pmv;
+
+  @override
+  void initState() {
+    super.initState();
+    // WidgetsBinding asegura que el build termine antes de ejecutar esto
+  }
+
   @override
   Widget build(BuildContext context) {
+    pmv = context.watch<MisterioProvider>();
     return GestureDetector(
         onTap: () {
           print(widget.gm.misterios[0].orden);
-
+          pmv.defmisterioselect = widget.gm;
           showModalBottomSheet(
             context: context,
             isScrollControlled: true, // Requerido para DraggableScrollableSheet

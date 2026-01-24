@@ -2,6 +2,7 @@ class Misterio {
   final int id;
   final String nombre;
   final String descripcion;
+  final String reflexion;
   final String imagen;
   final String orden;
 
@@ -11,6 +12,7 @@ class Misterio {
     required this.descripcion,
     required this.imagen,
     required this.orden,
+    required this.reflexion,
   });
 
   factory Misterio.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class Misterio {
       descripcion: json['descripcion'] ?? '',
       imagen: json['imagen'] ?? '',
       orden: json['orden'] ?? '',
+      reflexion: json['reflexion'] ?? '',
     );
   }
 }

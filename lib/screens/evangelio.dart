@@ -32,7 +32,7 @@ class _EvangelioState extends State<Evangelio> {
   void initState() {
     super.initState();
 
-    fontSizeN = pref.obtenerPreferencia('FontSize') ?? 1.2;
+    fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
 
     fguardada = pref.obtenerPreferencia('fechaSave') ?? 'sin fecha';
     String today = DateTime.now().toIso8601String().substring(0, 10);
