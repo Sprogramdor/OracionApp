@@ -4,14 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/misterioprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/providers/santosprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisteriocontenido.dart';
 import 'package:mi_app_oraciones/views/eventos_View/cardSanto.dart';
 import 'package:mi_app_oraciones/widgets/QAacordeon.dart';
 import 'package:mi_app_oraciones/widgets/cardRosario.dart';
 import 'package:mi_app_oraciones/widgets/cardpromesa.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:vibration/vibration.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 class Srosario extends StatefulWidget {
@@ -235,6 +238,40 @@ class _SrosarioState extends State<Srosario> {
         break;
     }
 
+    final nav = Provider.of<NavigationProvider>(context);
+    final mp = Provider.of<MisterioProvider>(context);
+
+    // 1. Si el Provider está cargando, mostramos un indicador y detenemos la lógica del popup
+    if (mp.cargando) {
+      return const Scaffold(
+        body: Center(
+            child: CircularProgressIndicator(color: AppColors.primaryColor)),
+      );
+    }
+
+    // 2. Una vez que cargó (mp.cargando es false), ejecutamos la lógica del popup
+    if (nav.currentIndex == 3 && !nav.misterioMostrado) {
+      if (mp.misterioDeHoy != null) {
+        nav.marcarComoMostrado(); // Marcamos para que no se repita
+
+        Future.microtask(() async {
+          // Vibración y Apertura (Igual que antes)
+          if (await Vibration.hasVibrator() ?? false) {
+            Vibration.vibrate(duration: 20, amplitude: 128);
+          }
+
+          if (context.mounted) {
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (context) => MisterioSheet(grupo: mp.misterioDeHoy!),
+            );
+          }
+        });
+      }
+    }
+
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsetsGeometry.only(left: 20, right: 20),
@@ -271,10 +308,6 @@ class _SrosarioState extends State<Srosario> {
             const SizedBox(
               height: 15,
             ),
-            /* Cardrosario(
-              titulo: "Misterios Glorioso",
-              dias: "Lunes y Sabados",
-            ),*/
 
             Consumer<MisterioProvider>(builder: (_, provider, __) {
               // ESTADO 1 → cargando

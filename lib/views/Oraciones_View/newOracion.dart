@@ -9,6 +9,7 @@ import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
 
 import 'package:provider/provider.dart';
+import 'package:vibration/vibration.dart';
 
 import '../../models/oracion.dart';
 
@@ -333,9 +334,17 @@ class _NeworacionState extends State<Neworacion> {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 16),
                                 ),
-                                onPressed: (_hasContent && titulocontent)
-                                    ? confirm
-                                    : null,
+                                onPressed: () async {
+                                  if (await Vibration.hasVibrator()) {
+                                    Vibration.vibrate(
+                                        duration: 20, amplitude: 128);
+                                  }
+                                  if (_hasContent && titulocontent) {
+                                    confirm();
+                                  } else {
+                                    null;
+                                  }
+                                },
                                 child: const Text(
                                   'Guardar Oración',
                                   style: TextStyle(

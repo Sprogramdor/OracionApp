@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class Cardrosarionow extends StatefulWidget {
   const Cardrosarionow({super.key});
@@ -12,14 +14,21 @@ class _CardrosarionowState extends State<Cardrosarionow> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        onTap: () {},
+        onTap: () {
+          Provider.of<NavigationProvider>(context, listen: false)
+              .irAMisterioEspecial();
+        },
         child: Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
                 color: AppColors.whiteColor,
-                borderRadius: BorderRadius.circular(15)),
+                borderRadius: BorderRadius.circular(15),
+                border: BoxBorder.all(
+                    style: BorderStyle.solid,
+                    color: AppColors.inactive,
+                    width: 2)),
             height: 190,
-            width: 200, //250
+            width: 220, //250
             child: Stack(
               children: [
                 Positioned.fill(
@@ -38,7 +47,7 @@ class _CardrosarionowState extends State<Cardrosarionow> {
                             )),
                         Spacer(),
                         Text(
-                          "Ver Misterio",
+                          "Rezar Misterio",
                           style: TextStyle(fontSize: 16),
                         )
                       ],
@@ -57,6 +66,13 @@ class _CardrosarionowState extends State<Cardrosarionow> {
                       height: 160,
                       fit: BoxFit.contain,
                     )),
+                Positioned(
+                    bottom: 5,
+                    right: -2,
+                    child: Icon(
+                      Icons.chevron_right_outlined,
+                      color: AppColors.primaryColor,
+                    ))
               ],
             )));
   }

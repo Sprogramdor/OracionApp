@@ -9,7 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
-import 'package:flutter_quill/quill_delta.dart';
+
 import 'package:flutter_svg/svg.dart';
 
 import 'package:mi_app_oraciones/models/oracion.dart';
@@ -341,6 +341,9 @@ class _ReadoracionGState extends State<ReadoracionG> {
   }
 
   Future<bool> _mostrarDialogoConfirmacion(BuildContext context) async {
+    if (await Vibration.hasVibrator()) {
+      Vibration.vibrate(duration: 20, amplitude: 128);
+    }
     // Usamos showModalBottomSheet en lugar de showDialog
     final bool? resultado = await showModalBottomSheet<bool>(
       context: context,

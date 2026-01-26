@@ -4,6 +4,7 @@ import 'package:mi_app_oraciones/providers/misterioprovider.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/Listareprod.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisteriocontenido.dart';
 import 'package:provider/provider.dart';
+import 'package:vibration/vibration.dart';
 
 class Cardrosario extends StatefulWidget {
   final String titulo;
@@ -36,9 +37,12 @@ class _CardrosarioState extends State<Cardrosario> {
   Widget build(BuildContext context) {
     pmv = context.watch<MisterioProvider>();
     return GestureDetector(
-        onTap: () {
+        onTap: () async {
           print(widget.gm.misterios[0].orden);
           pmv.defmisterioselect = widget.gm;
+          if (await Vibration.hasVibrator()) {
+            Vibration.vibrate(duration: 20, amplitude: 128);
+          }
           showModalBottomSheet(
             context: context,
             isScrollControlled: true, // Requerido para DraggableScrollableSheet

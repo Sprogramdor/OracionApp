@@ -20,6 +20,7 @@ class Eventosprovider extends ChangeNotifier {
   bool cargado = false;
 
   String mes = DateFormat.MMMM('es_ES').format(DateTime.now());
+  int dia = DateTime.now().day;
 
   // Resultado: diciembre
 
@@ -94,5 +95,27 @@ class Eventosprovider extends ChangeNotifier {
     lista.sort((a, b) => a.dia.compareTo(b.dia));
 
     return lista;
+  }
+
+  List<Eventos> get eventNow {
+    // 1 Filtrar según chip
+    List<Eventos> lista = [];
+
+    lista = _eventos
+        .where((o) => o.mes.toLowerCase().contains(mes.toLowerCase()))
+        .toList();
+
+    return lista;
+  }
+
+// Cambiamos el tipo de retorno a Eventos? (con signo de interrogación)
+  Eventos? get eventNowData {
+    try {
+      return _eventos.firstWhere(
+        (o) => o.mes.toLowerCase().contains(mes.toLowerCase()) && o.dia == dia,
+      );
+    } catch (e) {
+      return null; // Si no hay coincidencia, devuelve null en lugar de romper la app
+    }
   }
 }

@@ -12,6 +12,7 @@ class AppColors {
   static const Color backgroundColor = Color.fromARGB(255, 244, 251, 255);
 //Color(0xFFE8F7FE);
 //Color(0xFFE9EDF6)
+  static const Color borderToWhitecard = Color.fromARGB(255, 211, 211, 211);
   static const Color calidoLectura = Color.fromARGB(255, 255, 249, 232);
   static const Color negroLectura = CupertinoColors.darkBackgroundGray;
   // Color de fondo

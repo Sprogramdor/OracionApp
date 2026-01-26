@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardCalendar.dart';
+import 'package:mi_app_oraciones/views/home_View/widget/cardExplorar.dart';
+import 'package:mi_app_oraciones/views/home_View/widget/cardOsugerida.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardRosarioNow.dart';
 
 class Home extends StatefulWidget {
@@ -26,56 +28,77 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     final saludo = obtenerSaludo();
-    return Container(
-      padding: EdgeInsets.only(left: 20, right: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: 25,
-          ),
-          Text(
-            saludo,
-            style: TextStyle(fontSize: 26),
-          ),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(
-              height: 59,
-            ),
-            Text(
-              "Oración sugerida",
-              style: TextStyle(fontSize: 18),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Text(
-              "descripcion de la oracion detallles",
-              style: TextStyle(fontSize: 18),
-            )
-          ]),
-          SizedBox(
-            height: 50,
-          ),
-          Container(
-            height: 200,
-            width: double.infinity,
-            decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 255, 255, 255),
-                borderRadius: BorderRadius.circular(16)),
-          ),
-          SizedBox(
-            height: 50,
-          ),
-          Row(
+    return SingleChildScrollView(
+      // 👈 1. Cambiamos Container por esto
+      child: Padding(
+          // 👈 2. Usamos Padding para los márgenes que tenías
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Cardrosarionow(),
-              Spacer(),
-              Cardcalendar(),
+              SizedBox(
+                height: 25,
+              ),
+              Text(
+                saludo,
+                style: TextStyle(fontSize: 24),
+              ),
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(
+                  height: 26,
+                ),
+                Text(
+                  "Oración sugerida",
+                  style: TextStyle(fontSize: 20),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  "descripcion de la oracion detallles",
+                  style: TextStyle(fontSize: 18),
+                )
+              ]),
+              SizedBox(
+                height: 25,
+              ),
+              Cardosugerida(),
+              SizedBox(
+                height: 45,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Cardrosarionow(),
+                  SizedBox(width: 3),
+                  Cardcalendar(),
+                ],
+              ),
+              SizedBox(
+                height: 40,
+              ),
+              Text(
+                "Explorar",
+                style: TextStyle(fontSize: 20),
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              Container(
+                  margin: EdgeInsets.only(bottom: 35),
+                  height: 150,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      Cardexplorar(),
+                      SizedBox(width: 5),
+                      Cardexplorar(),
+                      SizedBox(width: 5),
+                      Cardexplorar(),
+                    ],
+                  )),
             ],
-          )
-        ],
-      ),
+          )),
     );
   }
 }

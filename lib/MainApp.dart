@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/screens/evangelio.dart';
 import 'package:mi_app_oraciones/screens/inicio.dart';
 import 'package:mi_app_oraciones/screens/srosario.dart';
@@ -64,27 +65,31 @@ class _MainappState extends State<Mainapp> {
   @override
   Widget build(BuildContext context) {
     final colorRead = context.watch<LecturaProvider>();
+    final navProvider = Provider.of<NavigationProvider>(context);
+
     return PopScope(
-        canPop:
-            pagindex == 0, // Si es 0, permite salir. Si no, bloquea el "pop".
+        canPop: navProvider.currentIndex ==
+            0, // Si es 0, permite salir. Si no, bloquea el "pop".
         onPopInvokedWithResult: (didPop, result) {
           // Si ya salió (didPop es true), no hacemos nada
           if (didPop) return;
 
           // Si no ha salido (porque el índice no era 0), regresamos al primer ítem
           setState(() {
-            pagindex = 0;
+            //  pagindex = 0;
+            navProvider.cambiarTab(0);
           });
         },
         child: Scaffold(
-          backgroundColor:
-              pagindex == 2 ? colorRead.colorselect : AppColors.backgroundColor,
+          backgroundColor: navProvider.currentIndex == 2
+              ? colorRead.colorselect
+              : AppColors.backgroundColor,
 //Color.fromARGB(255, 235, 246, 251),
           appBar: AppBar(
             actions: [
-              if (pagindex == 0)
+              if (navProvider.currentIndex == 0)
                 IconButton(onPressed: () {}, icon: Icon(Icons.settings)),
-              if (pagindex == 2)
+              if (navProvider.currentIndex == 2)
                 Container(
                   padding: const EdgeInsets.only(right: 15),
                   margin: const EdgeInsets.only(left: 80),
@@ -137,15 +142,18 @@ class _MainappState extends State<Mainapp> {
                   ),
                 ),
             ],
-            surfaceTintColor:
-                pagindex != 2 ? Colors.white : colorRead.colorselect,
-            backgroundColor: pagindex == 2
+            surfaceTintColor: navProvider.currentIndex != 2
+                ? Colors.white
+                : colorRead.colorselect,
+            backgroundColor: navProvider.currentIndex == 2
                 ? colorRead.colorselect
                 : AppColors.backgroundColor,
-            title: Text(titulos[pagindex]),
+            title: Text(titulos[navProvider.currentIndex]),
             titleTextStyle: TextStyle(
                 fontSize: 26,
-                color: pagindex == 2 ? colorRead.fontcolort : Colors.black,
+                color: navProvider.currentIndex == 2
+                    ? colorRead.fontcolort
+                    : Colors.black,
                 fontWeight: FontWeight.w400),
           ),
           body: GestureDetector(
@@ -154,7 +162,8 @@ class _MainappState extends State<Mainapp> {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
               child: IndexedStack(
-                  index: pagindex, children: _pags)), //_pags[pagindex]
+                  index: navProvider.currentIndex,
+                  children: _pags)), //_pags[pagindex]
 
           bottomNavigationBar: Container(
               decoration: BoxDecoration(
@@ -180,10 +189,11 @@ class _MainappState extends State<Mainapp> {
                       255, 46, 46, 46), // color cuando no está activo
                   onTap: (index) {
                     setState(() {
-                      pagindex = index;
+                      //pagindex = index;
+                      navProvider.cambiarTab(index);
                     });
                   },
-                  currentIndex: pagindex,
+                  currentIndex: navProvider.currentIndex,
                   selectedLabelStyle:
                       const TextStyle(fontWeight: FontWeight.bold),
                   unselectedLabelStyle:

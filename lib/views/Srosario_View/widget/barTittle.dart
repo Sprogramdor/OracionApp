@@ -6,6 +6,7 @@ import 'package:mi_app_oraciones/providers/misterioprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/Listareprod.dart';
 import 'package:provider/provider.dart';
+import 'package:vibration/vibration.dart';
 
 class Bartittle extends StatefulWidget {
   final BuildContext context;
@@ -51,7 +52,10 @@ class _BartittleState extends State<Bartittle> {
     final colorRead = context.watch<LecturaProvider>();
 
     return GestureDetector(
-        onTap: () {
+        onTap: () async {
+          if (await Vibration.hasVibrator()) {
+            Vibration.vibrate(duration: 20, amplitude: 128);
+          }
           _pintar();
           showModalBottomSheet(
             context: context,

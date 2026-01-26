@@ -43,7 +43,7 @@ class Cardevento extends StatelessWidget {
           color: const Color.fromARGB(
               255, 255, 255, 255), //const Color(0xFFFFFDEB),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color.fromARGB(255, 220, 228, 233)),
+          border: Border.all(color: AppColors.inactive, width: 2),
         ),
         child: Row(
           children: [

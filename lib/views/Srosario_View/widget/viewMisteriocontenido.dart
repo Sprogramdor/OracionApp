@@ -6,6 +6,7 @@ import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/readOracionG.dart';
 import 'package:provider/provider.dart';
+import 'package:vibration/vibration.dart';
 
 class MisterioSheet extends StatelessWidget {
   final dynamic grupo; // Cambia 'dynamic' por tu modelo GrupoMisterio
@@ -14,9 +15,6 @@ class MisterioSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    /*  final provider = context.read<MisterioProvider>();
-    provider.defmisterioselect = grupo;*/
-
     return DraggableScrollableSheet(
       initialChildSize: 0.9, // Casi toda la pantalla
       maxChildSize: 0.95,
@@ -141,7 +139,10 @@ class MisterioSheet extends StatelessWidget {
                     ),
                     elevation: 5,
                   ),
-                  onPressed: () {
+                  onPressed: () async {
+                    if (await Vibration.hasVibrator()) {
+                      Vibration.vibrate(duration: 20, amplitude: 128);
+                    }
                     // Cerramos el modal y esperamos a que desaparezca
                     Navigator.of(context).maybePop().then((_) {
                       // Una vez cerrado, navegamos
