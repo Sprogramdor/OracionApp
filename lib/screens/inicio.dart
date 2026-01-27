@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as context;
+import 'package:mi_app_oraciones/providers/articulosprovider.dart';
+import 'package:mi_app_oraciones/providers/santosprovider.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardCalendar.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardExplorar.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardOsugerida.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardRosarioNow.dart';
+import 'package:provider/provider.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -26,8 +30,20 @@ String obtenerSaludo() {
 
 class _HomeState extends State<Home> {
   @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() async {
+      //final provider = context.read<Articulosprovider>(true);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final saludo = obtenerSaludo();
+
+    final lsp = context.watch<Articulosprovider>();
+
     return SingleChildScrollView(
       // 👈 1. Cambiamos Container por esto
       child: Padding(

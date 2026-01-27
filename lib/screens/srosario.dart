@@ -252,9 +252,9 @@ class _SrosarioState extends State<Srosario> {
     // 2. Una vez que cargó (mp.cargando es false), ejecutamos la lógica del popup
     if (nav.currentIndex == 3 && !nav.misterioMostrado) {
       if (mp.misterioDeHoy != null) {
-        nav.marcarComoMostrado(); // Marcamos para que no se repita
-
         Future.microtask(() async {
+          nav.marcarComoMostrado(); // Marcamos para que no se repita
+          mp.defmisterioselect = mp.misterioDeHoy!;
           // Vibración y Apertura (Igual que antes)
           if (await Vibration.hasVibrator() ?? false) {
             Vibration.vibrate(duration: 20, amplitude: 128);

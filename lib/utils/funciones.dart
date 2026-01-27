@@ -25,11 +25,12 @@ class Funciones {
         final oracionesRemota = data["oraciones_version"] ?? 0;
         final eventosRemota = data["eventos_version"] ?? 0;
         final santosRemota = data["santos_version"] ?? 0;
-
+        final articuloRemota = data["articulo_version"] ?? 0;
         // 🔹 Leer versiones locales
         final oracionesLocal = prefs.getInt("oraciones_version") ?? 0;
         final eventosLocal = prefs.getInt("eventos_version") ?? 0;
         final santosLocal = prefs.getInt("santos_version") ?? 0;
+        final articuloLocal = data["articulo_version"] ?? 0;
 
         print("LOCAL -> O:$oracionesLocal  E:$eventosLocal  S:$santosLocal");
         print(
@@ -54,6 +55,11 @@ class Funciones {
           print("🔄 Actualizar SANTOS");
           await prefs.setInt("firsTimesS", 0);
           await prefs.setInt("santos_version", santosRemota);
+        }
+        if (articuloRemota != articuloLocal) {
+          print("🔄 Actualizar Articulos");
+          await prefs.setInt("firsTimesA", 0);
+          await prefs.setInt("articulo_version", articuloRemota);
         }
       } else {
         print("❌ Error descargando version.json");

@@ -193,6 +193,9 @@ class TtsProvider extends ChangeNotifier {
 
   /// Llamar antes de hablar
   Future<bool> promptInstallIfNeeded(BuildContext context) async {
+    _hasSpanish = await _checkSpanishInstalled();
+    notifyListeners();
+
     if (_hasSpanish) return true;
 
     final openSettings = await showDialog<bool>(
@@ -206,14 +209,21 @@ class TtsProvider extends ChangeNotifier {
             "' para activarlo."),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () async {
+              _hasSpanish = await _checkSpanishInstalled();
+              notifyListeners();
+              Navigator.pop(context, false);
+            },
             child: const Text("Cancelar"),
           ),
           ElevatedButton(
             style: const ButtonStyle(
                 textStyle:
                     WidgetStatePropertyAll(TextStyle(color: Colors.white))),
-            onPressed: () {
+            onPressed: () async {
+              // Detectar español de inmediato
+              _hasSpanish = await _checkSpanishInstalled();
+              notifyListeners();
               tryopenTtsSettings(context);
             },
             child: const Text("ir a Accesibilidad"),
