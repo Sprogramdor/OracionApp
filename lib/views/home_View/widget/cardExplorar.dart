@@ -1,20 +1,39 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/models/articulo.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/views/home_View/widget/Explorarview.dart';
 
 class Cardexplorar extends StatefulWidget {
-  const Cardexplorar({super.key});
+  final Articulo art;
+  const Cardexplorar({super.key, required this.art});
 
   @override
   State<Cardexplorar> createState() => _CardexplorarState();
+}
+
+void _mostrarTodo(BuildContext context, Articulo e) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // OBLIGATORIO para DraggableScrollableSheet
+    backgroundColor: Colors.transparent,
+    builder: (context) => Explorarview(
+      eve: e,
+    ),
+  );
 }
 
 class _CardexplorarState extends State<Cardexplorar> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        onTap: () {},
+        onTap: () {
+          _mostrarTodo(context, widget.art);
+        },
         child: Container(
-            padding: EdgeInsets.all(16),
+            margin: EdgeInsets.all(5),
+            // padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
                 color: AppColors.whiteColor,
                 borderRadius: BorderRadius.circular(15),
@@ -27,29 +46,32 @@ class _CardexplorarState extends State<Cardexplorar> {
             child: Stack(
               children: [
                 Positioned.fill(
-                    child: Row(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                            width: 130,
-                            child: Text(
-                              "Ya rezaste el Santo Rosario Hoy?",
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                  fontSize: 20, fontWeight: FontWeight.bold),
-                            )),
-                        Spacer(),
-                        Text(
-                          "Ver Misterio",
-                          style: TextStyle(fontSize: 16),
-                        )
-                      ],
+                  child: Opacity(
+                    opacity: 0.3, // 0.1 es muy suave, 1.0 es total
+                    child: Image.asset(
+                      'assets/fcard1.png',
+                      fit: BoxFit.cover, // Para que llene todo el cuadro
                     ),
-                  ],
-                )),
-                Positioned(
+                  ),
+                ),
+                Positioned.fill(
+                  child: Container(
+                      //  color: AppColors.bgPrimaryColor,
+                      margin: EdgeInsets.all(15),
+                      width: 150,
+                      child: Padding(
+                          padding: EdgeInsetsGeometry.only(top: 16),
+                          child: Text(
+                            textAlign: TextAlign.left,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            widget.art.titulo,
+                            style: TextStyle(
+                              fontSize: 20,
+                            ),
+                          ))),
+                ),
+                /*   Positioned(
                     top: 5,
                     right: -2,
                     child: Image.asset(
@@ -60,11 +82,12 @@ class _CardexplorarState extends State<Cardexplorar> {
                       width: 150,
                       height: 160,
                       fit: BoxFit.contain,
-                    )),
+                    )),*/
                 Positioned(
                     bottom: 5,
-                    right: -2,
+                    right: -3,
                     child: Icon(
+                      size: 32,
                       Icons.chevron_right_outlined,
                       color: AppColors.primaryColor,
                     ))

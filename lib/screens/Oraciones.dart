@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:mi_app_oraciones/providers/articulosprovider.dart';
 import 'package:mi_app_oraciones/providers/eventosprovider.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
@@ -76,6 +77,9 @@ class _OracionesState extends State<Oraciones>
       provider3.descaOraciones();
 
       final provider4 = context.read<MisterioProvider>();
+      provider4.inicializar();
+
+      final provider44 = context.read<Articulosprovider>();
       provider4.inicializar();
     });
 

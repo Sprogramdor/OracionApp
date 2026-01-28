@@ -334,17 +334,18 @@ class _NeworacionState extends State<Neworacion> {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 16),
                                 ),
-                                onPressed: () async {
-                                  if (await Vibration.hasVibrator()) {
-                                    Vibration.vibrate(
-                                        duration: 20, amplitude: 128);
-                                  }
-                                  if (_hasContent && titulocontent) {
-                                    confirm();
-                                  } else {
-                                    null;
-                                  }
-                                },
+                                onPressed: (_hasContent && titulocontent)
+                                    ? () async {
+                                        // 1. Vibración sutil
+                                        if (await Vibration.hasVibrator()) {
+                                          Vibration.vibrate(
+                                              duration: 20, amplitude: 128);
+                                        }
+
+                                        // 2. Acción
+                                        confirm();
+                                      }
+                                    : null, // <--- Al ser null, el botón se desactiva solo
                                 child: const Text(
                                   'Guardar Oración',
                                   style: TextStyle(

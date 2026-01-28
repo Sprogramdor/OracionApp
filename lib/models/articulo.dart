@@ -20,7 +20,7 @@ class Articulo {
   factory Articulo.fromJson(Map<String, dynamic> json) {
     return Articulo(
       subtitulo: json['subtitulo'],
-      titulo: json['title'],
+      titulo: json['titulo'],
       load: json['load'] ?? true,
       contenido: json['contenido'] ?? '',
       recomendacion: json['recomendacion'] ?? '',
@@ -31,7 +31,7 @@ class Articulo {
 
   Map<String, dynamic> toJson() {
     return {
-      'title': titulo,
+      'titulo': titulo,
       'load': load,
       'subtitulo': subtitulo,
       'contenido': contenido,

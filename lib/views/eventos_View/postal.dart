@@ -32,24 +32,6 @@ class TarjetaSantoCompartir extends StatelessWidget {
         borderRadius: BorderRadius.circular(25),
         child: IntrinsicHeight(
           child: Stack(children: [
-// 3. ADORNOS POSICIONADOS
-            // Esquina Superior Izquierda
-
-            // Esquina Superior Derecha
-            /*Positioned(
-              top: 15, // Ajusta
-              right: 15, // Ajusta
-              child: Transform.flip(
-                flipX: true,
-                child: SvgPicture.asset(
-                  'assets/d2.svg',
-                  width: 40,
-                  colorFilter:
-                      ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
-                ),
-              ),
-            ),*/
-
             Container(
               // QUITAMOS height y constraints para que sea dinámico
               padding: const EdgeInsets.symmetric(
@@ -199,7 +181,6 @@ class TarjetaSantoCompartir extends StatelessWidget {
                 ],
               ),
             ),
-
             Positioned(
               // Ajusta esta posición para que quede justo sobre el borde
               bottom: 195,
@@ -239,7 +220,6 @@ class TarjetaSantoCompartir extends StatelessWidget {
                     ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
               ),
             ),
-
             Positioned(
               top:
                   15, // Ajusta esta posición para que quede justo sobre el borde
@@ -252,7 +232,6 @@ class TarjetaSantoCompartir extends StatelessWidget {
                     ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
               ),
             ),
-
             Positioned(
                 top:
                     15, // Ajusta esta posición para que quede justo sobre el borde
@@ -267,7 +246,6 @@ class TarjetaSantoCompartir extends StatelessWidget {
                         AppColors.primaryColor, BlendMode.srcIn),
                   ),
                 )),
-
             Positioned(
                 bottom:
                     15, // Ajusta esta posición para que quede justo sobre el borde
@@ -282,7 +260,6 @@ class TarjetaSantoCompartir extends StatelessWidget {
                         AppColors.primaryColor, BlendMode.srcIn),
                   ),
                 )),
-
             Positioned(
                 bottom:
                     15, // Ajusta esta posición para que quede justo sobre el borde

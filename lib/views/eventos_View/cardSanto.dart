@@ -21,16 +21,6 @@ class CardSanto extends StatelessWidget {
   }
 
   void _mostrarTodo(BuildContext context, Santos e) {
-    /*  showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-      ),
-      context: context,
-      builder: (_) => santosViewSheet(
-        eve: e,
-      ),
-    );*/
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true, // OBLIGATORIO para DraggableScrollableSheet

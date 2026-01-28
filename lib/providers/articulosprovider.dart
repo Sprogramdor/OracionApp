@@ -73,7 +73,7 @@ class Articulosprovider extends ChangeNotifier {
     // 1 Filtrar según chip
     List<Articulo> lista = [];
 
-    //lista = _eventos.where((o) => o.mes == mes && o.dia == dia).toList();
+    lista = _eventos;
 
     return lista;
   }
