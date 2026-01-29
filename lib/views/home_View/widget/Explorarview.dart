@@ -136,45 +136,6 @@ class _ExplorarviewState extends State<Explorarview> {
                           children: [
                             // IMAGEN
 
-                            Center(
-                              child: CachedNetworkImage(
-                                imageUrl: widget.eve.imag ?? "",
-                                // imageBuilder es lo que nos permite aplicar el redondeo correctamente
-                                imageBuilder: (context, imageProvider) =>
-                                    Container(
-                                  width: 135,
-                                  height: 130,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(18),
-                                    image: DecorationImage(
-                                      image: imageProvider,
-                                      fit: BoxFit
-                                          .cover, // Importante: Cover asegura que la imagen llegue a las esquinas redondeadas
-                                    ),
-                                  ),
-                                ),
-                                placeholder: (context, url) => Container(
-                                    width: 135,
-                                    height: 225,
-                                    child: Center(
-                                      child: LoadingAnimationWidget.hexagonDots(
-                                          color: AppColors.primaryColor,
-                                          size: 45),
-                                    )),
-                                errorWidget: (context, url, error) => Container(
-                                  width: 120,
-                                  height: 150,
-                                  decoration: BoxDecoration(
-                                    // borderRadius: BorderRadius.circular(18),
-                                    image: const DecorationImage(
-                                      image: AssetImage('assets/user4.png'),
-                                      fit: BoxFit.contain,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-
                             const SizedBox(height: 20),
 
                             // TÍTULO

@@ -251,6 +251,7 @@ class _SrosarioState extends State<Srosario> {
 
     // 2. Una vez que cargó (mp.cargando es false), ejecutamos la lógica del popup
     if (nav.currentIndex == 3 && !nav.misterioMostrado) {
+      print("miserio mostrado :: ${nav.misterioMostrado}");
       if (mp.misterioDeHoy != null) {
         Future.microtask(() async {
           nav.marcarComoMostrado(); // Marcamos para que no se repita

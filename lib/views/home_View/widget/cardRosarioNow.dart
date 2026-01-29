@@ -28,7 +28,7 @@ class _CardrosarionowState extends State<Cardrosarionow> {
                     color: AppColors.inactive,
                     width: 2)),
             height: 190,
-            width: 220, //250
+            width: 210, //250
             child: Stack(
               children: [
                 Positioned.fill(

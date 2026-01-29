@@ -1,15 +1,5 @@
 import 'package:flutter/material.dart';
 
-/*class NavigationProvider with ChangeNotifier {
-  int _currentIndex = 0;
-
-  int get currentIndex => _currentIndex;
-
-  void cambiarTab(int index) {
-    _currentIndex = index;
-    notifyListeners(); // Esto avisa a la app que debe redibujar el BottomBar y el Stack
-  }
-}*/
 class NavigationProvider with ChangeNotifier {
   int _currentIndex = 0;
   bool _misterioMostrado = false; // 👈 El control de "un solo uso"
@@ -19,6 +9,7 @@ class NavigationProvider with ChangeNotifier {
 
   void cambiarTab(int index) {
     _currentIndex = index;
+    _misterioMostrado = true;
     notifyListeners();
   }
 

@@ -47,9 +47,7 @@ class _HomeState extends State<Home> {
     final saludo = obtenerSaludo();
 
     return SingleChildScrollView(
-      // 👈 1. Cambiamos Container por esto
       child: Padding(
-          // 👈 2. Usamos Padding para los márgenes que tenías
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -84,10 +82,10 @@ class _HomeState extends State<Home> {
               height: 45,
             ),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Cardrosarionow(),
-                SizedBox(width: 3),
+                SizedBox(width: 6),
                 Cardcalendar(),
               ],
             ),

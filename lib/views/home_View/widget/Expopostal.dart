@@ -139,45 +139,8 @@ class TarjetaExpoCompartir extends StatelessWidget {
                 ],
               ),
             ),
-            Positioned(
-              // Ajusta esta posición para que quede justo sobre el borde
-              bottom: 170,
-              left: 15,
-              //right: 10,
-              child: SvgPicture.asset(
-                'assets/d3.svg',
-                width: 50,
-                height: 220,
-                colorFilter:
-                    ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
-              ),
-            ),
-            Positioned(
-              // Ajusta esta posición para que quede justo sobre el borde
-              bottom: 170,
-              right: 15,
-              //right: 10,
-              child: SvgPicture.asset(
-                'assets/d3.svg',
-                width: 50,
-                height: 220,
-                colorFilter:
-                    ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
-              ),
-            ),
-            Positioned(
-              top:
-                  15, // Ajusta esta posición para que quede justo sobre el borde
-              left: 10,
-              right: 10,
-              child: SvgPicture.asset(
-                'assets/d1.svg',
-                width: 15,
-                height: 13,
-                colorFilter:
-                    ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
-              ),
-            ),
+            
+            
             Positioned(
               top:
                   15, // Ajusta esta posición para que quede justo sobre el borde
