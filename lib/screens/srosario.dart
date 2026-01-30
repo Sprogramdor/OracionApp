@@ -244,6 +244,7 @@ class _SrosarioState extends State<Srosario> {
     // 1. Si el Provider está cargando, mostramos un indicador y detenemos la lógica del popup
     if (mp.cargando) {
       return const Scaffold(
+        extendBody: false, // Asegúrate de que esto sea FALSE
         body: Center(
             child: CircularProgressIndicator(color: AppColors.primaryColor)),
       );

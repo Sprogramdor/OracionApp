@@ -7,6 +7,7 @@ import 'package:mi_app_oraciones/screens/inicio.dart';
 import 'package:mi_app_oraciones/screens/srosario.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/evangelio_View/widget/fontSize.dart';
+import 'package:mi_app_oraciones/widgets/ajustesSheet.dart';
 import 'package:mi_app_oraciones/widgets/lecturamode.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -45,8 +46,6 @@ class _MainappState extends State<Mainapp> {
   @override
   void initState() {
     super.initState();
-    // loadpref();
-    // 👈 aquí llamas al método
   }
 
   void limpiarPrefs() async {
@@ -88,7 +87,18 @@ class _MainappState extends State<Mainapp> {
           appBar: AppBar(
             actions: [
               if (navProvider.currentIndex == 0)
-                IconButton(onPressed: () {}, icon: Icon(Icons.settings)),
+                IconButton(
+                    onPressed: () {
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled:
+                            true, // Requerido para DraggableScrollableSheet
+                        backgroundColor: Colors
+                            .transparent, // Para ver los bordes redondeados
+                        builder: (context) => Ajustessheet(),
+                      );
+                    },
+                    icon: Icon(Icons.settings)),
               if (navProvider.currentIndex == 2)
                 Container(
                   padding: const EdgeInsets.only(right: 15),

@@ -13,6 +13,9 @@ class LecturaProvider extends ChangeNotifier {
   Color stepnow = AppColors.blackColor;
   Color steps = AppColors.blackColor;
   Color stepOk = AppColors.blackColor;
+  Color barraBotones = AppColors.whiteColor;
+  bool esOscuro = false;
+
   void cambiarColor(int nuevo) {
     fontSize = nuevo;
 
@@ -28,6 +31,8 @@ class LecturaProvider extends ChangeNotifier {
         stepnow = AppColors.blackColor;
         steps = AppColors.blackColor;
         stepOk = AppColors.primaryColor;
+        barraBotones = AppColors.whiteColor;
+        esOscuro = false;
         break;
       case 2:
         colorselect = AppColors.backgroundColor;
@@ -40,8 +45,12 @@ class LecturaProvider extends ChangeNotifier {
         stepnow = AppColors.blackColor;
         steps = AppColors.blackColor;
         stepOk = AppColors.primaryColor;
+        barraBotones = AppColors.whiteColor;
+        esOscuro = false;
         break;
       case 3:
+        barraBotones = AppColors.blackColor;
+        esOscuro = true;
         colorselect = AppColors.negroLectura;
         fontcolort = Colors.white;
         stepcolor = const Color.fromARGB(174, 128, 183, 222);
@@ -54,6 +63,20 @@ class LecturaProvider extends ChangeNotifier {
         stepnow = AppColors.blackColor;
         steps = AppColors.blackColor;
         stepOk = const Color.fromARGB(255, 43, 144, 210);
+        break;
+
+      case 4:
+        //modo oscuroooo
+        barraBotones = AppColors.blackColor;
+        esOscuro = true;
+
+        break;
+
+      case 5:
+        //modo claro
+        barraBotones = AppColors.whiteColor;
+        esOscuro = false;
+
         break;
       default:
         colorselect = AppColors.backgroundColor;

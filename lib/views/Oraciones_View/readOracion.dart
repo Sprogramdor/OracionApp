@@ -271,6 +271,8 @@ class _ReadoracionState extends State<Readoracion> {
           );
         },
         child: Scaffold(
+          // resizeToAvoidBottomInset: true,
+          // extendBody: false, // Asegúrate de que esto sea FALSE
           backgroundColor: colorRead.colorselect,
           appBar: AppBar(
             surfaceTintColor: colorRead.colorselect,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/articulosprovider.dart';
+import 'package:mi_app_oraciones/services/notification_service.dart';
 import 'package:provider/provider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardCalendar.dart';
@@ -39,6 +40,7 @@ class _HomeState extends State<Home> {
       final provider4 = context.read<Articulosprovider>();
       provider4.descaOraciones();
       // ... resto de tu lógica
+      NotificationService.programarRosario();
     });
   }
 
