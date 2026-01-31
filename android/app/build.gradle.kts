@@ -9,17 +9,20 @@ android {
     namespace = "com.example.mi_app_oraciones"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+  
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true // Añade esta línea
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
+        jvmTarget = "17"
     }
 
     defaultConfig {
+          multiDexEnabled = true
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.example.mi_app_oraciones"
         // You can update the following values to match your application needs.
@@ -37,12 +40,18 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+
 }
 
 flutter {
     source = "../.."
 }
 
+dependencies {
+    // Añade esta línea exactamente así
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
  
 
 

@@ -90,7 +90,8 @@ class _EvangelioState extends State<Evangelio> {
                   const Icon(Icons.wifi_off, size: 60, color: Colors.grey),
                   const SizedBox(height: 16),
                   Text(
-                    'No hay conexión o hubo un error',
+                    "Sin conexión a internet\n"
+                    'Por favor, comprueba tu conexión a la red.',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 18, color: colorRead.fontcolort),
                   ),

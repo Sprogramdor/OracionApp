@@ -81,9 +81,9 @@ class _ExplorarviewState extends State<Explorarview> {
   @override
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
-      initialChildSize: 0.90, // Empieza al 60% de la pantalla
-      minChildSize: 0.8, // Tamaño mínimo
-      maxChildSize: 0.95, // Puede subir casi hasta el tope
+      initialChildSize: 0.6, // Empieza al 60% de la pantalla
+      minChildSize: 0.6, // Tamaño mínimo
+      maxChildSize: 0.7, // Puede subir casi hasta el tope
       expand: false,
       builder: (context, scrollController) {
         return Screenshot(
@@ -106,7 +106,7 @@ class _ExplorarviewState extends State<Explorarview> {
                       if (!capturando)
                         Center(
                           child: Container(
-                            margin: const EdgeInsets.only(top: 10),
+                            margin: const EdgeInsets.only(top: 25),
                             height: 5,
                             width: 40,
                             decoration: BoxDecoration(
@@ -116,16 +116,6 @@ class _ExplorarviewState extends State<Explorarview> {
                         ),
 
                       // Botón cerrar alineado a la derecha
-                      if (!capturando)
-                        Padding(
-                            padding: EdgeInsetsGeometry.only(top: 6, right: 10),
-                            child: Align(
-                              alignment: Alignment.topRight,
-                              child: IconButton(
-                                icon: const Icon(Icons.close),
-                                onPressed: () => Navigator.pop(context),
-                              ),
-                            )),
 
                       // Contenido principal con scroll propio
                       Expanded(
@@ -221,6 +211,21 @@ class _ExplorarviewState extends State<Explorarview> {
                       ),
                     ],
                   ),
+                  if (!capturando)
+                    Positioned(
+                      top: -10,
+                      right: -10,
+                      child: Padding(
+                          padding:
+                              EdgeInsetsGeometry.only(bottom: 5, right: 10),
+                          child: Align(
+                            alignment: Alignment.topRight,
+                            child: IconButton(
+                              icon: const Icon(Icons.close),
+                              onPressed: () => Navigator.pop(context),
+                            ),
+                          )),
+                    ),
                   if (!capturando) // BOTÓN STICKY (Compartir)
                     Positioned(
                       bottom: 20,

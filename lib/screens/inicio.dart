@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/articulosprovider.dart';
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/services/notification_service.dart';
 import 'package:provider/provider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
@@ -9,6 +11,7 @@ import 'package:mi_app_oraciones/views/home_View/widget/cardCalendar.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardExplorar.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardOsugerida.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardRosarioNow.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -39,14 +42,47 @@ class _HomeState extends State<Home> {
       // Asegúrate de que 'context' esté disponible y bien escrito
       final provider4 = context.read<Articulosprovider>();
       provider4.descaOraciones();
+
       // ... resto de tu lógica
-      NotificationService.programarRosario();
     });
+
+// Esto se ejecuta justo después de que se muestra la pantalla
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await solicitarPermisosYProgramarAlInicio(context);
+    });
+  }
+
+  Future<void> solicitarPermisosYProgramarAlInicio(BuildContext c) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    // 1. Verificamos si es la primera vez o si debe estar activo por defecto
+    // Si no existe la llave, asumimos 'true' porque las quieres por defecto
+    bool primeraVez = prefs.getBool('rosario_notifications_enabled') ?? true;
+    bool primeraVezO = prefs.getBool('oraciones_notifications_enabled') ?? true;
+
+    if (primeraVez || primeraVezO) {
+      // 2. Pedimos el permiso visualmente
+      final plugin = FlutterLocalNotificationsPlugin();
+      final android = plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+
+      // Esto mostrará el cuadro de diálogo de Android
+      await android?.requestNotificationsPermission();
+      await android?.requestExactAlarmsPermission();
+
+      // 3. Guardamos que ya están activas y programamos
+      await prefs.setBool('rosario_notifications_enabled', true);
+      await prefs.setBool('oraciones_notifications_enabled', true);
+      await NotificationService.programarRosario(prefs);
+      await NotificationService.programarOraciones(prefs, c);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final saludo = obtenerSaludo();
+    final provider = Provider.of<OracionProvider>(context);
+    final oracion = provider.oracionSugerida;
 
     return SingleChildScrollView(
       child: Padding(
@@ -60,29 +96,35 @@ class _HomeState extends State<Home> {
               saludo,
               style: TextStyle(fontSize: 24),
             ),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              SizedBox(
-                height: 26,
-              ),
-              Text(
-                "Oración sugerida",
-                style: TextStyle(fontSize: 20),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Text(
-                "descripcion de la oracion detallles",
-                style: TextStyle(fontSize: 18),
-              )
-            ]),
             SizedBox(
-              height: 25,
+              height: 26,
             ),
-            Cardosugerida(),
-            SizedBox(
-              height: 45,
-            ),
+            if (oracion != null)
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(
+                  height: 26,
+                ),
+                Text(
+                  "Oración sugerida",
+                  style: TextStyle(fontSize: 20),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  "descripcion de la oracion detallles",
+                  style: TextStyle(fontSize: 18),
+                ),
+                SizedBox(
+                  height: 25,
+                ),
+                Cardosugerida(
+                  or: oracion,
+                ),
+                SizedBox(
+                  height: 45,
+                ),
+              ]),
             Row(
               //mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

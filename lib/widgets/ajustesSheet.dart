@@ -10,7 +10,29 @@ class Ajustessheet extends StatefulWidget {
   State<Ajustessheet> createState() => _AjustessheetState();
 }
 
-late bool _miValorLocal;
+bool _miValorLocal2 = true;
+bool _miValorLocal = true;
+bool _darkmode = true;
+
+void _mostrarPopup(BuildContext context, String titulo, String mensaje) {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: AppColors.whiteColor,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text(titulo),
+        content: Text(mensaje),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text("Cerrar"),
+          ),
+        ],
+      );
+    },
+  );
+}
 
 class _AjustessheetState extends State<Ajustessheet> {
   @override
@@ -23,7 +45,7 @@ class _AjustessheetState extends State<Ajustessheet> {
       builder: (context, scrollController) {
         return Container(
           //height: 320,
-          padding: EdgeInsets.all(10),
+          padding: EdgeInsets.all(5),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(
@@ -34,6 +56,7 @@ class _AjustessheetState extends State<Ajustessheet> {
 
             children: [
               Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   // Barra pequeña para indicar que se puede arrastrar
 
@@ -69,36 +92,156 @@ class _AjustessheetState extends State<Ajustessheet> {
                       children: [
                         // IMAGEN
 
-                        const SizedBox(height: 20),
-
                         // TÍTULO
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: AppColors.inactive,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Text(
-                            "Ajustes",
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 24),
-                          ),
+
+                        Text(
+                          "Ajustes",
+                          textAlign: TextAlign.left,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w500, fontSize: 30),
+                        ),
+
+                        const SizedBox(height: 30),
+                        Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsetsGeometry.only(top: 5),
+                              child: Icon(
+                                color: const Color.fromARGB(255, 97, 96, 96),
+                                Icons.brightness_medium,
+                                size: 20,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 16,
+                            ),
+                            Text("Apariencia",
+                                textAlign: TextAlign.justify,
+                                style: TextStyle(
+                                  height: 1.6,
+                                  color: const Color.fromARGB(255, 97, 96, 96),
+                                  fontSize: 18,
+                                )),
+                          ],
                         ),
 
                         const SizedBox(height: 15),
 
-                        Text("",
-                            textAlign: TextAlign.justify,
-                            style: TextStyle(
-                              height: 1.6,
-                              color: Colors.grey[800],
-                              fontSize: 18,
-                            )),
+                        SwitchListTile(
+                          // 1. Espaciado interno para que no esté pegado a los bordes
+                          contentPadding: const EdgeInsets.only(top: 5),
+
+                          // 2. Estilo de colores (puedes usar los colores de tu app)
+                          activeColor:
+                              Colors.blueAccent, // Color de la "bolita" activa
+                          activeTrackColor: Colors.blueAccent
+                              .withOpacity(0.4), // Color de la barra
+                          inactiveThumbColor: Colors.grey[400],
+                          inactiveTrackColor: Colors.grey[300],
+                          secondary: CircleAvatar(
+                            backgroundColor:
+                                _darkmode ? Colors.blue[50] : Colors.grey[100],
+                            child: Icon(
+                              Icons.dark_mode, // o Icons.church para el Rosario
+                              color:
+                                  _darkmode ? Colors.blueAccent : Colors.grey,
+                            ),
+                          ),
+                          title: Padding(
+                            // 3. Espacio extra solo para el título si lo sientes pegado
+                            padding: const EdgeInsets.only(bottom: 9),
+                            child: Text(
+                              "Modo Oscuro",
+                              style: TextStyle(
+                                height:
+                                    1.2, // Ajustado para que no ocupe tanto espacio vertical innecesario
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight
+                                    .bold, // Un poco de peso para resaltar
+                              ),
+                            ),
+                          ),
+
+                          value:
+                              _darkmode, // El valor que leas al iniciar la pantalla
+                          onChanged: (bool value) async {
+                            final prefs = await SharedPreferences.getInstance();
+                            // await prefs.setBool( 'rosario_notifications_enabled', value);
+
+                            // Actualizamos las alarmas inmediatamente
+                            ///  await NotificationService.programarRosario(prefs);
+
+                            setState(() {
+                              _darkmode = value;
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 35),
+
+                        Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsetsGeometry.only(top: 5),
+                              child: Icon(
+                                color: const Color.fromARGB(255, 97, 96, 96),
+                                Icons.notifications,
+                                size: 20,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 16,
+                            ),
+                            Text("Notificaciones",
+                                textAlign: TextAlign.justify,
+                                style: TextStyle(
+                                  height: 1.6,
+                                  color: const Color.fromARGB(255, 97, 96, 96),
+                                  fontSize: 18,
+                                )),
+                          ],
+                        ),
+
                         const SizedBox(height: 10),
 
                         SwitchListTile(
-                          title: Text("Notificaciones"),
+                          // 1. Espaciado interno para que no esté pegado a los bordes
+                          contentPadding: const EdgeInsets.only(top: 5),
+
+                          // 2. Estilo de colores (puedes usar los colores de tu app)
+                          activeColor:
+                              Colors.blueAccent, // Color de la "bolita" activa
+                          activeTrackColor: Colors.blueAccent
+                              .withOpacity(0.4), // Color de la barra
+                          inactiveThumbColor: Colors.grey[400],
+                          inactiveTrackColor: Colors.grey[300],
+
+                          title: Padding(
+                            // 3. Espacio extra solo para el título si lo sientes pegado
+                            padding: const EdgeInsets.only(bottom: 9),
+                            child: Text(
+                              "Rezar Rosario Diariamente",
+                              style: TextStyle(
+                                height:
+                                    1.2, // Ajustado para que no ocupe tanto espacio vertical innecesario
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight
+                                    .bold, // Un poco de peso para resaltar
+                              ),
+                            ),
+                          ),
+
+                          subtitle: Text(
+                            "Se te notificará para que no olvides rezar el Rosario",
+                            textAlign: TextAlign.justify,
+                            style: TextStyle(
+                              color: Colors.grey[700],
+                              fontSize:
+                                  15, // Un pelín más pequeño para contraste
+                              height: 1.4,
+                            ),
+                          ),
                           value:
                               _miValorLocal, // El valor que leas al iniciar la pantalla
                           onChanged: (bool value) async {
@@ -107,51 +250,149 @@ class _AjustessheetState extends State<Ajustessheet> {
                                 'rosario_notifications_enabled', value);
 
                             // Actualizamos las alarmas inmediatamente
-                            await NotificationService.programarRosario();
+                            await NotificationService.programarRosario(prefs);
 
                             setState(() {
                               _miValorLocal = value;
                             });
                           },
                         ),
-                        const SizedBox(height: 80),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        SwitchListTile(
+                          // 1. Espaciado interno para que no esté pegado a los bordes
+                          contentPadding: const EdgeInsets.only(top: 5),
+
+                          // 2. Estilo de colores (puedes usar los colores de tu app)
+                          activeColor:
+                              Colors.blueAccent, // Color de la "bolita" activa
+                          activeTrackColor: Colors.blueAccent
+                              .withOpacity(0.4), // Color de la barra
+                          inactiveThumbColor: Colors.grey[400],
+                          inactiveTrackColor: Colors.grey[300],
+
+                          title: Padding(
+                            // 3. Espacio extra solo para el título si lo sientes pegado
+                            padding: const EdgeInsets.only(bottom: 9),
+                            child: Text(
+                              "Oración Recomendada ",
+                              style: TextStyle(
+                                height:
+                                    1.2, // Ajustado para que no ocupe tanto espacio vertical innecesario
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight
+                                    .bold, // Un poco de peso para resaltar
+                              ),
+                            ),
+                          ),
+
+                          subtitle: Text(
+                            "Mostrar las oraciones que se rezan en ciertas horas del dia",
+                            textAlign: TextAlign.justify,
+                            style: TextStyle(
+                              color: Colors.grey[700],
+                              fontSize:
+                                  15, // Un pelín más pequeño para contraste
+                              height: 1.4,
+                            ),
+                          ),
+                          value:
+                              _miValorLocal2, // El valor que leas al iniciar la pantalla
+                          onChanged: (bool value) async {
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.setBool(
+                                'oraciones_notifications_enabled', value);
+
+                            // Actualizamos las alarmas inmediatamente
+                            await NotificationService.programarOraciones(
+                                prefs, context);
+
+                            setState(() {
+                              _miValorLocal2 = value;
+                            });
+                          },
+                        ),
+
+                        SizedBox(
+                          height: 50,
+                        ),
+                        Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsetsGeometry.only(top: 2),
+                              child: Icon(
+                                color: const Color.fromARGB(255, 97, 96, 96),
+                                Icons.android,
+                                size: 25,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 16,
+                            ),
+                            Text("Sobre la Aplicación",
+                                textAlign: TextAlign.justify,
+                                style: TextStyle(
+                                  height: 1.6,
+                                  color: const Color.fromARGB(255, 97, 96, 96),
+                                  fontSize: 18,
+                                )),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            _buildOpcion(context, Icons.info_outline,
+                                "Versión 2.0", "Información de la versión..."),
+                            const Divider(
+                                color: AppColors.borderToWhitecard,
+                                height: 1,
+                                indent: 20), // Línea divisora sutil
+                            _buildOpcion(
+                                context,
+                                Icons.apps,
+                                "Ver más aplicaciones",
+                                "Visita nuestra tienda..."),
+                            const Divider(
+                              height: 1,
+                              indent: 20,
+                              color: AppColors.borderToWhitecard,
+                            ),
+                            _buildOpcion(
+                                context,
+                                Icons.star_border,
+                                "Califica la Aplicación",
+                                "Danos tu opinión..."),
+                          ],
+                        ),
+
+                        const SizedBox(height: 30),
                       ],
                     ),
                   ),
                 ],
               ),
-              Positioned(
-                bottom: 20,
-                right: 0,
-                left: 0, // Lo hacemos ancho para que sea fácil de tocar
-                child: Center(
-                    child: SizedBox(
-                  width: 200,
-                  child: ElevatedButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.ios_share_outlined,
-                        color: Colors.white,
-                        size: 25,
-                      ),
-                      label: const Text("Compartir",
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryColor,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15)),
-                        elevation: 5,
-                      )),
-                )),
-              ),
             ],
           ),
         );
       },
+    );
+  }
+
+  // Una función pequeña para no repetir código:
+  Widget _buildOpcion(
+      BuildContext context, IconData icon, String titulo, String desc) {
+    return ListTile(
+      leading: Icon(icon, color: Colors.blueAccent),
+      title: Text(titulo),
+      trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+      onTap: () => _mostrarPopup(context, titulo, desc),
     );
   }
 }

@@ -49,7 +49,7 @@ class _CardexplorarState extends State<Cardexplorar> {
                   child: Opacity(
                     opacity: 0.3, // 0.1 es muy suave, 1.0 es total
                     child: Image.asset(
-                      'assets/fcard1.png',
+                      'assets/book0.png',
                       fit: BoxFit.cover, // Para que llene todo el cuadro
                     ),
                   ),

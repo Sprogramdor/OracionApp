@@ -1,4 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:mi_app_oraciones/app.dart';
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
+import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -10,6 +16,10 @@ class NotificationService {
   // 1. INICIALIZACIÓN
   static Future<void> init() async {
     tz.initializeTimeZones(); // Importante para zonedSchedule
+    final TimezoneInfo timeZoneName = await FlutterTimezone.getLocalTimezone();
+    String? zoneName = timeZoneName.identifier;
+    print(timeZoneName.identifier);
+    tz.setLocalLocation(tz.getLocation(zoneName));
 
     const AndroidInitializationSettings androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -17,13 +27,33 @@ class NotificationService {
     const InitializationSettings initSettings =
         InitializationSettings(android: androidSettings);
 
-    await _plugin.initialize(settings: initSettings);
+    await _plugin.initialize(
+      settings: initSettings,
+      onDidReceiveNotificationResponse: (details) {
+        final payload = details.payload;
+        if (payload == null) return;
 
-    // Solicitar permisos para Android 13+
-    final androidImplementation = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    await androidImplementation?.requestNotificationsPermission();
-    await androidImplementation?.requestExactAlarmsPermission();
+        if (payload.contains("tipo:oracion")) {
+          // Navegar a la pantalla de lectura de oración
+          final partes = payload.split('|');
+          final titulo = partes[1].split(':');
+
+          print("ide de encontrada ${titulo[1]}");
+          final orc = OracionProvider.instance.obtenerOracionid(titulo[1]);
+
+          navigatorKey.currentState?.push(
+            MaterialPageRoute(
+              builder: (_) => Readoracion(or: orc),
+            ),
+          );
+
+          print("es oracion ");
+        } else if (payload.contains("tipo:rosario")) {
+          // Navegar a la pantalla del Rosario interactivo
+          print("es rosario");
+        }
+      },
+    );
   }
 
   // 2. FUNCIÓN PARA CALCULAR LA PRÓXIMA HORA
@@ -39,23 +69,24 @@ class NotificationService {
   }
 
   // 3. PROGRAMAR ROSARIO (Lógica de tu JSON)
-  static Future<void> programarRosario() async {
+  static Future<void> programarRosario(SharedPreferences prefs) async {
     // Cancelamos IDs del 100 al 102 por si acaso
-    final prefs = await SharedPreferences.getInstance();
+    // final prefs = await SharedPreferences.getInstance();
     // Leemos el valor, si es null (primera vez) por defecto ponemos false
-    bool activo = prefs.getBool('rosario_notifications_enabled') ?? false;
+    bool activo = prefs.getBool('rosario_notifications_enabled') ?? true;
 
     // 1. Limpiamos IDs previos
     await _plugin.cancel(id: 100);
     await _plugin.cancel(id: 101);
     await _plugin.cancel(id: 102);
+    await _plugin.cancel(id: 103);
 
     if (!activo) {
       print("Notificaciones desactivadas en Storage");
       return;
     }
 
-    final horarios = ["07:00", "07:05", "07:10"];
+    final horarios = ["9:00", "16:00", "20:00", "21:30"];
 
     for (int i = 0; i < horarios.length; i++) {
       final partes = horarios[i].split(':');
@@ -64,10 +95,12 @@ class NotificationService {
 
       await _plugin.zonedSchedule(
         id: 100 + i,
-        title: 'Hora del Santo Rosario',
-        body: 'no olvides rezar el rosario :D',
+        title: 'Ya rezaste el Santo Rosario ?',
+        body: horarios[i].contains("21:30")
+            ? "No te vayas a dormir sin hacer tu Rosario de Hoy 🙏​"
+            : 'No olvides rezar el Santo rosario 🙏​',
         scheduledDate: _nextInstance(h, m),
-
+        payload: "tipo:rosario",
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             'rosario_channel',
@@ -76,11 +109,63 @@ class NotificationService {
             priority: Priority.high,
           ),
         ),
-        androidScheduleMode:
-            AndroidScheduleMode.exactAllowWhileIdle, // Requerido en v20
+        androidScheduleMode: AndroidScheduleMode.exact, // Requerido en v20
 
         matchDateTimeComponents: DateTimeComponents.time, // Repetición diaria
       );
+    }
+  }
+
+  // 3. PROGRAMAR ROSARIO (Lógica de tu JSON)
+  static Future<void> programarOraciones(
+      SharedPreferences prefs, BuildContext c) async {
+    // Cancelamos IDs del 100 al 102 por si acaso
+    // final prefs = await SharedPreferences.getInstance();
+    // Leemos el valor, si es null (primera vez) por defecto ponemos false
+    bool activo = prefs.getBool('oraciones_notifications_enabled') ?? true;
+
+    final provider3 = c.read<OracionProvider>();
+    print("progamamndo oraciones bb ${provider3.oracionesconHoras.length}");
+    if (provider3.oracionesconHoras.isNotEmpty) {
+      for (int i = 0; i < provider3.oracionesconHoras.length; i++) {
+        await _plugin.cancel(id: 200 + i);
+      }
+    }
+
+    if (!activo) {
+      print("Notificaciones desactivadas en Storage");
+      return;
+    }
+
+    for (int i = 0; i < provider3.oracionesconHoras.length; i++) {
+      final o = provider3.oracionesconHoras[i]; // Obtenemos la oración actual
+
+      // Asumimos que o.horario es un String como "15:30"
+      // Si o.horario es una lista, asegúrate de usar el índice correcto
+      if (o.horario.isNotEmpty && o.horario.contains(':')) {
+        final partes = o.horario.split(':');
+        final h = int.parse(partes[0]);
+        final m = int.parse(partes[1]);
+
+        await _plugin.zonedSchedule(
+          id: 200 + i,
+          title: 'Tiempo de Oración 🙏',
+          body: "Te invitamos a rezar : ${o.titulo} ​",
+          scheduledDate: _nextInstance(h, m),
+          payload: "tipo:oracion|id:${o.uid}|titulo:${o.titulo}",
+          notificationDetails: const NotificationDetails(
+            android: AndroidNotificationDetails(
+              'oracion_channel',
+              'Oración recomendada',
+              importance: Importance.max,
+              priority: Priority.high,
+            ),
+          ),
+          androidScheduleMode: AndroidScheduleMode.exact, // Requerido en v20
+
+          matchDateTimeComponents: DateTimeComponents.time, // Repetición diaria
+        );
+      }
     }
   }
 }

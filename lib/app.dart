@@ -29,6 +29,8 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
@@ -45,6 +47,8 @@ class _MyAppState extends State<MyApp> {
         });
 
         return MaterialApp(
+            navigatorKey:
+                navigatorKey, // <--- Ahora el navigatorKey tiene el contexto
             debugShowCheckedModeBanner: false,
             title: 'Material App',
             initialRoute: '/',

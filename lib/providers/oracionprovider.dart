@@ -1,31 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:mi_app_oraciones/utils/funciones.dart';
 import 'package:collection/collection.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:timezone/timezone.dart' as tz;
 import '../models/oracion.dart';
 
 class OracionProvider extends ChangeNotifier {
-  /*List<Oracion> _oraciones = [];
-
-  List<Oracion> get oraciones => _oraciones;
-
-  void setOraciones(List<Oracion> nuevas) {
-    _oraciones = nuevas;
-    notifyListeners();
-  }
-
-  void actualizarOracion(Oracion oracionEditada) {
-    final index = _oraciones.indexWhere((o) => o.uid == oracionEditada.uid);
-    if (index != -1) {
-      _oraciones[index] = oracionEditada;
-      notifyListeners();
-    }
-    print(oracionEditada.titulo);
-  }*/
-
   List<Oracion> _oraciones = [];
   List<Oracion> get oraciones => _oraciones;
   int _filtro = 0;
@@ -34,18 +18,30 @@ class OracionProvider extends ChangeNotifier {
   bool cargando = false;
   bool cargado = false;
 
+  Timer? _relojTimer;
+  Oracion? _oracionSugerida;
+  Oracion? get oracionSugerida => _oracionSugerida;
+
   final viewModel = Oracionviewmodel();
 
 // Lista específica para el flujo actual (ej: Oraciones Iniciales)
   List<Oracion> _flujoActual = [];
   List<Oracion> _flujoActualm = [];
   List<Oracion> _flujoActualf = [];
+  List<Oracion> _horarioOracion = [];
   int _indiceActual = 0;
 
   int get indiceActual => _indiceActual;
   Oracion get oracionActual => _flujoActual[_indiceActual];
   bool get esUltimaOracion => _indiceActual == _flujoActual.length - 1;
 
+  static OracionProvider? _instance; // Referencia estática
+  static OracionProvider get instance => _instance!;
+
+  OracionProvider() {
+    _instance = this; // Se guarda a sí mismo al nacer
+    _iniciarReloj();
+  }
   // Actualiza toda la lista
   void setOraciones(List<Oracion> nuevas) {
     _oraciones = nuevas;
@@ -72,6 +68,7 @@ class OracionProvider extends ChangeNotifier {
     configurarFlujoInicial();
     configurarFlujomedio();
     configurarFlujofinal();
+    configurhorario();
     notifyListeners();
   }
 
@@ -179,6 +176,20 @@ class OracionProvider extends ChangeNotifier {
     return listaR;
   }
 
+  List<Oracion> get oracionesconHoras {
+    // 1 Filtrar según chip
+    List<Oracion> listaR = [];
+
+    listaR = _horarioOracion;
+
+    return listaR;
+  }
+
+  void configurhorario() {
+    _horarioOracion = _oraciones.where((o) => o.horario.isNotEmpty).toList();
+    notifyListeners();
+  }
+
   void configurarFlujoInicial() {
     _flujoActual.insert(0, obtenerOracionid("s1")!);
     _flujoActual.insert(1, obtenerOracionid("s2")!);
@@ -218,5 +229,43 @@ class OracionProvider extends ChangeNotifier {
 
     _indiceActual = 0;
     notifyListeners();
+  }
+
+  void _iniciarReloj() {
+    // Primera verificación al abrir
+    verificarHora();
+
+    // Verificación constante cada minuto
+    _relojTimer = Timer.periodic(const Duration(minutes: 1), (timer) {
+      verificarHora();
+    });
+  }
+
+  void verificarHora() {
+    final ahora = DateTime.now();
+    final horaActual = ahora.hour;
+
+    // Buscamos si alguna oración coincide con la HORA actual
+    final Oracion? encontrada = oracionesconHoras.cast<Oracion?>().firstWhere(
+      (o) {
+        if (o == null) return false;
+        final partes = o.horario.split(':');
+        return int.parse(partes[0]) == horaActual;
+      },
+      orElse: () => null,
+    );
+
+    // Solo notificamos si la oración cambió para ahorrar recursos
+    if (_oracionSugerida?.titulo != encontrada?.titulo) {
+      _oracionSugerida = encontrada;
+      notifyListeners(); // Esto redibuja la Card automáticamente
+      print("Cambio de oración detectado: ${_oracionSugerida?.titulo}");
+    }
+  }
+
+  @override
+  void dispose() {
+    _relojTimer?.cancel();
+    super.dispose();
   }
 }

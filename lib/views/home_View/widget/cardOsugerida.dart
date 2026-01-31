@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:mi_app_oraciones/models/oracion.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 
 class Cardosugerida extends StatefulWidget {
-  const Cardosugerida({super.key});
+  final Oracion or;
+  const Cardosugerida({super.key, required this.or});
 
   @override
   State<Cardosugerida> createState() => _CardosugeridaState();
@@ -11,6 +13,7 @@ class Cardosugerida extends StatefulWidget {
 class _CardosugeridaState extends State<Cardosugerida> {
   @override
   Widget build(BuildContext context) {
+    final horario = widget.or.horario.split(":");
     return Container(
         padding: EdgeInsets.all(16),
         height: 120,
@@ -20,14 +23,14 @@ class _CardosugeridaState extends State<Cardosugerida> {
             borderRadius: BorderRadius.circular(16),
             border: BoxBorder.all(
                 style: BorderStyle.solid, color: AppColors.inactive, width: 2)),
-        child: const Stack(
+        child: Stack(
           children: [
             Positioned.fill(
                 left: 5,
                 top: 35,
                 child: Text(
                   maxLines: 2,
-                  "Nombre de la Oración Nombre de la Oración Nombre de la Oración",
+                  widget.or.titulo,
                   style: TextStyle(
                     fontSize: 16,
                   ),
@@ -45,7 +48,7 @@ class _CardosugeridaState extends State<Cardosugerida> {
                     SizedBox(
                       width: 2,
                     ),
-                    Text("15:00 PM")
+                    Text(horario[0] + "H" + horario[1])
                   ],
                 ))
           ],
