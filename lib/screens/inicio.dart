@@ -83,6 +83,7 @@ class _HomeState extends State<Home> {
     final saludo = obtenerSaludo();
     final provider = Provider.of<OracionProvider>(context);
     final oracion = provider.oracionSugerida;
+    print("or inicio : ${oracion?.titulo}");
 
     return SingleChildScrollView(
       child: Padding(

@@ -187,6 +187,7 @@ class OracionProvider extends ChangeNotifier {
 
   void configurhorario() {
     _horarioOracion = _oraciones.where((o) => o.horario.isNotEmpty).toList();
+    print("deberia haber :5 hay  ${_horarioOracion.length}");
     notifyListeners();
   }
 
