@@ -5,6 +5,7 @@ import 'package:android_intent_plus/android_intent.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -23,6 +24,7 @@ import 'package:provider/provider.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:segmented_button_slide/segmented_button_slide.dart';
 import 'package:vibration/vibration.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../viewModel/sharedPreference.dart';
 import '../evangelio_View/widget/fontSize.dart';
@@ -48,7 +50,9 @@ class _ReadoracionState extends State<Readoracion> {
   late TtsProvider ttspeak;
   bool isLatin = false;
 
-  // TTSManager tts = TTSManager();
+  ScrollController _scrollController = ScrollController();
+  bool _showTitleInAppBar = false;
+
   OpenSettingsPlusAndroid settings = OpenSettingsPlusAndroid();
 
 // Abrir la configuración general de Idioma
@@ -142,7 +146,7 @@ class _ReadoracionState extends State<Readoracion> {
   @override
   void initState() {
     super.initState();
-
+    VisibilityDetectorController.instance.updateInterval = Duration.zero;
     //  tts.init();
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
     oracionActual = widget.or!;
@@ -184,6 +188,19 @@ class _ReadoracionState extends State<Readoracion> {
   void dispose() {
     super.dispose();
     ttspeak.stop();
+    _scrollController.dispose();
+  }
+
+  void _onScroll() {
+    // Ajusta este número (80) según el tamaño real de tu título + padding
+    // Si el scroll supera 80px, significa que el título ya se escondió detrás del AppBar
+    double threshold = 50.0;
+
+    if (_scrollController.offset > threshold && !_showTitleInAppBar) {
+      setState(() => _showTitleInAppBar = true);
+    } else if (_scrollController.offset <= threshold && _showTitleInAppBar) {
+      setState(() => _showTitleInAppBar = false);
+    }
   }
 
   void _mostrarSelectorDeFuente(BuildContext context) {
@@ -228,13 +245,15 @@ class _ReadoracionState extends State<Readoracion> {
           await Future.delayed(const Duration(milliseconds: 700));
           context.loaderOverlay.hide();
 
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                  res ? "  Oración Eliminada" : "❌ Error al Eliminar Oración"),
-              duration: const Duration(seconds: 2),
-            ),
-          );
+          Fluttertoast.showToast(
+              msg: "Oración Eliminada",
+              toastLength: Toast.LENGTH_SHORT, // Duración (short o long)
+              gravity: ToastGravity.BOTTOM, // Posición en la pantalla
+              backgroundColor: const Color.fromARGB(
+                  184, 95, 95, 95), // ¡Usa el verde de tu logo!
+              textColor: Colors.white,
+              fontSize: 16.0);
+
           Navigator.pop(context);
         },
       ),
@@ -275,6 +294,24 @@ class _ReadoracionState extends State<Readoracion> {
           // extendBody: false, // Asegúrate de que esto sea FALSE
           backgroundColor: colorRead.colorselect,
           appBar: AppBar(
+            elevation: _showTitleInAppBar ? 4.0 : 0.0,
+            shadowColor: Colors.black.withOpacity(0.5),
+            title: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              // Si no es visible, lo bajamos un poco (y con opacidad 0)
+              transform:
+                  Matrix4.translationValues(0, _showTitleInAppBar ? 0 : 10, 0),
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 200),
+                opacity: _showTitleInAppBar ? 1.0 : 0.0,
+                child: Text(
+                  style: TextStyle(color: colorRead.fontcolort),
+                  oracionActual.titulo,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
             surfaceTintColor: colorRead.colorselect,
             backgroundColor: colorRead.colorselect,
             leading: IconButton(
@@ -510,19 +547,31 @@ class _ReadoracionState extends State<Readoracion> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MediaQuery(
-                  data: MediaQuery.of(context)
-                      .copyWith(textScaler: TextScaler.linear(fuente.mediaQ)),
-                  child: Text(
-                    textAlign: TextAlign.left,
-                    //maxLines: 2,
-                    oracionActual.titulo,
-                    style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                        color: colorRead.fontcolort),
-                  ),
-                ),
+                VisibilityDetector(
+                    key: const Key('titulo-oracion-key'),
+                    onVisibilityChanged: (visibilityInfo) {
+                      // visibleFraction == 0 significa que el widget ya no se ve nada
+                      bool isVisible = visibilityInfo.visibleFraction > 0;
+
+                      if (!isVisible && !_showTitleInAppBar) {
+                        setState(() => _showTitleInAppBar = true);
+                      } else if (isVisible && _showTitleInAppBar) {
+                        setState(() => _showTitleInAppBar = false);
+                      }
+                    },
+                    child: MediaQuery(
+                      data: MediaQuery.of(context).copyWith(
+                          textScaler: TextScaler.linear(fuente.mediaQ)),
+                      child: Text(
+                        textAlign: TextAlign.left,
+                        //maxLines: 2,
+                        oracionActual.titulo,
+                        style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: colorRead.fontcolort),
+                      ),
+                    )),
                 const SizedBox(height: 15),
                 MediaQuery(
                   data: MediaQuery.of(context)

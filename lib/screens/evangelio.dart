@@ -87,7 +87,13 @@ class _EvangelioState extends State<Evangelio> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.wifi_off, size: 60, color: Colors.grey),
+                  //const Icon(Icons.wifi_off, size: 60, color: Colors.grey),
+                  Image.asset(
+                    'assets/nowifi2.png',
+                    width: 60,
+                    height: 60,
+                    fit: BoxFit.contain,
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     "Sin conexión a internet\n"
@@ -105,11 +111,11 @@ class _EvangelioState extends State<Evangelio> {
                     onPressed: _recargar,
                     icon: Icon(
                       Icons.refresh,
-                      color: colorRead.fontcolort,
+                      color: AppColors.whiteColor,
                     ),
                     label: Text(
                       'Reintentar',
-                      style: TextStyle(color: colorRead.fontcolort),
+                      style: TextStyle(color: AppColors.whiteColor),
                     ),
                   ),
                 ],

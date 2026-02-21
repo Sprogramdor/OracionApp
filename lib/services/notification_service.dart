@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:mi_app_oraciones/app.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -41,11 +42,16 @@ class NotificationService {
           print("ide de encontrada ${titulo[1]}");
           final orc = OracionProvider.instance.obtenerOracionid(titulo[1]);
 
-          navigatorKey.currentState?.push(
-            MaterialPageRoute(
-              builder: (_) => Readoracion(or: orc),
-            ),
-          );
+// Le damos un respiro al sistema para que traiga la app al frente
+          /*  Future.delayed(const Duration(milliseconds: 800), () {
+            if (navigatorKey.currentState != null) {
+              navigatorKey.currentState?.push(
+                MaterialPageRoute(
+                  builder: (_) => Readoracion(or: orc),
+                ),
+              );
+            }
+          });*/
 
           print("es oracion ");
         } else if (payload.contains("tipo:rosario")) {
@@ -69,11 +75,12 @@ class NotificationService {
   }
 
   // 3. PROGRAMAR ROSARIO (Lógica de tu JSON)
-  static Future<void> programarRosario(SharedPreferences prefs) async {
+  static Future<void> programarRosario(PreferencesViewModel prefs) async {
     // Cancelamos IDs del 100 al 102 por si acaso
     // final prefs = await SharedPreferences.getInstance();
     // Leemos el valor, si es null (primera vez) por defecto ponemos false
-    bool activo = prefs.getBool('rosario_notifications_enabled') ?? true;
+    bool activo =
+        prefs.obtenerPreferencia('rosario_notifications_enabled') ?? true;
 
     // 1. Limpiamos IDs previos
     await _plugin.cancel(id: 100);
@@ -118,11 +125,12 @@ class NotificationService {
 
   // 3. PROGRAMAR ROSARIO (Lógica de tu JSON)
   static Future<void> programarOraciones(
-      SharedPreferences prefs, BuildContext c) async {
+      PreferencesViewModel prefs, BuildContext c) async {
     // Cancelamos IDs del 100 al 102 por si acaso
     // final prefs = await SharedPreferences.getInstance();
     // Leemos el valor, si es null (primera vez) por defecto ponemos false
-    bool activo = prefs.getBool('oraciones_notifications_enabled') ?? true;
+    bool activo =
+        prefs.obtenerPreferencia('oraciones_notifications_enabled') ?? true;
 
     final provider3 = c.read<OracionProvider>();
     print("progamamndo oraciones bb ${provider3.oracionesconHoras.length}");
@@ -159,6 +167,7 @@ class NotificationService {
               'Oración recomendada',
               importance: Importance.max,
               priority: Priority.high,
+              fullScreenIntent: true,
             ),
           ),
           androidScheduleMode: AndroidScheduleMode.exact, // Requerido en v20

@@ -19,9 +19,13 @@ import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('es', null);
+
+  await Future.wait([
+    initializeDateFormatting('es', null),
 // Inicializamos el servicio de notificaciones
-  await NotificationService.init();
+    NotificationService.init()
+  ]);
+
 // 2. Bloquea la orientación
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp, // Vertical normal

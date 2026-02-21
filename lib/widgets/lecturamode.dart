@@ -69,7 +69,7 @@ class _lecturaButtomSheetState extends State<lecturaButtomSheet> {
                       ? const Icon(Icons.check, color: AppColors.primaryColor)
                       : null,
                   title: Text(
-                    "Modo Lectura",
+                    "Color Calido",
                     style: TextStyle(
                         fontWeight:
                             fuente.fontSize == 1 ? FontWeight.bold : null),
@@ -83,7 +83,7 @@ class _lecturaButtomSheetState extends State<lecturaButtomSheet> {
                   selectedColor: AppColors.primaryColor,
                 ),
                 ListTile(
-                  title: Text("Modo Claro",
+                  title: Text("Color Claro",
                       style: TextStyle(
                           fontWeight:
                               fuente.fontSize == 2 ? FontWeight.bold : null)),
@@ -101,7 +101,7 @@ class _lecturaButtomSheetState extends State<lecturaButtomSheet> {
                   //selectedTileColor: Colors.blueAccent,
                 ),
                 ListTile(
-                  title: Text("Modo Oscuro",
+                  title: Text("Color Oscuro",
                       style: TextStyle(
                           fontWeight:
                               fuente.fontSize == 3 ? FontWeight.bold : null)),

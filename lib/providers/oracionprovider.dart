@@ -28,8 +28,10 @@ class OracionProvider extends ChangeNotifier {
   List<Oracion> _flujoActual = [];
   List<Oracion> _flujoActualm = [];
   List<Oracion> _flujoActualf = [];
+
   List<Oracion> _horarioOracion = [];
   int _indiceActual = 0;
+  int _step = 0;
 
   int get indiceActual => _indiceActual;
   Oracion get oracionActual => _flujoActual[_indiceActual];
@@ -185,6 +187,30 @@ class OracionProvider extends ChangeNotifier {
     return listaR;
   }
 
+  List<Oracion> get todoRosario {
+// 1 Filtrar según chip
+    List<Oracion> listaR = [];
+
+    listaR = _flujoActual;
+
+    if (_step == 0) {
+      listaR = _flujoActual;
+    }
+    if (_step >= 1 && _step <= 5) {
+      listaR = _flujoActualm;
+    }
+    if (_step > 5) {
+      listaR = _flujoActualf;
+    }
+
+    return listaR;
+  }
+
+  void conflista(int step) {
+    _step = step;
+    notifyListeners();
+  }
+
   void configurhorario() {
     _horarioOracion = _oraciones.where((o) => o.horario.isNotEmpty).toList();
     print("deberia haber :5 hay  ${_horarioOracion.length}");
@@ -226,7 +252,8 @@ class OracionProvider extends ChangeNotifier {
     _flujoActualf.insert(2, obtenerOracionid("s11")!);
     _flujoActualf.insert(3, obtenerOracionid("s14")!);
     _flujoActualf.insert(4, obtenerOracionid("s12")!);
-    _flujoActualf.insert(5, obtenerOracionid("s13")!);
+    _flujoActualf.insert(5, obtenerOracionid("oracion_SMA")!);
+    _flujoActualf.insert(6, obtenerOracionid("s13")!);
 
     _indiceActual = 0;
     notifyListeners();

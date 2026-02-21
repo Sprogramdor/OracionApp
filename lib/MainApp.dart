@@ -57,8 +57,6 @@ class _MainappState extends State<Mainapp> {
     final prefs = await SharedPreferences.getInstance();
 
     double? fp = prefs.getDouble("OracionF");
-
-    print("FUENTE TAMAÑO $fp");
   }
 
   @override

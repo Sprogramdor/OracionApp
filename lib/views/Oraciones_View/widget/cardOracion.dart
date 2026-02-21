@@ -25,16 +25,6 @@ class Cardoracion extends StatelessWidget {
         onTap: () {
           FocusScope.of(context).unfocus();
 
-          /*  Navigator.push(
-          context,
-          MaterialPageRoute(
-            
-            builder: (_) => Readoracion(or: orc),
-          ),
-        ).then((_) {
-          print("Imprimiendo el metodo de regreso XD");
-        });*/
-
           Navigator.push(
             context,
             AnimRoute.fade(page: Readoracion(or: orc)),

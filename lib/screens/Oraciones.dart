@@ -54,7 +54,7 @@ class _OracionesState extends State<Oraciones>
   void initState() {
     super.initState();
 
-    Future.microtask(() async {
+    Future.delayed(const Duration(milliseconds: 50), () async {
       await PreferencesViewModel().init();
       final providerfont = context.read<FuenteProvider>();
 
@@ -68,19 +68,19 @@ class _OracionesState extends State<Oraciones>
       providercolor.cambiarColor(idcolor);
 
       final provider = context.read<OracionProvider>();
-      provider.descaOraciones();
 
       final provider2 = context.read<Eventosprovider>();
-      provider2.descaOraciones();
 
       final provider3 = context.read<Santosprovider>();
-      provider3.descaOraciones();
 
       final provider4 = context.read<MisterioProvider>();
-      provider4.inicializar();
 
-      final provider44 = context.read<Articulosprovider>();
-      provider4.inicializar();
+      await Future.wait([
+        provider4.inicializar(), //misterios
+        provider.descaOraciones(), //oraciones
+        provider2.descaOraciones(), //eventos
+        provider3.descaOraciones() // Santos
+      ]);
     });
 
     focusNode = FocusNode();
@@ -271,12 +271,22 @@ class _OracionesState extends State<Oraciones>
 
                   // ESTADO 2 → terminó pero no hay nada
                   if (provider.cargado && provider.oracionesFiltradas.isEmpty) {
-                    return const Center(
-                      child: Text(
-                        "No hay resultados.",
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    );
+                    return Center(
+                        child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          'assets/delet.png',
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.contain,
+                        ),
+                        const Text(
+                          "No hay resultados.",
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ));
                   }
 
                   // ESTADO 3 → hay resultados

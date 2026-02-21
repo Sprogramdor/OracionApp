@@ -16,6 +16,7 @@ import 'package:mi_app_oraciones/models/oracion.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/misterioprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
@@ -37,7 +38,7 @@ import '../evangelio_View/widget/fontSize.dart';
 import 'package:android_intent_plus/flag.dart' as intent_flags;
 
 class ReadoracionG extends StatefulWidget {
-  final int step;
+  int step;
 
   ReadoracionG({super.key, required this.step});
 
@@ -53,6 +54,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
   late Oracion oracionActual;
   int opcionSeleccionada = 0;
   late TtsProvider ttspeak;
+  late NavigationProvider np;
   late OracionProvider ora;
   late MisterioProvider mp;
   bool isLatin = false;
@@ -69,8 +71,10 @@ class _ReadoracionGState extends State<ReadoracionG> {
 // Abrir la configuración general de Idioma
   double _opacidadIdioma = 1.0;
   String ttsSettingsAction = 'android.settings.TTS_SETTINGS';
+  final ScrollController _scrollController = ScrollController();
 
   late List<Map<String, dynamic>> miEstructura;
+  late int currentStep;
 
   Future<void> tryopenTtsSettings(BuildContext context) async {
     if (!Platform.isAndroid) {
@@ -162,33 +166,23 @@ class _ReadoracionGState extends State<ReadoracionG> {
 
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
     // oracionActual = widget.or!;
-    _indiceActual = 0;
+
     //controller.document = Document.fromJson(oracionActual.contenido);
     controller.readOnly = true;
 
     ttspeak = context.read<TtsProvider>();
     ora = context.read<OracionProvider>();
     mp = context.read<MisterioProvider>();
-
-    if (widget.step == 0) {
+    np = context.read<NavigationProvider>();
+    currentStep = np.currentStepp;
+    _indiceActual = 0;
+    if (currentStep == 0) {
       oracionActual = ora.oracionesRosario[_indiceActual];
       orlist = ora.oracionesRosario;
-      print("Entre en step 0 ${orlist.length}");
+      print("Entre en step 0  ");
     }
-    if (widget.step > 5) {
-      oracionActual = ora.oracionesRosarioF[_indiceActual];
-      orlist = ora.oracionesRosarioF;
-      print("Entre en step >5 ${orlist.length}");
-    }
-    if (widget.step >= 1 && widget.step <= 5) {
-      oracionActual = ora.oracionesRosarioM[_indiceActual];
-      orlist = ora.oracionesRosarioM;
-      print("Entre en step >=1 <=5 ${orlist.length}");
-    }
-    // tip = "";
 
     controller.document = Document.fromJson(oracionActual.contenido);
-    //controller.document = Document.fromJson(ora.oracionesRosario[_indiceActual].contenido);
 
     miEstructura = [
       // Metes manualmente lo que quieras al inicio
@@ -221,18 +215,19 @@ class _ReadoracionGState extends State<ReadoracionG> {
         "now": false
       },*/
     ];
+
     for (var m in miEstructura) {
-      // Convertimos el uid a int (si es String) para comparar
+      // ---Convertimos el uid a int (si es String) para comparar
       int currentUid = m["uid"];
 
       // Si el UID es menor o igual al step actual, lo marcamos como activo
-      if (currentUid == widget.step) {
-        titulo = m["titulo"];
-        paso = m["uid"];
-        //tip = m["sub"];
+      if (currentUid == currentStep) {
+        setState(() {
+          titulo = m["titulo"];
+          paso = m["uid"];
+        });
       }
     }
-
     Future.microtask(() async {
       ttspeak.init();
     });
@@ -259,14 +254,54 @@ class _ReadoracionGState extends State<ReadoracionG> {
     });
   }
 
+  void moreStep(int stepc, NavigationProvider nvp) {
+    for (var m in miEstructura) {
+      // ---Convertimos el uid a int (si es String) para comparar
+      int currentUid = m["uid"];
+
+      // Si el UID es menor o igual al step actual, lo marcamos como activo
+      if (currentUid == stepc) {
+        setState(() {
+          nvp.changeTitle(m["titulo"]);
+          nvp.changePaso(m["uid"]);
+          nvp.changeIndex(0);
+          ora.conflista(m["uid"]);
+        });
+      }
+    }
+  }
+
+  void cargarStep(int step, NavigationProvider nvp) {
+    //_indiceActual = nvp.rIndex;
+    nvp.changeIndex(0);
+    ora.conflista(nvp.currentStepp);
+    nvp.changeStep(step);
+//currentStep
+    if (step == 0) {
+      oracionActual = ora.todoRosario[_indiceActual];
+      orlist = ora.todoRosario;
+      print("Entre en step 0 ${orlist.length}");
+    }
+    if (step > 5) {
+      oracionActual = ora.oracionesRosarioF[_indiceActual];
+      orlist = ora.todoRosario;
+      print("Entre en step >5 ${orlist.length}");
+    }
+    if (step >= 1 && step <= 5) {
+      oracionActual = ora.oracionesRosarioM[_indiceActual];
+      orlist = ora.todoRosario;
+      print("Entre en step >=1 <=5 ${orlist.length}");
+    }
+
+    controller.document = Document.fromJson(oracionActual.contenido);
+  }
+
   @override
   void dispose() {
     super.dispose();
     ttspeak.stop();
     _indiceActual = 0;
-    // orlist.clear();
-
-    //oracionActual.recomendacion = "";
+    _scrollController.dispose();
   }
 
   void _mostrarSelectorDeFuente(BuildContext context) {
@@ -295,29 +330,35 @@ class _ReadoracionGState extends State<ReadoracionG> {
     );
   }
 
-  void _cambiarPagina(int nuevoIndice) {
+  void _cambiarPagina(int nuevoIndice, NavigationProvider nvp) {
     ttspeak.stop();
 
     if (nuevoIndice >= 0 && nuevoIndice < orlist.length) {
       setState(() {
-        _indiceActual = nuevoIndice;
+        _scrollController.jumpTo(0); // Esto lo manda arriba instantáneamente
+        // _indiceActual = nuevoIndice;
+        nvp.changeIndex(nuevoIndice);
+        _indiceActual = nvp.rIndex;
         //opcionSeleccionada = 0;
         //  isLatin = false;
         // 1. Cambiamos el contenido del Quill Controller
         oracionActual = orlist[_indiceActual];
 
         controller.document = Document.fromJson(oracionActual.contenido);
+        print("indice :${_indiceActual}");
         print(oracionActual.uid);
-        print("STEP:${widget.step}");
+        print("STEP:${currentStep}");
 
-        if (oracionActual.uid == "s5" && widget.step == 0) {
+        if (oracionActual.uid == "s5" && currentStep == 0) {
           oracionActual.recomendacion = "Se reza 3 Ave Marías";
         }
-        if (oracionActual.uid == "s5" && widget.step != 0) {
+        if (oracionActual.uid == "s5" && currentStep != 0) {
           oracionActual.recomendacion = "";
         }
       });
     } else if (nuevoIndice >= orlist.length) {
+      nvp.changeIndex(0);
+      _indiceActual = nvp.rIndex;
       //opcionSeleccionada = 0;
       //  isLatin = false;
       // Si ya no hay más oraciones, saltas de pantalla
@@ -389,6 +430,24 @@ class _ReadoracionGState extends State<ReadoracionG> {
                 children: [
                   // Botón para quedarce
                   Expanded(
+                      child: ElevatedButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primaryColor,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 15),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                    ),
+                    child: const Text(
+                      'Sí, salir',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  )),
+                  const SizedBox(width: 12),
+                  // Botón para salir
+                  Expanded(
                     child: ElevatedButton(
                       onPressed: () => Navigator.of(context).pop(false),
                       style: ElevatedButton.styleFrom(
@@ -402,25 +461,6 @@ class _ReadoracionGState extends State<ReadoracionG> {
                       child: const Text(
                         'Continuar',
                         style: TextStyle(color: Colors.black, fontSize: 16),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  // Botón para salir
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () => Navigator.of(context).pop(true),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryColor,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                      child: const Text(
-                        'Sí, salir',
-                        style: TextStyle(fontSize: 16),
                       ),
                     ),
                   ),
@@ -588,7 +628,11 @@ class _ReadoracionGState extends State<ReadoracionG> {
   Widget build(BuildContext context) {
     final fuente = context.watch<FuenteProvider>();
     final colorRead = context.watch<LecturaProvider>();
+    final nvp = context.watch<NavigationProvider>();
 
+    orlist = ora.todoRosario;
+    _indiceActual = nvp.rIndex;
+    currentStep = nvp.currentStepp;
     return PopScope(
         canPop: false, // Bloquea el retroceso automático
         onPopInvokedWithResult: (bool didPop, dynamic result) async {
@@ -702,10 +746,10 @@ class _ReadoracionGState extends State<ReadoracionG> {
                     children: [
                       Bartittle(
                         context: context,
-                        tituloPrincipal: titulo,
+                        tituloPrincipal: nvp.titulo,
                         subtitulo: "",
                         miEstructura: miEstructura,
-                        step: widget.step,
+                        step: nvp.currentPaso,
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -728,14 +772,16 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                           duration: 30, amplitude: 128);
                                     }
                                     if (_indiceActual > 0) {
-                                      _cambiarPagina(_indiceActual - 1);
+                                      _cambiarPagina(_indiceActual - 1, nvp);
                                     }
                                   })),
                           SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: SizedBox(
                                   // Calculamos un ancho dinámico basado en la cantidad de oraciones
-                                  width: 200,
+                                  width: _indiceActual == orlist.length - 1
+                                      ? 160
+                                      : 200,
                                   child: EasyStepper(
                                     internalPadding: 5,
                                     fitWidth: false,
@@ -759,17 +805,20 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                     activeStepBackgroundColor:
                                         colorRead.stepcolor,
 
-                                    steps: orlist.asMap().entries.map((entry) {
+                                    steps: ora.todoRosario
+                                        .asMap()
+                                        .entries
+                                        .map((entry) {
                                       int index = entry.key;
                                       bool esUltimo =
-                                          index == orlist.length - 1;
+                                          index == ora.todoRosario.length - 1;
                                       bool yaLlego = index <=
                                           _indiceActual; // Define si el paso está activo o completado
 
                                       return EasyStep(
                                         customStep: (esUltimo &&
-                                                (widget.step > 0 &&
-                                                    widget.step <= 5))
+                                                (nvp.currentStepp > 0 &&
+                                                    nvp.currentStepp <= 5))
                                             ? SvgPicture.asset(
                                                 'assets/crux.svg',
                                                 height: 30,
@@ -821,20 +870,31 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                   setState(() {
                                     pag = true;
                                   });
-                                  _cambiarPagina(_indiceActual + 1);
+                                  _cambiarPagina(_indiceActual + 1, nvp);
                                 }),
                           if (_indiceActual == orlist.length - 1)
                             ElevatedButton(
                               onPressed: () async {
-                                _cambiarPagina(_indiceActual + 1);
+                                _cambiarPagina(_indiceActual + 1, nvp);
                                 if (await Vibration.hasVibrator()) {
                                   Vibration.vibrate(
                                       duration: 30, amplitude: 128);
                                 }
-                                print("impro paso +1 ${paso + 1}");
+                                print(
+                                    "impro currentpaso +1: ${nvp.currentPaso + 1}");
                                 // Una vez cerrado, navegamos
-                                if ((paso + 1) <= 5)
-                                  showModalBottomSheet(
+                                if ((nvp.currentPaso + 1) <= 5) {
+                                  int st = currentStep == 0
+                                      ? 1
+                                      : nvp.currentPaso + 1;
+                                  cargarStep(st, nvp);
+
+                                  moreStep(nvp.currentStepp, nvp);
+
+                                  print(
+                                      "imprime provider : ${nvp.currentStepp}");
+                                }
+                                /*  showModalBottomSheet(
                                     context: context,
                                     isScrollControlled:
                                         true, // Requerido para DraggableScrollableSheet
@@ -842,14 +902,27 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                         .transparent, // Para ver los bordes redondeados
                                     builder: (context) => ReflexionSheet(
                                       miEstructura: miEstructura,
-                                      step: widget.step == 0 ? 1 : paso + 1,
+                                      step: currentStep == 0 ? 1 : paso + 1,
                                     ),
-                                  );
-                                if (widget.step == 6) {
+                                  );*/
+                                if (nvp.currentStepp == 6) {
                                   mostrarDialogoFinal(context);
                                 }
-                                if (widget.step == 5) {
-                                  Navigator.pushReplacement(
+                                if (nvp.currentStepp == 5) {
+                                  //ora.conflista(6);
+
+                                  print(
+                                      "imprime paso actualziado segun : ${nvp.currentStepp}");
+                                  //  cargarStep(nvp.currentStepp, nvp);
+                                  //moreStep(nvp.currentStepp, nvp);
+                                  /*  if (widget.step > 5) {
+                                    oracionActual =
+                                        ora.oracionesRosarioF[_indiceActual];
+                                    orlist = ora.oracionesRosarioF;
+                                    print("Entre en step >5 ${orlist.length}");
+                                  }*/
+
+                                  /*  Navigator.pushReplacement(
                                     context,
                                     PageRouteBuilder(
                                       pageBuilder: (context, animation,
@@ -857,39 +930,20 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                           ReadoracionG(step: paso + 1),
                                       transitionsBuilder: (context, animation,
                                           secondaryAnimation, child) {
-                                        // Definimos que viene desde la derecha (x: 1, y: 0)
-                                        const begin = Offset(1.0, 0.0);
-                                        const end = Offset.zero;
-                                        const curve = Curves
-                                            .easeInOutQuart; // Curva suave pero notable
-
-                                        var tween = Tween(
-                                                begin: begin, end: end)
-                                            .chain(CurveTween(curve: curve));
-                                        var offsetAnimation =
-                                            animation.drive(tween);
-
-                                        return SlideTransition(
-                                          position: offsetAnimation,
+                                        return FadeTransition(
+                                          opacity: animation,
                                           child: child,
                                         );
                                       },
-                                      transitionDuration: const Duration(
-                                          milliseconds:
-                                              500), // Dale tiempo para que se vea
-                                    ),
-                                  );
-
-                                  /* Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) =>
-                                          ,
                                     ),
                                   );*/
+
+                                  print("cambiando desde la 5");
                                 }
                               },
-                              child: Text("Finalizar"),
+                              child: Text(nvp.currentStepp == 6
+                                  ? "Finalizar"
+                                  : "Continuar"),
                             ),
                         ],
                       ),
@@ -902,6 +956,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
               children: [
                 Positioned.fill(
                   child: SingleChildScrollView(
+                    controller: _scrollController, // <--- Conexión clave
                     padding: const EdgeInsets.all(10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,

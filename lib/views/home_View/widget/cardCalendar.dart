@@ -78,16 +78,17 @@ class _CardcalendarState extends State<Cardcalendar> {
                       ),
                     ],
                   )),
-              Positioned(
-                  top: -2,
-                  right: -4,
-                  child: Container(
-                    height: 12,
-                    width: 12,
-                    decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 245, 95, 85),
-                        borderRadius: BorderRadius.circular(60)),
-                  )),
+              if (!vercontenido(lsp).contains("Sin Eventos por ahora"))
+                Positioned(
+                    top: -2,
+                    right: -4,
+                    child: Container(
+                      height: 12,
+                      width: 12,
+                      decoration: BoxDecoration(
+                          color: const Color.fromARGB(255, 245, 95, 85),
+                          borderRadius: BorderRadius.circular(60)),
+                    )),
               Positioned(
                   bottom: 15,
                   right: 1,

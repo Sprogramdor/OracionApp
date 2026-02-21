@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/misterioprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/Listareprod.dart';
 import 'package:provider/provider.dart';
@@ -50,6 +51,7 @@ class _BartittleState extends State<Bartittle> {
   Widget build(BuildContext context) {
     final grosario = context.watch<MisterioProvider>();
     final colorRead = context.watch<LecturaProvider>();
+    final nvp = context.watch<NavigationProvider>();
 
     return GestureDetector(
         onTap: () async {
@@ -115,7 +117,7 @@ class _BartittleState extends State<Bartittle> {
                           ),
                           Expanded(
                             child: Text(
-                              widget.tituloPrincipal,
+                              nvp.titulo,
                               maxLines: 1,
                               textAlign: TextAlign.center,
                               style: TextStyle(

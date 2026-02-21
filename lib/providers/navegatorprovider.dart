@@ -1,11 +1,45 @@
 import 'package:flutter/material.dart';
 
 class NavigationProvider with ChangeNotifier {
-  int _currentIndex = 0;
+  int _currentIndex = 0; // del buttonNavegation
+  int _rIndex = 0;
+  int _currentStep = 0;
+  int _currentPaso = 0;
+  String _titulo = "Oraciones iniciales";
+
   bool _misterioMostrado = false; // 👈 El control de "un solo uso"
 
   int get currentIndex => _currentIndex;
+  int get rIndex => _rIndex;
+  String get titulo => _titulo;
+  int get currentStepp => _currentStep;
+  int get currentPaso => _currentPaso;
   bool get misterioMostrado => _misterioMostrado;
+
+  void changeStep(int s) {
+    _currentStep = s;
+    notifyListeners();
+  }
+
+  void changePaso(int s) {
+    _currentPaso = s;
+    notifyListeners();
+  }
+
+  void changeTitle(String s) {
+    _titulo = s;
+    notifyListeners();
+  }
+
+  void changeIndex(int s) {
+    _rIndex = s;
+    notifyListeners();
+  }
+
+  void reset() {
+    _currentStep = 0;
+    notifyListeners();
+  }
 
   void cambiarTab(int index) {
     _currentIndex = index;

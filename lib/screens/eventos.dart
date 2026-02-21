@@ -318,8 +318,13 @@ class _EventosState extends State<Eventos> {
                 padding: const EdgeInsets.symmetric(vertical: 40.0),
                 child: Column(
                   children: [
-                    Icon(Icons.calendar_today_outlined,
-                        size: 80, color: Colors.grey[600]),
+                    const SizedBox(height: 25),
+                    Image.asset(
+                      'assets/delet.png',
+                      width: 60,
+                      height: 60,
+                      fit: BoxFit.contain,
+                    ),
                     const SizedBox(height: 10),
                     const Text(
                       "Sin eventos",

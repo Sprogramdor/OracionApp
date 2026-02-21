@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
@@ -108,12 +109,14 @@ class _NeworacionState extends State<Neworacion> {
     await Future.delayed(const Duration(seconds: 2));
     context.loaderOverlay.hide();
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(res ? "✅ Oración guardada" : "❌ Error al guardar"),
-        duration: const Duration(seconds: 2),
-      ),
-    );
+    Fluttertoast.showToast(
+        msg: res ? "Oración guardada" : "Error al guardar Oración",
+        toastLength: Toast.LENGTH_SHORT, // Duración (short o long)
+        gravity: ToastGravity.BOTTOM, // Posición en la pantalla
+        backgroundColor:
+            const Color.fromARGB(184, 95, 95, 95), // ¡Usa el verde de tu logo!
+        textColor: Colors.white,
+        fontSize: 16.0);
 
 //----------- Enviandooooo --------------
     Navigator.pop(context, or2);

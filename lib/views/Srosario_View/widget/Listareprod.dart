@@ -1,8 +1,12 @@
 import 'package:easy_stepper/easy_stepper.dart';
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/models/grupomisterio.dart';
+import 'package:mi_app_oraciones/models/oracion.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/readOracionG.dart';
+import 'package:provider/provider.dart';
 // Asegúrate de importar tus modelos
 // import 'package:tu_app/models/misterio_model.dart';
 
@@ -19,6 +23,9 @@ class ListareprodSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final nvp = context.watch<NavigationProvider>();
+    final or = context.watch<OracionProvider>();
+
     return DraggableScrollableSheet(
       initialChildSize: 0.6, // Casi toda la pantalla
       maxChildSize: 0.7,
@@ -101,14 +108,21 @@ class ListareprodSheet extends StatelessWidget {
                                 onTap: () {
                                   Navigator.of(context).maybePop().then((_) {
                                     // Una vez cerrado, navegamos
-                                    Navigator.pushReplacement(
+                                    // nvp.changeStep(m['uid']);
+                                    nvp.changePaso(m['uid']);
+                                    nvp.changeTitle(m['titulo']);
+                                    nvp.changeIndex(0);
+                                    or.conflista(m['uid']);
+
+                                    print("${m['uid']}");
+                                    /* Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) => ReadoracionG(
                                           step: m['uid'],
                                         ),
                                       ),
-                                    );
+                                    );*/
                                   });
                                 },
                                 contentPadding: EdgeInsets.zero,

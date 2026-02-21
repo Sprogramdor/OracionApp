@@ -4,8 +4,8 @@ class FuenteProvider extends ChangeNotifier {
   double fontSize = 18;
   double mediaQ = 1.6;
 
-  /*double fontSize = 16;
-  double mediaQ = 1.2;*/
+  bool oracionDiario = true;
+  bool rosarioDiario = true;
 
   void cambiarFuente(double nuevo) {
     fontSize = nuevo;
@@ -27,6 +27,18 @@ class FuenteProvider extends ChangeNotifier {
         mediaQ = 1.6;
     }
 
+    notifyListeners();
+  }
+
+  void notificarOracion(bool v) {
+    oracionDiario = v;
+    print("notificaciones estan :${v} ");
+    notifyListeners();
+  }
+
+  void notificarRosario(bool v) {
+    rosarioDiario = v;
+    print("notificaciones rosario estan :${v} ");
     notifyListeners();
   }
 }

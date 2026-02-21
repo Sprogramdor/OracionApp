@@ -106,7 +106,7 @@ class _ExplorarviewState extends State<Explorarview> {
                       if (!capturando)
                         Center(
                           child: Container(
-                            margin: const EdgeInsets.only(top: 25),
+                            margin: const EdgeInsets.only(top: 15, bottom: 25),
                             height: 5,
                             width: 40,
                             decoration: BoxDecoration(
@@ -233,7 +233,7 @@ class _ExplorarviewState extends State<Explorarview> {
                       left: 0, // Lo hacemos ancho para que sea fácil de tocar
                       child: Center(
                           child: SizedBox(
-                        width: 200,
+                        width: 150,
                         child: ElevatedButton.icon(
                             onPressed: () {
                               compartirTarjeta();

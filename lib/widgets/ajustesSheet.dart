@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/services/notification_service.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Ajustessheet extends StatefulWidget {
@@ -10,9 +14,7 @@ class Ajustessheet extends StatefulWidget {
   State<Ajustessheet> createState() => _AjustessheetState();
 }
 
-bool _miValorLocal2 = true;
-bool _miValorLocal = true;
-bool _darkmode = true;
+final pref = PreferencesViewModel();
 
 void _mostrarPopup(BuildContext context, String titulo, String mensaje) {
   showDialog(
@@ -37,6 +39,17 @@ void _mostrarPopup(BuildContext context, String titulo, String mensaje) {
 class _AjustessheetState extends State<Ajustessheet> {
   @override
   Widget build(BuildContext context) {
+    final options = context.watch<FuenteProvider>();
+
+    bool rosarioN = PreferencesViewModel()
+            .obtenerPreferencia("rosario_notifications_enabled") ??
+        options.rosarioDiario;
+    bool oracionN = PreferencesViewModel()
+            .obtenerPreferencia("oraciones_notifications_enabled") ??
+        true;
+
+    bool modoDark = false;
+
     return DraggableScrollableSheet(
       initialChildSize: 0.90, // Empieza al 60% de la pantalla
       minChildSize: 0.8, // Tamaño mínimo
@@ -45,7 +58,7 @@ class _AjustessheetState extends State<Ajustessheet> {
       builder: (context, scrollController) {
         return Container(
           //height: 320,
-          padding: EdgeInsets.all(5),
+          padding: const EdgeInsets.all(5),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(
@@ -82,7 +95,11 @@ class _AjustessheetState extends State<Ajustessheet> {
                           onPressed: () => Navigator.pop(context),
                         ),
                       )),
-
+                  const Text(
+                    "Ajustes",
+                    textAlign: TextAlign.left,
+                    style: TextStyle(fontWeight: FontWeight.w500, fontSize: 30),
+                  ),
                   // Contenido principal con scroll propio
                   Expanded(
                     child: ListView(
@@ -90,24 +107,13 @@ class _AjustessheetState extends State<Ajustessheet> {
                           scrollController, // Vinculamos el scroll de la hoja
                       padding: const EdgeInsets.symmetric(horizontal: 20.0),
                       children: [
-                        // IMAGEN
-
-                        // TÍTULO
-
-                        Text(
-                          "Ajustes",
-                          textAlign: TextAlign.left,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w500, fontSize: 30),
-                        ),
-
                         const SizedBox(height: 30),
-                        Row(
+                        const Row(
                           children: [
                             Padding(
                               padding: EdgeInsetsGeometry.only(top: 5),
                               child: Icon(
-                                color: const Color.fromARGB(255, 97, 96, 96),
+                                color: Color.fromARGB(255, 97, 96, 96),
                                 Icons.brightness_medium,
                                 size: 20,
                               ),
@@ -119,14 +125,12 @@ class _AjustessheetState extends State<Ajustessheet> {
                                 textAlign: TextAlign.justify,
                                 style: TextStyle(
                                   height: 1.6,
-                                  color: const Color.fromARGB(255, 97, 96, 96),
+                                  color: Color.fromARGB(255, 97, 96, 96),
                                   fontSize: 18,
                                 )),
                           ],
                         ),
-
                         const SizedBox(height: 15),
-
                         SwitchListTile(
                           // 1. Espaciado interno para que no esté pegado a los bordes
                           contentPadding: const EdgeInsets.only(top: 5),
@@ -140,16 +144,15 @@ class _AjustessheetState extends State<Ajustessheet> {
                           inactiveTrackColor: Colors.grey[300],
                           secondary: CircleAvatar(
                             backgroundColor:
-                                _darkmode ? Colors.blue[50] : Colors.grey[100],
+                                modoDark ? Colors.blue[50] : Colors.grey[100],
                             child: Icon(
                               Icons.dark_mode, // o Icons.church para el Rosario
-                              color:
-                                  _darkmode ? Colors.blueAccent : Colors.grey,
+                              color: modoDark ? Colors.blueAccent : Colors.grey,
                             ),
                           ),
-                          title: Padding(
+                          title: const Padding(
                             // 3. Espacio extra solo para el título si lo sientes pegado
-                            padding: const EdgeInsets.only(bottom: 9),
+                            padding: EdgeInsets.only(bottom: 9),
                             child: Text(
                               "Modo Oscuro",
                               style: TextStyle(
@@ -164,7 +167,7 @@ class _AjustessheetState extends State<Ajustessheet> {
                           ),
 
                           value:
-                              _darkmode, // El valor que leas al iniciar la pantalla
+                              modoDark, // El valor que leas al iniciar la pantalla
                           onChanged: (bool value) async {
                             final prefs = await SharedPreferences.getInstance();
                             // await prefs.setBool( 'rosario_notifications_enabled', value);
@@ -172,19 +175,27 @@ class _AjustessheetState extends State<Ajustessheet> {
                             // Actualizamos las alarmas inmediatamente
                             ///  await NotificationService.programarRosario(prefs);
 
-                            setState(() {
-                              _darkmode = value;
-                            });
+                            Fluttertoast.showToast(
+                                msg: value
+                                    ? "Modo Oscuro Activado"
+                                    : "Modo Oscuro Desactivado",
+                                toastLength: Toast
+                                    .LENGTH_SHORT, // Duración (short o long)
+                                gravity: ToastGravity
+                                    .BOTTOM, // Posición en la pantalla
+                                backgroundColor: const Color.fromARGB(184, 95,
+                                    95, 95), // ¡Usa el verde de tu logo!
+                                textColor: Colors.white,
+                                fontSize: 16.0);
                           },
                         ),
                         const SizedBox(height: 35),
-
-                        Row(
+                        const Row(
                           children: [
                             Padding(
                               padding: EdgeInsetsGeometry.only(top: 5),
                               child: Icon(
-                                color: const Color.fromARGB(255, 97, 96, 96),
+                                color: Color.fromARGB(255, 97, 96, 96),
                                 Icons.notifications,
                                 size: 20,
                               ),
@@ -196,14 +207,12 @@ class _AjustessheetState extends State<Ajustessheet> {
                                 textAlign: TextAlign.justify,
                                 style: TextStyle(
                                   height: 1.6,
-                                  color: const Color.fromARGB(255, 97, 96, 96),
+                                  color: Color.fromARGB(255, 97, 96, 96),
                                   fontSize: 18,
                                 )),
                           ],
                         ),
-
                         const SizedBox(height: 10),
-
                         SwitchListTile(
                           // 1. Espaciado interno para que no esté pegado a los bordes
                           contentPadding: const EdgeInsets.only(top: 5),
@@ -216,9 +225,9 @@ class _AjustessheetState extends State<Ajustessheet> {
                           inactiveThumbColor: Colors.grey[400],
                           inactiveTrackColor: Colors.grey[300],
 
-                          title: Padding(
+                          title: const Padding(
                             // 3. Espacio extra solo para el título si lo sientes pegado
-                            padding: const EdgeInsets.only(bottom: 9),
+                            padding: EdgeInsets.only(bottom: 9),
                             child: Text(
                               "Rezar Rosario Diariamente",
                               style: TextStyle(
@@ -243,25 +252,34 @@ class _AjustessheetState extends State<Ajustessheet> {
                             ),
                           ),
                           value:
-                              _miValorLocal, // El valor que leas al iniciar la pantalla
+                              rosarioN, // El valor que leas al iniciar la pantalla
                           onChanged: (bool value) async {
-                            final prefs = await SharedPreferences.getInstance();
-                            await prefs.setBool(
+                            pref.guardarPreferencia(
                                 'rosario_notifications_enabled', value);
-
+                            options.notificarRosario(value);
                             // Actualizamos las alarmas inmediatamente
-                            await NotificationService.programarRosario(prefs);
+                            await NotificationService.programarRosario(pref);
 
-                            setState(() {
+                            Fluttertoast.showToast(
+                                msg: value
+                                    ? "Recordatorio Activado"
+                                    : "Recordatorio Desactivado",
+                                toastLength: Toast
+                                    .LENGTH_SHORT, // Duración (short o long)
+                                gravity: ToastGravity
+                                    .BOTTOM, // Posición en la pantalla
+                                backgroundColor: const Color.fromARGB(184, 95,
+                                    95, 95), // ¡Usa el verde de tu logo!
+                                textColor: Colors.white,
+                                fontSize: 16.0);
+                            /* setState(() {
                               _miValorLocal = value;
-                            });
+                            });**/
                           },
                         ),
-
                         SizedBox(
                           height: 10,
                         ),
-
                         SwitchListTile(
                           // 1. Espaciado interno para que no esté pegado a los bordes
                           contentPadding: const EdgeInsets.only(top: 5),
@@ -274,9 +292,9 @@ class _AjustessheetState extends State<Ajustessheet> {
                           inactiveThumbColor: Colors.grey[400],
                           inactiveTrackColor: Colors.grey[300],
 
-                          title: Padding(
+                          title: const Padding(
                             // 3. Espacio extra solo para el título si lo sientes pegado
-                            padding: const EdgeInsets.only(bottom: 9),
+                            padding: EdgeInsets.only(bottom: 9),
                             child: Text(
                               "Oración Recomendada ",
                               style: TextStyle(
@@ -301,31 +319,37 @@ class _AjustessheetState extends State<Ajustessheet> {
                             ),
                           ),
                           value:
-                              _miValorLocal2, // El valor que leas al iniciar la pantalla
+                              oracionN, // El valor que leas al iniciar la pantalla
                           onChanged: (bool value) async {
-                            final prefs = await SharedPreferences.getInstance();
-                            await prefs.setBool(
+                            pref.guardarPreferencia(
                                 'oraciones_notifications_enabled', value);
-
+                            options.notificarOracion(value);
                             // Actualizamos las alarmas inmediatamente
                             await NotificationService.programarOraciones(
-                                prefs, context);
-
-                            setState(() {
-                              _miValorLocal2 = value;
-                            });
+                                pref, context);
+                            Fluttertoast.showToast(
+                                msg: value
+                                    ? "Recordatorio Activado"
+                                    : "Recordatorio Desactivado",
+                                toastLength: Toast
+                                    .LENGTH_SHORT, // Duración (short o long)
+                                gravity: ToastGravity
+                                    .BOTTOM, // Posición en la pantalla
+                                backgroundColor: const Color.fromARGB(184, 95,
+                                    95, 95), // ¡Usa el verde de tu logo!
+                                textColor: Colors.white,
+                                fontSize: 16.0);
                           },
                         ),
-
-                        SizedBox(
+                        const SizedBox(
                           height: 50,
                         ),
-                        Row(
+                        const Row(
                           children: [
                             Padding(
                               padding: EdgeInsetsGeometry.only(top: 2),
                               child: Icon(
-                                color: const Color.fromARGB(255, 97, 96, 96),
+                                color: Color.fromARGB(255, 97, 96, 96),
                                 Icons.android,
                                 size: 25,
                               ),
@@ -337,12 +361,12 @@ class _AjustessheetState extends State<Ajustessheet> {
                                 textAlign: TextAlign.justify,
                                 style: TextStyle(
                                   height: 1.6,
-                                  color: const Color.fromARGB(255, 97, 96, 96),
+                                  color: Color.fromARGB(255, 97, 96, 96),
                                   fontSize: 18,
                                 )),
                           ],
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 15,
                         ),
                         Column(
@@ -371,7 +395,6 @@ class _AjustessheetState extends State<Ajustessheet> {
                                 "Danos tu opinión..."),
                           ],
                         ),
-
                         const SizedBox(height: 30),
                       ],
                     ),
