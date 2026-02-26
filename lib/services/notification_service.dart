@@ -177,4 +177,104 @@ class NotificationService {
       }
     }
   }
+
+  static Future<void> programarUso(PreferencesViewModel prefs) async {
+    bool activo =
+        prefs.obtenerPreferencia('desarrollador_notifications_enabled') ?? true;
+
+    // 1. Limpiamos IDs previos (ampliado para cubrir todos los horarios)
+    for (int i = 0; i < 10; i++) {
+      await _plugin.cancel(id: 130 + i);
+    }
+
+    if (!activo) {
+      print("Notificaciones de testing desactivadas");
+      return;
+    }
+
+    // Estructura de mensajes que definimos
+    final List<Map<String, String>> mensajesTesting = [
+      {
+        "titulo": "¡Un toque y listo! ☝️",
+        "cuerpo": "Entra a Paz y bien un segundo para ayudarnos con los tests."
+      },
+      {
+        "titulo": "¿Nos das un minuto? ⏱️",
+        "cuerpo": "Tu testeo de hoy en Paz y bien es clave para nosotros."
+      },
+      {
+        "titulo": "Check-in rápido ✅",
+        "cuerpo": "Abre Paz y bien y ayúdanos a mejorar la experiencia."
+      },
+      {
+        "titulo": "¡No nos olvides! 👋",
+        "cuerpo": "Entra un momento a Paz y bien y mira qué tal va todo hoy."
+      },
+      {
+        "titulo": "¿Todo en orden? 🤔",
+        "cuerpo":
+            "Entra a Paz y bien y confírmanos que todo carga correctamente."
+      },
+      {
+        "titulo": "Misión: Abrir la app 🚩",
+        "cuerpo": "Solo un clic en Paz y bien para verificar la estabilidad."
+      },
+      {
+        "titulo": "¡Ponte el casco! 👷‍♂️",
+        "cuerpo": "Entra a la zona de pruebas de Paz y bien un ratito."
+      },
+      {
+        "titulo": "¿Notas algo raro? 👀",
+        "cuerpo":
+            "Danos una vuelta por Paz y bien y repórtanos cualquier detalle."
+      },
+      {
+        "titulo": "¡Danos un empujoncito! ⚡",
+        "cuerpo": "Usar Paz y bien un momento hoy nos ayuda muchísimo."
+      },
+      {
+        "titulo": "¡Hola, Tester! 🌟",
+        "cuerpo": "¿Entras un segundo a Paz y bien? Queremos ver tu feedback."
+      },
+      {
+        "titulo": "Prueba del día 🎯",
+        "cuerpo": "Solo queremos ver si Paz y bien fluye como debería."
+      },
+      {
+        "titulo": "¡Te necesitamos! 🙌",
+        "cuerpo": "Entra a Paz y bien y ayúdanos a que la app sea perfecta."
+      },
+    ];
+
+    final horarios = ["11:30", "16:50", "17:35", "18:50", "21:19"];
+
+    for (int i = 0; i < horarios.length; i++) {
+      final partes = horarios[i].split(':');
+      final h = int.parse(partes[0]);
+      final m = int.parse(partes[1]);
+
+      // Seleccionamos un mensaje del array usando el índice (i)
+      // o de forma aleatoria para que no se repitan en el mismo orden siempre
+      final mensaje = mensajesTesting[i % mensajesTesting.length];
+
+      await _plugin.zonedSchedule(
+        id: 130 + i,
+        title: mensaje['titulo'],
+        body: mensaje['cuerpo'],
+        scheduledDate: _nextInstance(h, m),
+        payload: "tipo:testing",
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'testing_channel',
+            'Recordatorios de Testing',
+            channelDescription: 'Notificaciones para testers de la app',
+            importance: Importance.max,
+            priority: Priority.high,
+          ),
+        ),
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    }
+  }
 }

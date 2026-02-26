@@ -6,6 +6,7 @@ import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/readOracionG.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/viewReflexion.dart';
 import 'package:provider/provider.dart';
 // Asegúrate de importar tus modelos
 // import 'package:tu_app/models/misterio_model.dart';
@@ -110,19 +111,28 @@ class ListareprodSheet extends StatelessWidget {
                                     // Una vez cerrado, navegamos
                                     // nvp.changeStep(m['uid']);
                                     nvp.changePaso(m['uid']);
+                                    nvp.changeStep(m['uid']); //nuevo
                                     nvp.changeTitle(m['titulo']);
-                                    nvp.changeIndex(0);
-                                    or.conflista(m['uid']);
 
-                                    print("${m['uid']}");
-                                    /* Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => ReadoracionG(
-                                          step: m['uid'],
+                                    or.conflista(m['uid']);
+                                    nvp.changeIndex(0);
+                                    nvp.changeController(true);
+                                    //actualizar oracion actual uwu
+                                    if (m['uid'] != 6 && m['uid'] != 0) {
+                                      showModalBottomSheet(
+                                        context: context,
+                                        isScrollControlled:
+                                            true, // Requerido para DraggableScrollableSheet
+                                        backgroundColor: Colors
+                                            .transparent, // Para ver los bordes redondeados
+                                        builder: (context) => ReflexionSheet(
+                                          miEstructura: miEstructura,
+                                          step: nvp.currentStepp == 0
+                                              ? 1
+                                              : nvp.currentPaso,
                                         ),
-                                      ),
-                                    );*/
+                                      );
+                                    }
                                   });
                                 },
                                 contentPadding: EdgeInsets.zero,

@@ -81,9 +81,9 @@ class _ExplorarviewState extends State<Explorarview> {
   @override
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
-      initialChildSize: 0.6, // Empieza al 60% de la pantalla
-      minChildSize: 0.6, // Tamaño mínimo
-      maxChildSize: 0.7, // Puede subir casi hasta el tope
+      initialChildSize: 0.8, // Empieza al 60% de la pantalla
+      minChildSize: 0.8, // Tamaño mínimo
+      maxChildSize: 0.9, // Puede subir casi hasta el tope
       expand: false,
       builder: (context, scrollController) {
         return Screenshot(

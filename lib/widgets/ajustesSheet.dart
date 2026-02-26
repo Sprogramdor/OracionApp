@@ -108,7 +108,7 @@ class _AjustessheetState extends State<Ajustessheet> {
                       padding: const EdgeInsets.symmetric(horizontal: 20.0),
                       children: [
                         const SizedBox(height: 30),
-                        const Row(
+                        /* const Row(
                           children: [
                             Padding(
                               padding: EdgeInsetsGeometry.only(top: 5),
@@ -188,7 +188,7 @@ class _AjustessheetState extends State<Ajustessheet> {
                                 textColor: Colors.white,
                                 fontSize: 16.0);
                           },
-                        ),
+                        ),*/
                         const SizedBox(height: 35),
                         const Row(
                           children: [

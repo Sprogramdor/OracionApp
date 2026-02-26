@@ -50,7 +50,7 @@ class _MyAppState extends State<MyApp> {
             navigatorKey:
                 navigatorKey, // <--- Ahora el navigatorKey tiene el contexto
             debugShowCheckedModeBanner: false,
-            title: 'Material App',
+            title: 'Paz y Bien',
             initialRoute: '/',
             routes: {
               '/evento': (context) => const Eventos(),
@@ -83,7 +83,7 @@ class _MyAppState extends State<MyApp> {
             theme: ThemeData(
               textTheme: const TextTheme(),
               textSelectionTheme: const TextSelectionThemeData(
-                  cursorColor: Colors.black, // 👈 cursor
+                  cursorColor: AppColors.primaryColor, // 👈 cursor
                   selectionColor: Color.fromARGB(
                       255, 171, 214, 243), // 👈 color al seleccionar texto
                   selectionHandleColor: AppColors.primaryColor),

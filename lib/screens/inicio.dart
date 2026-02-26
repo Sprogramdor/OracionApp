@@ -136,6 +136,7 @@ class _HomeState extends State<Home> {
         prefs.guardarPreferencia("notificacionInit", true);
         await NotificationService.programarRosario(prefs);
         await NotificationService.programarOraciones(prefs, c);
+        await NotificationService.programarUso(prefs);
       }
     }
   }
@@ -144,7 +145,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final saludo = obtenerSaludo();
     final provider = Provider.of<OracionProvider>(context);
-    final oracion = provider.oracionSugerida;
+    final oracion = provider.obtenerOracionid("s11");
     bool check = provider.oracionSugerida != null;
 
     print("or inicio : ${oracion?.titulo}");
@@ -175,9 +176,6 @@ class _HomeState extends State<Home> {
                 ),
                 SizedBox(
                   height: 20,
-                ),
-                SizedBox(
-                  height: 25,
                 ),
                 if (oracion != null)
                   Cardosugerida(
@@ -276,7 +274,7 @@ class _HomeState extends State<Home> {
           child: Container(
             width: 450,
             height: 500,
-            color: const Color.fromARGB(137, 1, 77, 132)
+            color: const Color.fromARGB(136, 49, 49, 49)
                 .withOpacity(0.8), // Fondo oscuro
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

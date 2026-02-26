@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mi_app_oraciones/models/grupomisterio.dart';
 import 'package:mi_app_oraciones/providers/misterioprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
+import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/Listareprod.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/viewMisteriocontenido.dart';
 import 'package:provider/provider.dart';
@@ -36,10 +38,22 @@ class _CardrosarioState extends State<Cardrosario> {
   @override
   Widget build(BuildContext context) {
     pmv = context.watch<MisterioProvider>();
+    final nvp = context.watch<NavigationProvider>();
+    final ora = context.watch<OracionProvider>();
+
     return GestureDetector(
         onTap: () async {
+          nvp.changePaso(0);
+          nvp.changeStep(0); //nuevo
+
+          nvp.changeIndex(0);
+          nvp.changeController(true);
+          nvp.changeTitle("Oraciones iniciales");
           print(widget.gm.misterios[0].orden);
           pmv.defmisterioselect = widget.gm;
+          //  nvp.changeTitle(m['titulo']);
+          ora.conflista(0);
+
           if (await Vibration.hasVibrator()) {
             Vibration.vibrate(duration: 20, amplitude: 128);
           }

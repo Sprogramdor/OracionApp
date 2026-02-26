@@ -17,52 +17,83 @@ class _CardosugeridaState extends State<Cardosugerida> {
   Widget build(BuildContext context) {
     final horario = widget.or.horario.split(":");
     return GestureDetector(
-        onTap: () {
-          Navigator.push(
-            context,
-            AnimRoute.fade(page: Readoracion(or: widget.or)),
-          );
-        },
+      onTap: () {
+        Navigator.push(
+          context,
+          AnimRoute.fade(page: Readoracion(or: widget.or)),
+        );
+      },
+      child: Container(
+        width: double.infinity,
+        constraints:
+            const BoxConstraints(minHeight: 120), // Un poco más compacto
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(10),
         child: Container(
-            padding: EdgeInsets.all(16),
-            height: 120,
-            width: double.infinity,
-            decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 255, 255, 255),
-                borderRadius: BorderRadius.circular(16),
-                border: BoxBorder.all(
-                    style: BorderStyle.solid,
-                    color: AppColors.inactive,
-                    width: 2)),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(
+              color: const Color.fromARGB(53, 109, 177, 223),
+              width: 2.5,
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
             child: Stack(
               children: [
-                Positioned.fill(
-                    left: 5,
-                    top: 35,
-                    child: Text(
-                      maxLines: 2,
-                      widget.or.titulo,
-                      style: TextStyle(
-                        fontSize: 16,
-                      ),
-                    )),
+                // 2. Título con padding interno en lugar de Positioned.fill para evitar el error de Stack
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 40, 12, 12),
+                  child: Text(
+                    widget.or.titulo,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ),
+                // 3. Indicador de hora en la esquina superior derecha
                 Positioned(
-                    top: 3,
-                    right: 10,
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.alarm,
-                          size: 20,
+                  top: 10,
+                  right: 12,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.alarm,
+                        size: 16,
+                        color: AppColors.inactivedColor,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        horario[0] + "h" + horario[1],
+                        style: TextStyle(
                           color: AppColors.inactivedColor,
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
                         ),
-                        SizedBox(
-                          width: 2,
-                        ),
-                        Text(horario[0] + "H" + horario[1])
-                      ],
-                    ))
+                      ),
+                    ],
+                  ),
+                ),
               ],
-            )));
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

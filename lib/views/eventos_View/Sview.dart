@@ -256,7 +256,7 @@ class _santosViewSheetState extends State<santosViewSheet> {
                                   decoration: BoxDecoration(
                                     // borderRadius: BorderRadius.circular(18),
                                     image: const DecorationImage(
-                                      image: AssetImage('assets/user4.png'),
+                                      image: AssetImage('assets/cx2.png'),
                                       fit: BoxFit.contain,
                                     ),
                                   ),

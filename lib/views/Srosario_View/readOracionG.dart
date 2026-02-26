@@ -65,6 +65,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
   late String titulo;
   late String tip;
   late int paso;
+
+  bool _visib = true;
   // TTSManager tts = TTSManager();
   OpenSettingsPlusAndroid settings = OpenSettingsPlusAndroid();
   int _indiceActual = 0;
@@ -180,6 +182,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
       oracionActual = ora.oracionesRosario[_indiceActual];
       orlist = ora.oracionesRosario;
       print("Entre en step 0  ");
+    } else {
+      oracionActual = ora.oracionesRosario[_indiceActual];
     }
 
     controller.document = Document.fromJson(oracionActual.contenido);
@@ -302,6 +306,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
     ttspeak.stop();
     _indiceActual = 0;
     _scrollController.dispose();
+    currentStep = 0;
   }
 
   void _mostrarSelectorDeFuente(BuildContext context) {
@@ -342,6 +347,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
         //opcionSeleccionada = 0;
         //  isLatin = false;
         // 1. Cambiamos el contenido del Quill Controller
+        //--------Esta linea debe actualizar con el provider de ListaReproduccion ------------------
         oracionActual = orlist[_indiceActual];
 
         controller.document = Document.fromJson(oracionActual.contenido);
@@ -354,6 +360,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
         }
         if (oracionActual.uid == "s5" && currentStep != 0) {
           oracionActual.recomendacion = "";
+          _visib = false;
         }
       });
     } else if (nuevoIndice >= orlist.length) {
@@ -633,6 +640,25 @@ class _ReadoracionGState extends State<ReadoracionG> {
     orlist = ora.todoRosario;
     _indiceActual = nvp.rIndex;
     currentStep = nvp.currentStepp;
+    oracionActual = orlist[_indiceActual];
+
+    if (nvp.controllervalue) {
+      controller.document = Document.fromJson(oracionActual.contenido);
+      controller.readOnly = true;
+      ttspeak.stop();
+      // isLatin = false;
+      if (opcionSeleccionada == 1) {
+        controller.document = Document.fromJson(oracionActual.contenidolatin);
+        controller.readOnly = true;
+        ttspeak.stop();
+        isLatin = true;
+      } else {
+        controller.document = Document.fromJson(oracionActual.contenido);
+        controller.readOnly = true;
+        isLatin = false;
+      }
+    }
+
     return PopScope(
         canPop: false, // Bloquea el retroceso automático
         onPopInvokedWithResult: (bool didPop, dynamic result) async {
@@ -893,8 +919,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
 
                                   print(
                                       "imprime provider : ${nvp.currentStepp}");
-                                }
-                                /*  showModalBottomSheet(
+
+                                  showModalBottomSheet(
                                     context: context,
                                     isScrollControlled:
                                         true, // Requerido para DraggableScrollableSheet
@@ -902,42 +928,27 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                         .transparent, // Para ver los bordes redondeados
                                     builder: (context) => ReflexionSheet(
                                       miEstructura: miEstructura,
-                                      step: currentStep == 0 ? 1 : paso + 1,
+                                      step: nvp.currentStepp == 0
+                                          ? 1
+                                          : nvp.currentPaso,
                                     ),
-                                  );*/
+                                  );
+                                }
                                 if (nvp.currentStepp == 6) {
                                   mostrarDialogoFinal(context);
                                 }
                                 if (nvp.currentStepp == 5) {
-                                  //ora.conflista(6);
+                                  ora.conflista(6);
 
                                   print(
-                                      "imprime paso actualziado segun : ${nvp.currentStepp}");
-                                  //  cargarStep(nvp.currentStepp, nvp);
-                                  //moreStep(nvp.currentStepp, nvp);
-                                  /*  if (widget.step > 5) {
-                                    oracionActual =
-                                        ora.oracionesRosarioF[_indiceActual];
-                                    orlist = ora.oracionesRosarioF;
-                                    print("Entre en step >5 ${orlist.length}");
-                                  }*/
+                                      "imprime currenStep actualziado segun : ${nvp.currentStepp}");
+                                  print(
+                                      "imprime currentpaso actualziado segun : ${nvp.currentPaso}");
+                                  nvp.changeStep(nvp.currentStepp + 1);
+                                  //    nvp.changePaso(nvp.currentPaso + 1);
+                                  moreStep(nvp.currentPaso + 1, nvp);
 
-                                  /*  Navigator.pushReplacement(
-                                    context,
-                                    PageRouteBuilder(
-                                      pageBuilder: (context, animation,
-                                              secondaryAnimation) =>
-                                          ReadoracionG(step: paso + 1),
-                                      transitionsBuilder: (context, animation,
-                                          secondaryAnimation, child) {
-                                        return FadeTransition(
-                                          opacity: animation,
-                                          child: child,
-                                        );
-                                      },
-                                    ),
-                                  );*/
-
+                                  cargarStep(nvp.currentStepp, nvp);
                                   print("cambiando desde la 5");
                                 }
                               },
@@ -981,7 +992,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                   position: Tween<Offset>(
                                     begin: const Offset(-0.8,
                                         0.0), // Viene totalmente desde afuera (derecha)
-                                    end: Offset.zero,
+                                    end: const Offset(0.0,
+                                        0.0), // Asegúrate de que sea 0.0 explícito,
                                   ).animate(CurvedAnimation(
                                     parent: animation,
                                     curve: Curves
@@ -1001,7 +1013,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                   position: Tween<Offset>(
                                     begin: const Offset(0.8,
                                         0.0), // Viene totalmente desde afuera (derecha)
-                                    end: Offset.zero,
+                                    end: const Offset(0.0,
+                                        0.0), // Asegúrate de que sea 0.0 explícito,
                                   ).animate(CurvedAnimation(
                                     parent: animation,
                                     curve: Curves
@@ -1027,18 +1040,28 @@ class _ReadoracionGState extends State<ReadoracionG> {
                               key: ValueKey<int>(_indiceActual),
                               data: MediaQuery.of(context).copyWith(
                                   textScaler: TextScaler.linear(fuente.mediaQ)),
-                              child: Text(
-                                textAlign: TextAlign.center,
-                                //maxLines: 2,
-                                oracionActual.titulo,
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: colorRead.fontcolort),
-                              ),
+                              child: Container(
+                                  height: fuente
+                                      .sizeboxR, // Ajusta este valor según el alto de tus 2 líneas
+                                  child: Text(
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2, // Limitas a 2
+                                    np.currentStepp == 0
+                                        ? oracionActual.titulo +
+                                            "\n" +
+                                            oracionActual.recomendacion
+                                        : oracionActual.titulo,
+                                    style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: colorRead.fontcolort),
+                                  )),
                             )),
-                        const SizedBox(height: 15),
-                        AnimatedSwitcher(
+                        //  const SizedBox(height: 15),
+                        /* Visibility(
+                            visible: oracionActual.recomendacion.isNotEmpty,
+                            child:*/
+                        /*  AnimatedSwitcher(
                             duration: const Duration(
                                 milliseconds: 700), // Duración de la entrada
                             transitionBuilder:
@@ -1055,7 +1078,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                   position: Tween<Offset>(
                                     begin: const Offset(-0.8,
                                         0.0), // Viene totalmente desde afuera (derecha)
-                                    end: Offset.zero,
+                                    end: const Offset(0.0,
+                                        0.0), // Asegúrate de que sea 0.0 explícito,
                                   ).animate(CurvedAnimation(
                                     parent: animation,
                                     curve: Curves
@@ -1075,7 +1099,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                   position: Tween<Offset>(
                                     begin: const Offset(0.8,
                                         0.0), // Viene totalmente desde afuera (derecha)
-                                    end: Offset.zero,
+                                    end: const Offset(0.0,
+                                        0.0), // Asegúrate de que sea 0.0 explícito,
                                   ).animate(CurvedAnimation(
                                     parent: animation,
                                     curve: Curves
@@ -1104,16 +1129,22 @@ class _ReadoracionGState extends State<ReadoracionG> {
                               child: Padding(
                                   padding: EdgeInsetsGeometry.only(
                                       left: 8, right: 8),
-                                  child: Text(
-                                    textAlign: TextAlign.center,
-                                    oracionActual.recomendacion,
-                                    style: TextStyle(
-                                        fontStyle: FontStyle.italic,
-                                        fontSize: 11,
-                                        color: colorRead.fontcolort),
-                                  )),
-                            )),
-                        const SizedBox(height: 15),
+                                  child: Visibility(
+                                      //color: Colors.amber,
+                                      visible: _visib,
+                                      child: Text(
+                                        textAlign: TextAlign.center,
+                                        oracionActual.recomendacion,
+                                        style: TextStyle(
+                                            fontStyle: FontStyle.italic,
+                                            fontSize: 11,
+                                            color: oracionActual
+                                                    .recomendacion.isEmpty
+                                                ? colorRead.colorselect
+                                                : colorRead.fontcolort),
+                                      ))),
+                            )),*/
+                        const SizedBox(height: 10),
                         // 1. SWITCHER EXTERIOR (Para Navegación: Adelante/Atrás)
                         AnimatedSwitcher(
                             duration: const Duration(
@@ -1138,7 +1169,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                     begin: const Offset(-0.8,
                                         0.0), // Viene totalmente desde afuera (derecha)
 
-                                    end: Offset.zero,
+                                    end: const Offset(0.0,
+                                        0.0), // Asegúrate de que sea 0.0 explícito,
                                   ).animate(CurvedAnimation(
                                     parent: animation,
 
@@ -1165,7 +1197,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                     begin: const Offset(0.8,
                                         0.0), // Viene totalmente desde afuera (derecha)
 
-                                    end: Offset.zero,
+                                    end: const Offset(0.0,
+                                        0.0), // Asegúrate de que sea 0.0 explícito,
                                   ).animate(CurvedAnimation(
                                     parent: animation,
 

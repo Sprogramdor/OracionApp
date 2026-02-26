@@ -305,7 +305,8 @@ class _ReadoracionState extends State<Readoracion> {
                 duration: const Duration(milliseconds: 200),
                 opacity: _showTitleInAppBar ? 1.0 : 0.0,
                 child: Text(
-                  style: TextStyle(color: colorRead.fontcolort),
+                  style: TextStyle(
+                      color: colorRead.fontcolort, fontWeight: FontWeight.bold),
                   oracionActual.titulo,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -562,15 +563,17 @@ class _ReadoracionState extends State<Readoracion> {
                     child: MediaQuery(
                       data: MediaQuery.of(context).copyWith(
                           textScaler: TextScaler.linear(fuente.mediaQ)),
-                      child: Text(
-                        textAlign: TextAlign.left,
-                        //maxLines: 2,
-                        oracionActual.titulo,
-                        style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
-                            color: colorRead.fontcolort),
-                      ),
+                      child: Padding(
+                          padding: EdgeInsetsGeometry.only(left: 8, right: 8),
+                          child: Text(
+                            textAlign: TextAlign.left,
+                            //maxLines: 2,
+                            oracionActual.titulo,
+                            style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                                color: colorRead.fontcolort),
+                          )),
                     )),
                 const SizedBox(height: 15),
                 MediaQuery(

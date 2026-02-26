@@ -118,7 +118,7 @@ class TarjetaExpoCompartir extends StatelessWidget {
                     }).toList(),
                   ),
 
-                  const SizedBox(height: 30), // Espacio antes del pie de página
+                  const SizedBox(height: 45), // Espacio antes del pie de página
 
                   // 5. PIE DE PÁGINA (Ya no es Positioned, es parte de la lista)
                   Row(
@@ -139,8 +139,17 @@ class TarjetaExpoCompartir extends StatelessWidget {
                 ],
               ),
             ),
-            
-            
+            Center(
+              child: Opacity(
+                opacity: 0.2, // 0.1 es muy suave, 1.0 es total
+                child: Image.asset(
+                  width: 85,
+                  height: 110,
+                  'assets/nuevologo.png',
+                  fit: BoxFit.fill, // Para que llene todo el cuadro
+                ),
+              ),
+            ),
             Positioned(
               top:
                   15, // Ajusta esta posición para que quede justo sobre el borde

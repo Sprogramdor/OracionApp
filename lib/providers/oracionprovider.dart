@@ -21,6 +21,8 @@ class OracionProvider extends ChangeNotifier {
   Timer? _relojTimer;
   Oracion? _oracionSugerida;
   Oracion? get oracionSugerida => _oracionSugerida;
+  Oracion? _oracionAtualizada;
+  Oracion? get oracionAct => _oracionAtualizada;
 
   final viewModel = Oracionviewmodel();
 
@@ -209,6 +211,13 @@ class OracionProvider extends ChangeNotifier {
   void conflista(int step) {
     _step = step;
     notifyListeners();
+  }
+
+  Oracion getActual() {
+    List<Oracion> listaR = todoRosario;
+
+    Oracion o = listaR[0];
+    return o;
   }
 
   void configurhorario() {

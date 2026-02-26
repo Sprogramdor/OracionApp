@@ -28,6 +28,7 @@ class ReflexionSheet extends StatelessWidget {
 
       // Si el UID es menor o igual al step actual, lo marcamos como activo
       if (currentUid == step) {
+        print("Currenid ${currentUid} -- ${step}");
         titulo = m["titulo"];
         det = m["sub"];
         for (var n in grupo.misterios) {
@@ -41,7 +42,7 @@ class ReflexionSheet extends StatelessWidget {
                 descripcion: "",
                 imagen: "",
                 orden: "",
-                reflexion: "---");
+                reflexion: "-----");
           }
         }
       }
@@ -51,7 +52,7 @@ class ReflexionSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.read<MisterioProvider>();
-    grupo = provider.misterioDeHoy!;
+    grupo = provider.misterioNow;
     _exet();
 
     return DraggableScrollableSheet(
@@ -175,21 +176,7 @@ class ReflexionSheet extends StatelessWidget {
                     // Cerramos el modal y esperamos a que desaparezca
                     Navigator.of(context).maybePop().then((_) {
                       // Una vez cerrado, navegamos
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => ReadoracionG(
-                            step: misterio.id,
-                          ),
-                        ),
-                      );
                     });
-                    /* Navigator.pop(context);
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ReadoracionG(or: or),
-                        ));*/
                   },
                   child: const Text(
                     "Comenzar Misterio",

@@ -8,13 +8,14 @@ class NavigationProvider with ChangeNotifier {
   String _titulo = "Oraciones iniciales";
 
   bool _misterioMostrado = false; // 👈 El control de "un solo uso"
-
+  bool _controllervalue = false;
   int get currentIndex => _currentIndex;
   int get rIndex => _rIndex;
   String get titulo => _titulo;
   int get currentStepp => _currentStep;
   int get currentPaso => _currentPaso;
   bool get misterioMostrado => _misterioMostrado;
+  bool get controllervalue => _controllervalue;
 
   void changeStep(int s) {
     _currentStep = s;
@@ -33,6 +34,11 @@ class NavigationProvider with ChangeNotifier {
 
   void changeIndex(int s) {
     _rIndex = s;
+    notifyListeners();
+  }
+
+  void changeController(bool s) {
+    _controllervalue = s;
     notifyListeners();
   }
 
@@ -57,5 +63,12 @@ class NavigationProvider with ChangeNotifier {
   void marcarComoMostrado() {
     _misterioMostrado = true;
     // No siempre hace falta notifyListeners aquí si solo es para control interno
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _currentPaso = 0;
+    _currentStep = 0;
   }
 }

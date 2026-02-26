@@ -314,10 +314,11 @@ class _NeworacionState extends State<Neworacion> {
                                       controller: _controller,
                                       config: QuillEditorConfig(
                                           placeholder:
-                                              "Aqui puedes escribe tu Oración",
+                                              "  Aqui puedes escribe tu Oración",
                                           maxHeight: 90,
                                           textSelectionThemeData:
                                               TextSelectionThemeData(
+                                            cursorColor: AppColors.primaryColor,
                                             selectionColor:
                                                 const Color.fromARGB(
                                                         246, 171, 214, 243)
