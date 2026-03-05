@@ -5,8 +5,10 @@ class NavigationProvider with ChangeNotifier {
   int _rIndex = 0;
   int _currentStep = 0;
   int _currentPaso = 0;
+  bool _currentVa = false;
   String _titulo = "Oraciones iniciales";
 
+  bool get currentVa => _currentVa;
   bool _misterioMostrado = false; // 👈 El control de "un solo uso"
   bool _controllervalue = false;
   int get currentIndex => _currentIndex;
@@ -19,6 +21,11 @@ class NavigationProvider with ChangeNotifier {
 
   void changeStep(int s) {
     _currentStep = s;
+    notifyListeners();
+  }
+
+  void changeVa(bool s) {
+    _currentVa = s;
     notifyListeners();
   }
 

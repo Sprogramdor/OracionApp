@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mi_app_oraciones/app.dart';
+import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
@@ -275,6 +277,64 @@ class NotificationService {
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         matchDateTimeComponents: DateTimeComponents.time,
       );
+    }
+  }
+
+  static Future<void> solicitarPermisosYProgramarAlInicio(
+      BuildContext c) async {
+    final prefs = PreferencesViewModel();
+    final options = c.read<FuenteProvider>();
+    // 1. Verificamos si es la primera vez o si debe estar activo por defecto
+    // Si no existe la llave, asumimos 'true' porque las quieres por defecto
+    bool primeraVez =
+        prefs.obtenerPreferencia('rosario_notifications_enabled') ?? true;
+    bool primeraVezO =
+        prefs.obtenerPreferencia('oraciones_notifications_enabled') ?? true;
+
+    bool notif = prefs.obtenerPreferencia('notificacionInit') ?? false;
+
+    if (primeraVez || primeraVezO && !notif) {
+      // 2. Pedimos el permiso visualmente
+      final plugin = FlutterLocalNotificationsPlugin();
+      final android = plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+
+      // Esto mostrará el cuadro de diálogo de Android
+
+// Capturamos las respuestas
+      final bool? notifGranted =
+          await android?.requestNotificationsPermission();
+      final bool? exactAlarmsGranted =
+          await android?.requestExactAlarmsPermission();
+
+      prefs.guardarPreferencia("notifGranted", notifGranted);
+      prefs.guardarPreferencia("exactAlarmsGranted", exactAlarmsGranted);
+
+      // 3. Guardamos que ya están activas y programamos
+      if (notifGranted == true && exactAlarmsGranted == true) {
+        print("programe alarmas primera vez");
+        prefs.guardarPreferencia("notificacionInit", true);
+        await NotificationService.programarRosario(prefs);
+        await NotificationService.programarOraciones(prefs, c);
+        await NotificationService.programarUso(prefs);
+        options.notificarRosario(true);
+        options.notificarOracion(true);
+      } else {
+        options.notificarRosario(false);
+        options.notificarOracion(false);
+        print("El usuario rechazó los permisos o no se pudieron obtener.");
+        Fluttertoast.showToast(
+            msg:
+                "Necesitamos que actives las notificaciones para poder enviarte recordatorios",
+            toastLength: Toast.LENGTH_SHORT, // Duración (short o long)
+            gravity: ToastGravity.BOTTOM, // Posición en la pantalla
+            backgroundColor: const Color.fromARGB(
+                184, 95, 95, 95), // ¡Usa el verde de tu logo!
+            textColor: Colors.white,
+            fontSize: 16.0);
+
+        //await openAppSettings();
+      }
     }
   }
 }

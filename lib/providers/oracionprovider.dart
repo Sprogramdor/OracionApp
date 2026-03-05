@@ -251,6 +251,7 @@ class OracionProvider extends ChangeNotifier {
     _flujoActualm.insert(11, obtenerOracionid("s7")!);
     _flujoActualm.insert(12, obtenerOracionid("s8")!);
     _flujoActualm.insert(13, obtenerOracionid("s6")!);
+    _flujoActualm.insert(14, obtenerOracionid("s15")!);
     _indiceActual = 0;
     notifyListeners();
   }
@@ -262,7 +263,8 @@ class OracionProvider extends ChangeNotifier {
     _flujoActualf.insert(3, obtenerOracionid("s14")!);
     _flujoActualf.insert(4, obtenerOracionid("s12")!);
     _flujoActualf.insert(5, obtenerOracionid("oracion_SMA")!);
-    _flujoActualf.insert(6, obtenerOracionid("s13")!);
+    _flujoActualf.insert(6, obtenerOracionid("s16")!);
+    _flujoActualf.insert(7, obtenerOracionid("s13")!);
 
     _indiceActual = 0;
     notifyListeners();

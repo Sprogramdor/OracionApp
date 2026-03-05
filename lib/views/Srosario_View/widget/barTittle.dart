@@ -74,7 +74,6 @@ class _BartittleState extends State<Bartittle> {
         child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: ClipRRect(
-                // 👈 CAMBIO AQUÍ: Usa ClipRRect para recortar el desenfoque
                 borderRadius: BorderRadius.circular(20),
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
@@ -99,7 +98,7 @@ class _BartittleState extends State<Bartittle> {
                               color: Color.fromARGB(23, 15, 15, 15))),
                     ),
                     child: Container(
-                      padding: EdgeInsets.all(10),
+                      padding: EdgeInsets.only(bottom: 5, left: 10, right: 10),
                       height: 45,
                       width: double
                           .infinity, // 👈 Esto obliga a ocupar todo el ancho disponible
@@ -115,6 +114,14 @@ class _BartittleState extends State<Bartittle> {
                           SizedBox(
                             width: 15,
                           ),
+                          /*Padding(
+                            padding: EdgeInsets.only(top: 5, right: 5),
+                            child: Icon(
+                              size: 20,
+                              Icons.more_horiz,
+                              color: colorRead.fontcolort,
+                            ),
+                          ),*/
                           Expanded(
                             child: Text(
                               nvp.titulo,
@@ -130,8 +137,9 @@ class _BartittleState extends State<Bartittle> {
                           ),
 
                           // Botón de opciones
+
                           Padding(
-                            padding: EdgeInsetsGeometry.only(bottom: 25),
+                            padding: EdgeInsets.only(top: 5, right: 5),
                             child: Icon(
                               size: 35,
                               Icons.arrow_drop_up,

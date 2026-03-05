@@ -22,6 +22,7 @@ import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 
 import 'package:mi_app_oraciones/views/Srosario_View/widget/barTittle.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/viewOracionSugerida.dart';
 import 'package:vibration/vibration.dart';
 
 import 'package:mi_app_oraciones/views/Srosario_View/widget/viewReflexion.dart';
@@ -31,6 +32,7 @@ import 'package:provider/provider.dart';
 
 import 'package:segmented_button_slide/segmented_button_slide.dart';
 import 'package:vibration/vibration_presets.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../viewModel/sharedPreference.dart';
 import '../evangelio_View/widget/fontSize.dart';
@@ -51,6 +53,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
   double fontSizeN = 16; //
   double mediaQ = 1.2;
   QuillController controller = QuillController.basic();
+
+  late bool valorprefe;
   late Oracion oracionActual;
   int opcionSeleccionada = 0;
   late TtsProvider ttspeak;
@@ -77,7 +81,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
 
   late List<Map<String, dynamic>> miEstructura;
   late int currentStep;
-
+  bool _showTitleInAppBar = false;
+  bool _isAnimating = false; // El guardián
   Future<void> tryopenTtsSettings(BuildContext context) async {
     if (!Platform.isAndroid) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -167,10 +172,11 @@ class _ReadoracionGState extends State<ReadoracionG> {
     super.initState();
 
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
-    // oracionActual = widget.or!;
+    valorprefe = pref.obtenerPreferencia('recomendacionV') ?? false;
 
-    //controller.document = Document.fromJson(oracionActual.contenido);
     controller.readOnly = true;
+    controller.skipRequestKeyboard = true;
+    controller.ignoreFocusOnTextChange = true;
 
     ttspeak = context.read<TtsProvider>();
     ora = context.read<OracionProvider>();
@@ -278,7 +284,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
   void cargarStep(int step, NavigationProvider nvp) {
     //_indiceActual = nvp.rIndex;
     nvp.changeIndex(0);
-    ora.conflista(nvp.currentStepp);
+    // ora.conflista(nvp.currentStepp);
+    ora.conflista(step);
     nvp.changeStep(step);
 //currentStep
     if (step == 0) {
@@ -293,6 +300,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
     }
     if (step >= 1 && step <= 5) {
       oracionActual = ora.oracionesRosarioM[_indiceActual];
+
       orlist = ora.todoRosario;
       print("Entre en step >=1 <=5 ${orlist.length}");
     }
@@ -302,11 +310,11 @@ class _ReadoracionGState extends State<ReadoracionG> {
 
   @override
   void dispose() {
-    super.dispose();
     ttspeak.stop();
     _indiceActual = 0;
     _scrollController.dispose();
     currentStep = 0;
+    super.dispose();
   }
 
   void _mostrarSelectorDeFuente(BuildContext context) {
@@ -340,12 +348,14 @@ class _ReadoracionGState extends State<ReadoracionG> {
 
     if (nuevoIndice >= 0 && nuevoIndice < orlist.length) {
       setState(() {
+        // valorprefe = pref.obtenerPreferencia('recomendacionV') ?? false;
+        _isAnimating = true;
+        _showTitleInAppBar = false;
         _scrollController.jumpTo(0); // Esto lo manda arriba instantáneamente
         // _indiceActual = nuevoIndice;
         nvp.changeIndex(nuevoIndice);
         _indiceActual = nvp.rIndex;
-        //opcionSeleccionada = 0;
-        //  isLatin = false;
+
         // 1. Cambiamos el contenido del Quill Controller
         //--------Esta linea debe actualizar con el provider de ListaReproduccion ------------------
         oracionActual = orlist[_indiceActual];
@@ -356,20 +366,49 @@ class _ReadoracionGState extends State<ReadoracionG> {
         print("STEP:${currentStep}");
 
         if (oracionActual.uid == "s5" && currentStep == 0) {
-          oracionActual.recomendacion = "Se reza 3 Ave Marías";
+          oracionActual.recomendacion =
+              "Las tres Avemarías iniciales se ofrecen por la fe, la esperanza y la caridad, como una forma de preparar el corazón antes de entrar en los misterios del Rosario.";
+          //
         }
-        if (oracionActual.uid == "s5" && currentStep != 0) {
+        if ((oracionActual.uid == "s5" || oracionActual.uid == "s4") &&
+            currentStep != 0) {
           oracionActual.recomendacion = "";
+          print("entre 2 limpíar");
           _visib = false;
         }
+
+        if (oracionActual.uid == "s15" && currentStep > 2) {
+          oracionActual.recomendacion = "";
+          print("entre 3 limpíar");
+          _visib = false;
+        }
+        //borra para los demas uwu -------
+        // Liberamos el bloqueo justo después de que termine la animación
+        Future.delayed(const Duration(milliseconds: 700), () {
+          if (mounted) {
+            setState(() {
+              _isAnimating = false;
+            });
+          }
+        });
       });
+      print(
+          "${oracionActual.titulo}+ ${oracionActual.recomendacion.isNotEmpty}");
+      if (oracionActual.recomendacion.isNotEmpty && !valorprefe) {
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true, // Requerido para DraggableScrollableSheet
+          backgroundColor:
+              Colors.transparent, // Para ver los bordes redondeados
+          builder: (context) => OracionSugeridaView(
+            bandera: true,
+            ors: oracionActual,
+          ),
+        );
+      }
     } else if (nuevoIndice >= orlist.length) {
       nvp.changeIndex(0);
       _indiceActual = nvp.rIndex;
-      //opcionSeleccionada = 0;
-      //  isLatin = false;
-      // Si ya no hay más oraciones, saltas de pantalla
-      // Navigator.pushNamed(context, '/misterios');
     }
 
     setState(() {
@@ -377,12 +416,16 @@ class _ReadoracionGState extends State<ReadoracionG> {
         controller.document = Document.fromJson(oracionActual.contenidolatin);
         _opacidadIdioma = 1.0;
         controller.readOnly = true;
+        controller.skipRequestKeyboard = true;
+        controller.ignoreFocusOnTextChange = true;
         ttspeak.stop();
         isLatin = true;
       } else {
         controller.document = Document.fromJson(oracionActual.contenido);
         _opacidadIdioma = 1.0;
         controller.readOnly = true;
+        controller.skipRequestKeyboard = true;
+        controller.ignoreFocusOnTextChange = true;
         isLatin = false;
       }
     });
@@ -641,20 +684,28 @@ class _ReadoracionGState extends State<ReadoracionG> {
     _indiceActual = nvp.rIndex;
     currentStep = nvp.currentStepp;
     oracionActual = orlist[_indiceActual];
+    valorprefe = nvp.currentVa;
 
     if (nvp.controllervalue) {
       controller.document = Document.fromJson(oracionActual.contenido);
       controller.readOnly = true;
+      controller.skipRequestKeyboard = true;
+      controller.ignoreFocusOnTextChange = true;
+
       ttspeak.stop();
       // isLatin = false;
       if (opcionSeleccionada == 1) {
         controller.document = Document.fromJson(oracionActual.contenidolatin);
         controller.readOnly = true;
+        controller.skipRequestKeyboard = true;
+        controller.ignoreFocusOnTextChange = true;
         ttspeak.stop();
         isLatin = true;
       } else {
         controller.document = Document.fromJson(oracionActual.contenido);
         controller.readOnly = true;
+        controller.skipRequestKeyboard = true;
+        controller.ignoreFocusOnTextChange = true;
         isLatin = false;
       }
     }
@@ -674,6 +725,26 @@ class _ReadoracionGState extends State<ReadoracionG> {
         },
         child: Scaffold(
             appBar: AppBar(
+              elevation: _showTitleInAppBar ? 4.0 : 0.0,
+              shadowColor: Colors.black.withOpacity(0.5),
+              title: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                // Si no es visible, lo bajamos un poco (y con opacidad 0)
+                transform: Matrix4.translationValues(
+                    0, _showTitleInAppBar ? 0 : 10, 0),
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 200),
+                  opacity: _showTitleInAppBar ? 1.0 : 0.0,
+                  child: Text(
+                    style: TextStyle(
+                        color: colorRead.fontcolort,
+                        fontWeight: FontWeight.bold),
+                    oracionActual.titulo,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
               surfaceTintColor: colorRead.colorselect,
               backgroundColor: colorRead.colorselect,
               leading: IconButton(
@@ -708,12 +779,16 @@ class _ReadoracionGState extends State<ReadoracionG> {
                             controller.document =
                                 Document.fromJson(oracionActual.contenidolatin);
                             controller.readOnly = true;
+                            controller.skipRequestKeyboard = true;
+                            controller.ignoreFocusOnTextChange = true;
                             ttspeak.stop();
                             isLatin = true;
                           } else {
                             controller.document =
                                 Document.fromJson(oracionActual.contenido);
                             controller.readOnly = true;
+                            controller.skipRequestKeyboard = true;
+                            controller.ignoreFocusOnTextChange = true;
                             isLatin = false;
                           }
                         });
@@ -901,15 +976,20 @@ class _ReadoracionGState extends State<ReadoracionG> {
                           if (_indiceActual == orlist.length - 1)
                             ElevatedButton(
                               onPressed: () async {
-                                _cambiarPagina(_indiceActual + 1, nvp);
                                 if (await Vibration.hasVibrator()) {
                                   Vibration.vibrate(
                                       duration: 30, amplitude: 128);
                                 }
                                 print(
                                     "impro currentpaso +1: ${nvp.currentPaso + 1}");
+                                print("imprime provider : ${nvp.currentStepp}");
                                 // Una vez cerrado, navegamos
-                                if ((nvp.currentPaso + 1) <= 5) {
+                                print(_indiceActual);
+                                print(" total lista -- ${orlist.length}");
+
+                                if ((nvp.currentPaso + 1) <= 6) {
+                                  _cambiarPagina(_indiceActual + 1, nvp);
+                                  print("entre en el if 111");
                                   int st = currentStep == 0
                                       ? 1
                                       : nvp.currentPaso + 1;
@@ -917,39 +997,30 @@ class _ReadoracionGState extends State<ReadoracionG> {
 
                                   moreStep(nvp.currentStepp, nvp);
 
-                                  print(
-                                      "imprime provider : ${nvp.currentStepp}");
-
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled:
-                                        true, // Requerido para DraggableScrollableSheet
-                                    backgroundColor: Colors
-                                        .transparent, // Para ver los bordes redondeados
-                                    builder: (context) => ReflexionSheet(
-                                      miEstructura: miEstructura,
-                                      step: nvp.currentStepp == 0
-                                          ? 1
-                                          : nvp.currentPaso,
-                                    ),
-                                  );
+                                  /// Aki deberia estar el if
+                                  if ((nvp.currentPaso + 1) <= 6) {
+                                    setState(() {
+                                      _scrollController.jumpTo(0);
+                                    });
+                                    showModalBottomSheet(
+                                      context: context,
+                                      isScrollControlled:
+                                          true, // Requerido para DraggableScrollableSheet
+                                      backgroundColor: Colors
+                                          .transparent, // Para ver los bordes redondeados
+                                      builder: (context) => ReflexionSheet(
+                                        miEstructura: miEstructura,
+                                        step: nvp.currentStepp == 0
+                                            ? 1
+                                            : nvp.currentPaso,
+                                      ),
+                                    );
+                                  }
                                 }
-                                if (nvp.currentStepp == 6) {
+                                if ((nvp.currentPaso + 1) > 6 &&
+                                    _indiceActual == orlist.length - 1) {
+                                  print("mensaje de salir");
                                   mostrarDialogoFinal(context);
-                                }
-                                if (nvp.currentStepp == 5) {
-                                  ora.conflista(6);
-
-                                  print(
-                                      "imprime currenStep actualziado segun : ${nvp.currentStepp}");
-                                  print(
-                                      "imprime currentpaso actualziado segun : ${nvp.currentPaso}");
-                                  nvp.changeStep(nvp.currentStepp + 1);
-                                  //    nvp.changePaso(nvp.currentPaso + 1);
-                                  moreStep(nvp.currentPaso + 1, nvp);
-
-                                  cargarStep(nvp.currentStepp, nvp);
-                                  print("cambiando desde la 5");
                                 }
                               },
                               child: Text(nvp.currentStepp == 6
@@ -1037,113 +1108,51 @@ class _ReadoracionGState extends State<ReadoracionG> {
                             },
                             // 2. Tu código tal cual, solo agregamos la KEY al MediaQuery
                             child: MediaQuery(
-                              key: ValueKey<int>(_indiceActual),
-                              data: MediaQuery.of(context).copyWith(
-                                  textScaler: TextScaler.linear(fuente.mediaQ)),
-                              child: Container(
+                                key: ValueKey<int>(_indiceActual),
+                                data: MediaQuery.of(context).copyWith(
+                                    textScaler:
+                                        TextScaler.linear(fuente.mediaQ)),
+                                child: Container(
                                   height: fuente
                                       .sizeboxR, // Ajusta este valor según el alto de tus 2 líneas
-                                  child: Text(
-                                    textAlign: TextAlign.center,
-                                    maxLines: 2, // Limitas a 2
-                                    np.currentStepp == 0
-                                        ? oracionActual.titulo +
-                                            "\n" +
-                                            oracionActual.recomendacion
-                                        : oracionActual.titulo,
-                                    style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                        color: colorRead.fontcolort),
-                                  )),
-                            )),
-                        //  const SizedBox(height: 15),
-                        /* Visibility(
-                            visible: oracionActual.recomendacion.isNotEmpty,
-                            child:*/
-                        /*  AnimatedSwitcher(
-                            duration: const Duration(
-                                milliseconds: 700), // Duración de la entrada
-                            transitionBuilder:
-                                (Widget child, Animation<double> animation) {
-                              // Comprobamos si el widget que se está procesando es el NUEVO
-                              // (el que coincide con el índice actual)
-                              final esNuevo =
-                                  (child.key == ValueKey<int>(_indiceActual));
+                                  child: VisibilityDetector(
+                                      key: const Key('titulo-oracion-key'),
+                                      onVisibilityChanged: (visibilityInfo) {
+                                        // ¡Aquí está el truco! Si estamos animando, no hacemos nada.
+                                        if (_isAnimating) return;
+                                        // visibleFraction == 0 significa que el widget ya no se ve nada
+                                        bool isVisible =
+                                            visibilityInfo.visibleFraction > 0;
 
-                              if (esNuevo && pag) {
-                                //  print("es nuevo segun > ${pag}");
-                                // Animación de entrada: Deslizamiento desde la derecha + Opacidad
-                                return SlideTransition(
-                                  position: Tween<Offset>(
-                                    begin: const Offset(-0.8,
-                                        0.0), // Viene totalmente desde afuera (derecha)
-                                    end: const Offset(0.0,
-                                        0.0), // Asegúrate de que sea 0.0 explícito,
-                                  ).animate(CurvedAnimation(
-                                    parent: animation,
-                                    curve: Curves
-                                        .easeOutCubic, // Empieza rápido y frena suave
-                                  )),
-                                  child: FadeTransition(
-                                    opacity: animation,
-                                    child: child,
-                                  ),
-                                );
-                              }
-                              if (esNuevo && !pag) {
-                                //  print("No es nuevo segun > ${pag}");
-                                // Para lo que sale: No hacemos nada, que se quede estático o desaparezca de golpe
-                                // Usamos una transición de opacidad constante en 0 para que no estorbe
-                                return SlideTransition(
-                                  position: Tween<Offset>(
-                                    begin: const Offset(0.8,
-                                        0.0), // Viene totalmente desde afuera (derecha)
-                                    end: const Offset(0.0,
-                                        0.0), // Asegúrate de que sea 0.0 explícito,
-                                  ).animate(CurvedAnimation(
-                                    parent: animation,
-                                    curve: Curves
-                                        .easeOutCubic, // Empieza rápido y frena suave
-                                  )),
-                                  child: FadeTransition(
-                                    opacity: animation,
-                                    child: child,
-                                  ),
-                                );
-                              } else {
-                                // Para lo que sale: No hacemos nada, que se quede estático o desaparezca de golpe
-                                // Usamos una transición de opacidad constante en 0 para que no estorbe
-                                return FadeTransition(
-                                  opacity: ConstantTween<double>(0.0)
-                                      .animate(animation),
-                                  child: child,
-                                );
-                              }
-                            },
-                            // 2. Tu código tal cual, solo agregamos la KEY al MediaQuery
-                            child: MediaQuery(
-                              key: ValueKey<int>(_indiceActual),
-                              data: MediaQuery.of(context).copyWith(
-                                  textScaler: TextScaler.linear(fuente.mediaQ)),
-                              child: Padding(
-                                  padding: EdgeInsetsGeometry.only(
-                                      left: 8, right: 8),
-                                  child: Visibility(
-                                      //color: Colors.amber,
-                                      visible: _visib,
+                                        if (!isVisible && !_showTitleInAppBar) {
+                                          if (mounted) {
+                                            setState(() =>
+                                                _showTitleInAppBar = true);
+                                          }
+                                        } else if (isVisible &&
+                                            _showTitleInAppBar) {
+                                          if (mounted) {
+                                            setState(() =>
+                                                _showTitleInAppBar = false);
+                                          }
+                                        }
+                                      },
                                       child: Text(
                                         textAlign: TextAlign.center,
-                                        oracionActual.recomendacion,
+                                        maxLines: 2, // Limitas a 2
+                                        np.currentStepp == 0 &&
+                                                oracionActual.uid == "s5"
+                                            ? oracionActual.titulo +
+                                                "\n" +
+                                                "Se reza 3 Ave Marías"
+                                            : oracionActual.titulo,
                                         style: TextStyle(
-                                            fontStyle: FontStyle.italic,
-                                            fontSize: 11,
-                                            color: oracionActual
-                                                    .recomendacion.isEmpty
-                                                ? colorRead.colorselect
-                                                : colorRead.fontcolort),
-                                      ))),
-                            )),*/
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color: colorRead.fontcolort),
+                                      )),
+                                ))),
+
                         const SizedBox(height: 10),
                         // 1. SWITCHER EXTERIOR (Para Navegación: Adelante/Atrás)
                         AnimatedSwitcher(
@@ -1231,6 +1240,11 @@ class _ReadoracionGState extends State<ReadoracionG> {
                               child: QuillEditor.basic(
                                 controller: controller,
                                 config: QuillEditorConfig(
+                                  enableSelectionToolbar: false,
+                                  showCursor: false,
+                                  disableClipboard: true,
+                                  autoFocus: false,
+
                                   scrollable: false,
                                   enableInteractiveSelection: false,
                                   padding: EdgeInsets.all(8),
@@ -1353,6 +1367,63 @@ class _ReadoracionGState extends State<ReadoracionG> {
                     ),
                   ),
                 ),
+                if (oracionActual.recomendacion.isNotEmpty)
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                          right: 230,
+                          left: 10,
+                          bottom:
+                              10), // Ajusta este valor para que quede justo ARRIBA del bottomNavigationBar
+                      child: ClipRRect(
+                        // 👈 CAMBIO AQUÍ: Usa ClipRRect para recortar el desenfoque
+                        borderRadius: BorderRadius.circular(25),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                          child: Container(
+                            decoration: BoxDecoration(
+                                boxShadow: [
+                                  BoxShadow(
+                                    blurStyle: BlurStyle.normal,
+                                    color: Colors.black
+                                        .withOpacity(0.06), // Sombra muy suave
+                                    blurRadius: 20, // Qué tan difuminada es
+                                    offset: const Offset(0,
+                                        -5), // EL TRUCO: -5 hace que la sombra suba
+                                  )
+                                ],
+                                color: const Color.fromARGB(255, 231, 228, 228)
+                                    .withOpacity(0.3),
+                                borderRadius: BorderRadius.circular(25),
+                                border: const Border(
+                                  top: BorderSide(
+                                      color: Color.fromARGB(27, 15, 15, 15)),
+                                )),
+                            child: IconButton(
+                                tooltip: 'Recomendación',
+                                onPressed: () {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled:
+                                        true, // Requerido para DraggableScrollableSheet
+                                    backgroundColor: Colors
+                                        .transparent, // Para ver los bordes redondeados
+                                    builder: (context) => OracionSugeridaView(
+                                      bandera: false,
+                                      ors: oracionActual,
+                                    ),
+                                  );
+                                },
+                                icon: Icon(
+                                  CupertinoIcons.exclamationmark_bubble,
+                                  color: colorRead.fontcolort,
+                                )),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             )));
   }

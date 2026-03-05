@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/app.dart';
+import 'package:mi_app_oraciones/models/frases.dart';
 import 'package:mi_app_oraciones/providers/articulosprovider.dart';
+import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+import 'package:mi_app_oraciones/providers/frasesprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/services/notification_service.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardExplorar_skeleton.dart';
+import 'package:mi_app_oraciones/views/home_View/widget/cardfrases.dart';
 import 'package:provider/provider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardCalendar.dart';
@@ -16,6 +21,7 @@ import 'package:mi_app_oraciones/views/home_View/widget/cardExplorar.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardOsugerida.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardRosarioNow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -29,7 +35,7 @@ String obtenerSaludo() {
 
   if (hora >= 6 && hora < 12) {
     return "¡Buenos días!  ☀️";
-  } else if (hora >= 12 && hora < 20) {
+  } else if (hora >= 12 && hora < 19) {
     return "¡Buenas tardes!  🌤️";
   } else {
     // Entre las 8 PM y las 5:59 AM
@@ -60,7 +66,7 @@ class _HomeState extends State<Home> {
 
 // Esto se ejecuta justo después de que se muestra la pantalla
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await solicitarPermisosYProgramarAlInicio(context);
+      await NotificationService.solicitarPermisosYProgramarAlInicio(context);
       _revisarSiVengoDeNotificacion();
     });
   }
@@ -108,44 +114,13 @@ class _HomeState extends State<Home> {
     }
   }
 
-  Future<void> solicitarPermisosYProgramarAlInicio(BuildContext c) async {
-    final prefs = PreferencesViewModel();
-
-    // 1. Verificamos si es la primera vez o si debe estar activo por defecto
-    // Si no existe la llave, asumimos 'true' porque las quieres por defecto
-    bool primeraVez =
-        prefs.obtenerPreferencia('rosario_notifications_enabled') ?? true;
-    bool primeraVezO =
-        prefs.obtenerPreferencia('oraciones_notifications_enabled') ?? true;
-
-    bool notif = prefs.obtenerPreferencia('notificacionInit') ?? false;
-
-    if (primeraVez || primeraVezO) {
-      // 2. Pedimos el permiso visualmente
-      final plugin = FlutterLocalNotificationsPlugin();
-      final android = plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
-
-      // Esto mostrará el cuadro de diálogo de Android
-      await android?.requestNotificationsPermission();
-      await android?.requestExactAlarmsPermission();
-
-      // 3. Guardamos que ya están activas y programamos
-      if (!notif) {
-        print("programe alarmas primera vez");
-        prefs.guardarPreferencia("notificacionInit", true);
-        await NotificationService.programarRosario(prefs);
-        await NotificationService.programarOraciones(prefs, c);
-        await NotificationService.programarUso(prefs);
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final saludo = obtenerSaludo();
     final provider = Provider.of<OracionProvider>(context);
     final oracion = provider.obtenerOracionid("s11");
+    final provider2 = Provider.of<Frasesprovider>(context);
+
     bool check = provider.oracionSugerida != null;
 
     print("or inicio : ${oracion?.titulo}");
@@ -156,7 +131,7 @@ class _HomeState extends State<Home> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              SizedBox(
+              const SizedBox(
                 height: 25,
               ),
               Text(
@@ -180,6 +155,13 @@ class _HomeState extends State<Home> {
                 if (oracion != null)
                   Cardosugerida(
                     or: oracion,
+                  ),
+                SizedBox(
+                  height: 20,
+                ),
+                if (provider2.cargado)
+                  Cardfrases(
+                    or: provider2.frasess[0],
                   ),
                 SizedBox(
                   height: 45,

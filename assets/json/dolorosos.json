@@ -2,14 +2,14 @@
   "nombre": "Misterios Dolorosos",
   "dias": "Martes y viernes",
   "concepto": "Nos invitan a meditar sobre la entrega extrema de amor de Cristo en su Pasión.",
-  "imagen_fondo": "assets/dolor.jpg",
+  "imagen_fondo": "assets/dolorosos/d5.png",
   "misterios": [
     {
       "id": 1,
       "nombre": "La Agonía en el Huerto",
       "descripcion": "Jesús ora en Getsemaní antes de iniciar su pasión.",
       "reflexion": "Jesús enfrenta la angustia y el miedo, pero se abandona plenamente a la voluntad del Padre. Su oración nos enseña a confiar en Dios incluso en los momentos de mayor sufrimiento. En la prueba, la fe se fortalece cuando se ora con humildad.",
-      "imagen": "assets/misterios/d1.png",
+      "imagen": "assets/dolorosos/d1.png",
       "orden": "Primer Misterio Doloroso"
     },
     {
@@ -17,7 +17,7 @@
       "nombre": "La Flagelación",
       "descripcion": "Jesús es atado a la columna y azotado cruelmente.",
       "reflexion": "Jesús acepta el dolor físico sin responder con odio ni violencia. Su silencio es expresión de amor y entrega total por la humanidad. Nos invita a soportar las injusticias con paciencia y espíritu de perdón.",
-      "imagen": "assets/misterios/d2.png",
+      "imagen": "assets/dolorosos/d2.png",
       "orden": "Segundo Misterio Doloroso"
     },
     {
@@ -25,7 +25,7 @@
       "nombre": "La Coronación de Espinas",
       "descripcion": "Los soldados se burlan de Jesús poniéndole una corona de espinas.",
       "reflexion": "Jesús es humillado y ridiculizado, cargando el desprecio del mundo. En su sufrimiento, nos muestra que la verdadera dignidad nace del amor y la fidelidad a Dios. Este misterio nos llama a resistir la soberbia y la burla con mansedumbre.",
-      "imagen": "assets/misterios/d3.png",
+      "imagen": "assets/dolorosos/d3.png",
       "orden": "Tercer Misterio Doloroso"
     },
     {
@@ -33,7 +33,7 @@
       "nombre": "Jesús con la Cruz a cuestas",
       "descripcion": "Jesús carga con el madero camino al monte Calvario.",
           "reflexion": "Jesús camina hacia el Calvario cargando el peso de nuestros pecados. Su perseverancia nos enseña a no huir del sacrificio diario. Al unir nuestras cruces a la suya, encontramos sentido al dolor." ,
-      "imagen": "assets/misterios/d4.png",
+      "imagen": "assets/dolorosos/d4.png",
       "orden": "Cuarto Misterio Doloroso"
     },
     {
@@ -42,7 +42,7 @@
       "descripcion": "Jesús muere en la Cruz para darnos la vida eterna.",
       "reflexion": "En la cruz, Jesús entrega su vida por amor a toda la humanidad. Su muerte es fuente de salvación y esperanza. Este misterio nos invita a amar hasta el extremo y a confiar plenamente en la promesa de la vida eterna."
 ,
-      "imagen": "assets/misterios/d5.png",
+      "imagen": "assets/dolorosos/d5.png",
       "orden": "Quinto Misterio Doloroso"
     }
   ]

@@ -18,6 +18,7 @@ import 'package:mi_app_oraciones/utils/colors.dart';
 
 import 'package:mi_app_oraciones/views/Oraciones_View/newOracion.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/widget/dialogdelete.dart';
+import 'package:mi_app_oraciones/views/Srosario_View/widget/viewOracionSugerida.dart';
 import 'package:mi_app_oraciones/widgets/lecturamode.dart';
 import 'package:open_settings_plus/core/open_settings_plus.dart';
 import 'package:provider/provider.dart';
@@ -153,6 +154,9 @@ class _ReadoracionState extends State<Readoracion> {
 
     controller.document = Document.fromJson(oracionActual.contenido);
     controller.readOnly = true;
+    controller.readOnly = true;
+    controller.skipRequestKeyboard = true;
+    controller.ignoreFocusOnTextChange = true;
 
     print('Codigo uid${widget.or!.uid}');
     ttspeak = context.read<TtsProvider>();
@@ -290,326 +294,395 @@ class _ReadoracionState extends State<Readoracion> {
           );
         },
         child: Scaffold(
-          // resizeToAvoidBottomInset: true,
-          // extendBody: false, // Asegúrate de que esto sea FALSE
-          backgroundColor: colorRead.colorselect,
-          appBar: AppBar(
-            elevation: _showTitleInAppBar ? 4.0 : 0.0,
-            shadowColor: Colors.black.withOpacity(0.5),
-            title: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              // Si no es visible, lo bajamos un poco (y con opacidad 0)
-              transform:
-                  Matrix4.translationValues(0, _showTitleInAppBar ? 0 : 10, 0),
-              child: AnimatedOpacity(
+            // resizeToAvoidBottomInset: true,
+            // extendBody: false, // Asegúrate de que esto sea FALSE
+            backgroundColor: colorRead.colorselect,
+            appBar: AppBar(
+              elevation: _showTitleInAppBar ? 4.0 : 0.0,
+              shadowColor: Colors.black.withOpacity(0.5),
+              title: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                opacity: _showTitleInAppBar ? 1.0 : 0.0,
-                child: Text(
-                  style: TextStyle(
-                      color: colorRead.fontcolort, fontWeight: FontWeight.bold),
-                  oracionActual.titulo,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                // Si no es visible, lo bajamos un poco (y con opacidad 0)
+                transform: Matrix4.translationValues(
+                    0, _showTitleInAppBar ? 0 : 10, 0),
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 200),
+                  opacity: _showTitleInAppBar ? 1.0 : 0.0,
+                  child: Text(
+                    style: TextStyle(
+                        color: colorRead.fontcolort,
+                        fontWeight: FontWeight.bold),
+                    oracionActual.titulo,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ),
+              surfaceTintColor: colorRead.colorselect,
+              backgroundColor: colorRead.colorselect,
+              leading: IconButton(
+                icon:
+                    Icon(Icons.arrow_back_ios_new, color: colorRead.fontcolort),
+                tooltip: 'Salir',
+                onPressed: () {
+                  setState(() {});
+                  Future.delayed(const Duration(milliseconds: 50), () {
+                    Navigator.pop(context);
+                  });
+                },
+              ),
+              actions: [],
             ),
-            surfaceTintColor: colorRead.colorselect,
-            backgroundColor: colorRead.colorselect,
-            leading: IconButton(
-              icon: Icon(Icons.arrow_back_ios_new, color: colorRead.fontcolort),
-              tooltip: 'Salir',
-              onPressed: () {
-                setState(() {});
-                Future.delayed(const Duration(milliseconds: 50), () {
-                  Navigator.pop(context);
-                });
-              },
-            ),
-            actions: [],
-          ),
-          bottomNavigationBar: ClipRect(
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      blurStyle: BlurStyle.normal,
-                      color: Colors.black.withOpacity(0.05), // Sombra muy suave
-                      blurRadius: 10, // Qué tan difuminada es
-                      offset: const Offset(
-                          0, -5), // EL TRUCO: -5 hace que la sombra suba
-                    )
-                  ],
-                  color:
-                      const Color.fromARGB(60, 255, 255, 255).withOpacity(0.2),
-                  border: const Border(
-                      top: BorderSide(color: Color.fromARGB(23, 15, 15, 15))),
-                ),
-                child: Row(
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                            tooltip: 'Tamaño de letra',
-                            onPressed: () {
-                              _mostrarSelectorDeFuente(context);
-                            },
-                            icon: Icon(
-                              CupertinoIcons.textformat_size,
-                              color: colorRead.fontcolort,
-                            )),
-                        IconButton(
-                            tooltip: 'Color de página',
-                            onPressed: () {
-                              _mostrarSelectorColor(context);
-                              // _mostrarSelectorDeFuente(context);
-                              // openGoogleTtsSettings();
-                              //   openTtsSettings22(context);
-//settings.locale();
-                              // settings.inputMethod();
-                            },
-                            icon: Icon(
-                              CupertinoIcons.brightness,
-                              color: colorRead.fontcolort,
-                            )),
-                      ],
-                    ),
-                    // ÍCONO IZQUIERDA
-                    // Icon(Icons.edit, size: 28), CupertinoIcons.create
-
-                    // ESPACIO FLEXIBLE
-
-                    // ÍCONOS DERECHA  CupertinoIcons.circle_lefthalf_fill
-
-                    if (!isLatin)
-                      Consumer<TtsProvider>(
-                        builder: (_, tts, __) {
-                          return IconButton(
-                            tooltip: 'Leer oración',
-                            onPressed: () async {
-                              if (!tts.hasSpanish) {
-                                final ok =
-                                    await tts.promptInstallIfNeeded(context);
-                                if (!ok) return;
-                              }
-
-                              if (!tts.reproduce) {
-                                tts.speak(
-                                    "${oracionActual.titulo}\n\n${controller.document.toPlainText()}");
-                              } else {
-                                tts.stop();
-                              }
-                            },
-                            icon: !tts.reproduce
-                                ? Icon(CupertinoIcons.speaker_1,
-                                    color: colorRead.fontcolort, size: 28)
-                                : Icon(CupertinoIcons.stop_circle,
-                                    color: colorRead.fontcolort, size: 28),
-                          );
-                        },
+            bottomNavigationBar: ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        blurStyle: BlurStyle.normal,
+                        color:
+                            Colors.black.withOpacity(0.05), // Sombra muy suave
+                        blurRadius: 10, // Qué tan difuminada es
+                        offset: const Offset(
+                            0, -5), // EL TRUCO: -5 hace que la sombra suba
+                      )
+                    ],
+                    color: const Color.fromARGB(60, 255, 255, 255)
+                        .withOpacity(0.2),
+                    border: const Border(
+                        top: BorderSide(color: Color.fromARGB(23, 15, 15, 15))),
+                  ),
+                  child: Row(
+                    children: [
+                      Row(
+                        children: [
+                          IconButton(
+                              tooltip: 'Tamaño de letra',
+                              onPressed: () {
+                                _mostrarSelectorDeFuente(context);
+                              },
+                              icon: Icon(
+                                CupertinoIcons.textformat_size,
+                                color: colorRead.fontcolort,
+                              )),
+                          IconButton(
+                              tooltip: 'Color de página',
+                              onPressed: () {
+                                _mostrarSelectorColor(context);
+                              },
+                              icon: Icon(
+                                CupertinoIcons.brightness,
+                                color: colorRead.fontcolort,
+                              )),
+                        ],
                       ),
-                    const Spacer(),
-                    const SizedBox(width: 20),
+                      // ÍCONO IZQUIERDA
+                      // Icon(Icons.edit, size: 28), CupertinoIcons.create
 
-                    Row(
-                      children: [
-                        if (!(oracionActual.load))
-                          PopupMenuButton<String>(
-                            color: Colors.white,
-                            iconColor: colorRead.fontcolort,
-                            onSelected: (value) async {
-                              if (value == '1') {
-                                ttspeak.stop();
-                                final oracionedit = await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => Neworacion(
-                                      or: oracionActual,
-                                      edit: true,
-                                    ),
-                                  ),
-                                );
+                      // ESPACIO FLEXIBLE
 
-                                if (oracionedit != null) {
-                                  setState(() {
-                                    oracionActual = oracionedit;
-                                  });
-                                  controller.document = Document.fromJson(
-                                      oracionActual.contenido);
+                      // ÍCONOS DERECHA  CupertinoIcons.circle_lefthalf_fill
+
+                      if (!isLatin)
+                        Consumer<TtsProvider>(
+                          builder: (_, tts, __) {
+                            return IconButton(
+                              tooltip: 'Leer oración',
+                              onPressed: () async {
+                                if (!tts.hasSpanish) {
+                                  final ok =
+                                      await tts.promptInstallIfNeeded(context);
+                                  if (!ok) return;
                                 }
-                              } else if (value == '2') {
-                                ttspeak.stop();
-                                // Acción para opción 2 --------------------------
-                                eliminar();
-                              }
-                            },
-                            itemBuilder: (BuildContext context) =>
-                                <PopupMenuEntry<String>>[
-                              const PopupMenuItem<String>(
-                                value: '1',
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.edit,
-                                      color: Color.fromARGB(255, 0, 0, 0),
-                                    ),
-                                    SizedBox(
-                                      width: 4,
-                                    ),
-                                    Text('Editar'),
-                                  ],
-                                ),
-                              ),
-                              const PopupMenuItem<String>(
-                                value: '2',
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.delete,
-                                      color: Color.fromARGB(255, 0, 0, 0),
-                                    ),
-                                    SizedBox(
-                                      width: 4,
-                                    ),
-                                    Text('Eliminar'),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          )
-                        else
-                          const SizedBox(
-                            width: 25,
-                          ),
-                        if (oracionActual.contenidolatin.isNotEmpty)
-                          SizedBox(
-                            height: 50,
-                            width: 140, // ⬅️ ajusta el ancho aquí
-                            child: SegmentedButtonSlide(
-                              selectedEntry: opcionSeleccionada,
-                              onChange: (selected) async {
-                                if (await Vibration.hasVibrator()) {
-                                  Vibration.vibrate(
-                                      duration: 20, amplitude: 128);
+
+                                if (!tts.reproduce) {
+                                  tts.speak(
+                                      "${oracionActual.titulo}\n\n${controller.document.toPlainText()}");
+                                } else {
+                                  tts.stop();
                                 }
-                                setState(() {
-                                  opcionSeleccionada = selected;
-                                  if (selected == 1) {
-                                    controller.document = Document.fromJson(
-                                        oracionActual.contenidolatin);
-                                    controller.readOnly = true;
-                                    ttspeak.stop();
-                                    isLatin = true;
-                                  } else {
+                              },
+                              icon: !tts.reproduce
+                                  ? Icon(CupertinoIcons.speaker_1,
+                                      color: colorRead.fontcolort, size: 28)
+                                  : Icon(CupertinoIcons.stop_circle,
+                                      color: colorRead.fontcolort, size: 28),
+                            );
+                          },
+                        ),
+                      const Spacer(),
+
+                      const SizedBox(width: 20),
+
+                      Row(
+                        children: [
+                          if (!(oracionActual.load))
+                            PopupMenuButton<String>(
+                              color: Colors.white,
+                              iconColor: colorRead.fontcolort,
+                              onSelected: (value) async {
+                                if (value == '1') {
+                                  ttspeak.stop();
+                                  final oracionedit = await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => Neworacion(
+                                        or: oracionActual,
+                                        edit: true,
+                                      ),
+                                    ),
+                                  );
+
+                                  if (oracionedit != null) {
+                                    setState(() {
+                                      oracionActual = oracionedit;
+                                    });
                                     controller.document = Document.fromJson(
                                         oracionActual.contenido);
-                                    controller.readOnly = true;
-                                    isLatin = false;
                                   }
-                                });
+                                } else if (value == '2') {
+                                  ttspeak.stop();
+                                  // Acción para opción 2 --------------------------
+                                  eliminar();
+                                }
                               },
-                              entries: const [
-                                SegmentedButtonSlideEntry(label: "Español"),
-                                SegmentedButtonSlideEntry(label: "Latín"),
+                              itemBuilder: (BuildContext context) =>
+                                  <PopupMenuEntry<String>>[
+                                const PopupMenuItem<String>(
+                                  value: '1',
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.edit,
+                                        color: Color.fromARGB(255, 0, 0, 0),
+                                      ),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text('Editar'),
+                                    ],
+                                  ),
+                                ),
+                                const PopupMenuItem<String>(
+                                  value: '2',
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.delete,
+                                        color: Color.fromARGB(255, 0, 0, 0),
+                                      ),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text('Eliminar'),
+                                    ],
+                                  ),
+                                ),
                               ],
-                              colors: const SegmentedButtonSlideColors(
-                                barColor: Color.fromARGB(86, 94, 92, 92),
-                                backgroundSelectedColor: AppColors.active,
-                              ),
-                              margin: const EdgeInsets.only(
-                                  right: 16, top: 10, bottom: 11),
-                              height: 20,
-                              padding: const EdgeInsets.all(5),
-                              borderRadius: BorderRadius.circular(4),
-                              selectedTextStyle: const TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: Colors.black,
-                              ),
-                              unselectedTextStyle: TextStyle(
-                                fontWeight: FontWeight.w400,
-                                color: colorRead.fontSize != 3
-                                    ? colorRead.fontcolort
-                                    : const Color.fromARGB(255, 158, 153, 153),
+                            )
+                          else
+                            const SizedBox(
+                              width: 25,
+                            ),
+                          if (oracionActual.contenidolatin.isNotEmpty)
+                            SizedBox(
+                              height: 50,
+                              width: 140, // ⬅️ ajusta el ancho aquí
+                              child: SegmentedButtonSlide(
+                                selectedEntry: opcionSeleccionada,
+                                onChange: (selected) async {
+                                  if (await Vibration.hasVibrator()) {
+                                    Vibration.vibrate(
+                                        duration: 20, amplitude: 128);
+                                  }
+                                  setState(() {
+                                    opcionSeleccionada = selected;
+                                    if (selected == 1) {
+                                      controller.document = Document.fromJson(
+                                          oracionActual.contenidolatin);
+                                      controller.readOnly = true;
+                                      ttspeak.stop();
+                                      isLatin = true;
+                                    } else {
+                                      controller.document = Document.fromJson(
+                                          oracionActual.contenido);
+                                      controller.readOnly = true;
+                                      isLatin = false;
+                                    }
+                                  });
+                                },
+                                entries: const [
+                                  SegmentedButtonSlideEntry(label: "Español"),
+                                  SegmentedButtonSlideEntry(label: "Latín"),
+                                ],
+                                colors: const SegmentedButtonSlideColors(
+                                  barColor: Color.fromARGB(86, 94, 92, 92),
+                                  backgroundSelectedColor: AppColors.active,
+                                ),
+                                margin: const EdgeInsets.only(
+                                    right: 16, top: 10, bottom: 11),
+                                height: 20,
+                                padding: const EdgeInsets.all(5),
+                                borderRadius: BorderRadius.circular(4),
+                                selectedTextStyle: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                                unselectedTextStyle: TextStyle(
+                                  fontWeight: FontWeight.w400,
+                                  color: colorRead.fontSize != 3
+                                      ? colorRead.fontcolort
+                                      : const Color.fromARGB(
+                                          255, 158, 153, 153),
+                                ),
                               ),
                             ),
-                          ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                VisibilityDetector(
-                    key: const Key('titulo-oracion-key'),
-                    onVisibilityChanged: (visibilityInfo) {
-                      // visibleFraction == 0 significa que el widget ya no se ve nada
-                      bool isVisible = visibilityInfo.visibleFraction > 0;
+            body: Stack(children: [
+              Positioned.fill(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      VisibilityDetector(
+                          key: const Key('titulo-oracion-key'),
+                          onVisibilityChanged: (visibilityInfo) {
+                            // visibleFraction == 0 significa que el widget ya no se ve nada
+                            bool isVisible = visibilityInfo.visibleFraction > 0;
 
-                      if (!isVisible && !_showTitleInAppBar) {
-                        setState(() => _showTitleInAppBar = true);
-                      } else if (isVisible && _showTitleInAppBar) {
-                        setState(() => _showTitleInAppBar = false);
-                      }
-                    },
-                    child: MediaQuery(
-                      data: MediaQuery.of(context).copyWith(
-                          textScaler: TextScaler.linear(fuente.mediaQ)),
-                      child: Padding(
-                          padding: EdgeInsetsGeometry.only(left: 8, right: 8),
-                          child: Text(
-                            textAlign: TextAlign.left,
-                            //maxLines: 2,
-                            oracionActual.titulo,
-                            style: TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.bold,
-                                color: colorRead.fontcolort),
+                            if (!isVisible && !_showTitleInAppBar) {
+                              setState(() => _showTitleInAppBar = true);
+                            } else if (isVisible && _showTitleInAppBar) {
+                              setState(() => _showTitleInAppBar = false);
+                            }
+                          },
+                          child: MediaQuery(
+                            data: MediaQuery.of(context).copyWith(
+                                textScaler: TextScaler.linear(fuente.mediaQ)),
+                            child: Padding(
+                                padding:
+                                    EdgeInsetsGeometry.only(left: 8, right: 8),
+                                child: Text(
+                                  textAlign: TextAlign.left,
+                                  //maxLines: 2,
+                                  oracionActual.titulo,
+                                  style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.bold,
+                                      color: colorRead.fontcolort),
+                                )),
                           )),
-                    )),
-                const SizedBox(height: 15),
-                MediaQuery(
-                  data: MediaQuery.of(context)
-                      .copyWith(textScaler: TextScaler.linear(fuente.mediaQ)),
-                  child: QuillEditor.basic(
-                    controller: controller,
-                    config: QuillEditorConfig(
-                      scrollable: false,
-                      enableInteractiveSelection: false,
-                      padding: EdgeInsets.all(8),
-                      customStyles: DefaultStyles(
-                        paragraph: DefaultTextBlockStyle(
-                            TextStyle(
-                              height: 1.5,
-                              color: colorRead
-                                  .fontcolort, // Tu color personalizado
-                            ),
-                            const HorizontalSpacing(
-                                0, 0), // Espaciado vertical (antes, después)
-                            const VerticalSpacing(3, 9),
-                            const VerticalSpacing(0, 0),
-                            BoxDecoration(
-                                border: Border
-                                    .all())), // Espaciado interno// Espaciado interno
-                        // Atributos
-                      ),
+                      const SizedBox(height: 15),
+                      MediaQuery(
+                        data: MediaQuery.of(context).copyWith(
+                            textScaler: TextScaler.linear(fuente.mediaQ)),
+                        child: QuillEditor.basic(
+                          controller: controller,
+                          config: QuillEditorConfig(
+                            // Imprescindible
+                            enableInteractiveSelection:
+                                false, // Esto desactiva el cursor y la selección
+                            showCursor: false, //
+                            enableSelectionToolbar: false,
 
-                      // no toques estilos individuales
-                      checkBoxReadOnly: true,
+                            disableClipboard: true,
+                            autoFocus: false,
+                            scrollable: false,
+
+                            padding: EdgeInsets.all(8),
+                            customStyles: DefaultStyles(
+                              paragraph: DefaultTextBlockStyle(
+                                  TextStyle(
+                                    height: 1.5,
+                                    color: colorRead
+                                        .fontcolort, // Tu color personalizado
+                                  ),
+                                  const HorizontalSpacing(0,
+                                      0), // Espaciado vertical (antes, después)
+                                  const VerticalSpacing(3, 9),
+                                  const VerticalSpacing(0, 0),
+                                  BoxDecoration(
+                                      border: Border
+                                          .all())), // Espaciado interno// Espaciado interno
+                              // Atributos
+                            ),
+
+                            // no toques estilos individuales
+                            checkBoxReadOnly: true,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (oracionActual.recomendacion.isNotEmpty)
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        right: 10,
+                        left: 230,
+                        bottom:
+                            10), // Ajusta este valor para que quede justo ARRIBA del bottomNavigationBar
+                    child: ClipRRect(
+                      // 👈 CAMBIO AQUÍ: Usa ClipRRect para recortar el desenfoque
+                      borderRadius: BorderRadius.circular(25),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                        child: Container(
+                          decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  blurStyle: BlurStyle.normal,
+                                  color: Colors.black
+                                      .withOpacity(0.06), // Sombra muy suave
+                                  blurRadius: 20, // Qué tan difuminada es
+                                  offset: const Offset(0,
+                                      -5), // EL TRUCO: -5 hace que la sombra suba
+                                )
+                              ],
+                              color: const Color.fromARGB(255, 231, 228, 228)
+                                  .withOpacity(0.3),
+                              borderRadius: BorderRadius.circular(25),
+                              border: const Border(
+                                top: BorderSide(
+                                    color: Color.fromARGB(27, 15, 15, 15)),
+                              )),
+                          child: IconButton(
+                              tooltip: 'Recomendación',
+                              onPressed: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  isScrollControlled:
+                                      true, // Requerido para DraggableScrollableSheet
+                                  backgroundColor: Colors
+                                      .transparent, // Para ver los bordes redondeados
+                                  builder: (context) => OracionSugeridaView(
+                                    bandera: false,
+                                    ors: oracionActual,
+                                  ),
+                                );
+                              },
+                              icon: Icon(
+                                CupertinoIcons.exclamationmark_bubble,
+                                color: colorRead.fontcolort,
+                              )),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-        ));
+            ])));
   }
 }

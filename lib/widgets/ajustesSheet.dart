@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/services/notification_service.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
@@ -40,13 +41,21 @@ class _AjustessheetState extends State<Ajustessheet> {
   @override
   Widget build(BuildContext context) {
     final options = context.watch<FuenteProvider>();
+    final nvp = context.watch<NavigationProvider>();
 
     bool rosarioN = PreferencesViewModel()
             .obtenerPreferencia("rosario_notifications_enabled") ??
         options.rosarioDiario;
     bool oracionN = PreferencesViewModel()
             .obtenerPreferencia("oraciones_notifications_enabled") ??
-        true;
+        options.oracionDiario;
+
+    bool recom =
+        !(PreferencesViewModel().obtenerPreferencia("recomendacionV") ??
+            nvp.currentVa);
+
+    bool? p1 = PreferencesViewModel().obtenerPreferencia("exactAlarmsGranted");
+    bool? p2 = PreferencesViewModel().obtenerPreferencia("notifGranted");
 
     bool modoDark = false;
 
@@ -254,27 +263,32 @@ class _AjustessheetState extends State<Ajustessheet> {
                           value:
                               rosarioN, // El valor que leas al iniciar la pantalla
                           onChanged: (bool value) async {
-                            pref.guardarPreferencia(
-                                'rosario_notifications_enabled', value);
-                            options.notificarRosario(value);
-                            // Actualizamos las alarmas inmediatamente
-                            await NotificationService.programarRosario(pref);
+                            //options.notificarRosario(value);
+                            if (p2 == true && p1 == true) {
+                              options.notificarRosario(true);
+                              pref.guardarPreferencia(
+                                  'rosario_notifications_enabled', value);
 
-                            Fluttertoast.showToast(
-                                msg: value
-                                    ? "Recordatorio Activado"
-                                    : "Recordatorio Desactivado",
-                                toastLength: Toast
-                                    .LENGTH_SHORT, // Duración (short o long)
-                                gravity: ToastGravity
-                                    .BOTTOM, // Posición en la pantalla
-                                backgroundColor: const Color.fromARGB(184, 95,
-                                    95, 95), // ¡Usa el verde de tu logo!
-                                textColor: Colors.white,
-                                fontSize: 16.0);
-                            /* setState(() {
-                              _miValorLocal = value;
-                            });**/
+                              // Actualizamos las alarmas inmediatamente
+                              await NotificationService.programarRosario(pref);
+
+                              Fluttertoast.showToast(
+                                  msg: value
+                                      ? "Recordatorio Activado"
+                                      : "Recordatorio Desactivado",
+                                  toastLength: Toast
+                                      .LENGTH_SHORT, // Duración (short o long)
+                                  gravity: ToastGravity
+                                      .BOTTOM, // Posición en la pantalla
+                                  backgroundColor: const Color.fromARGB(184, 95,
+                                      95, 95), // ¡Usa el verde de tu logo!
+                                  textColor: Colors.white,
+                                  fontSize: 16.0);
+                            } else {
+                              options.notificarRosario(false);
+                              NotificationService
+                                  .solicitarPermisosYProgramarAlInicio(context);
+                            }
                           },
                         ),
                         SizedBox(
@@ -321,16 +335,112 @@ class _AjustessheetState extends State<Ajustessheet> {
                           value:
                               oracionN, // El valor que leas al iniciar la pantalla
                           onChanged: (bool value) async {
-                            pref.guardarPreferencia(
-                                'oraciones_notifications_enabled', value);
-                            options.notificarOracion(value);
+                            if (p2 == true && p1 == true) {
+                              options.notificarOracion(true);
+                              pref.guardarPreferencia(
+                                  'oraciones_notifications_enabled', value);
+
+                              // Actualizamos las alarmas inmediatamente
+                              await NotificationService.programarOraciones(
+                                  pref, context);
+
+                              Fluttertoast.showToast(
+                                  msg: value
+                                      ? "Recordatorio Activado"
+                                      : "Recordatorio Desactivado",
+                                  toastLength: Toast
+                                      .LENGTH_SHORT, // Duración (short o long)
+                                  gravity: ToastGravity
+                                      .BOTTOM, // Posición en la pantalla
+                                  backgroundColor: const Color.fromARGB(184, 95,
+                                      95, 95), // ¡Usa el verde de tu logo!
+                                  textColor: Colors.white,
+                                  fontSize: 16.0);
+                            } else {
+                              options.notificarOracion(false);
+                              NotificationService
+                                  .solicitarPermisosYProgramarAlInicio(context);
+                            }
+                          },
+                        ),
+                        const SizedBox(
+                          height: 35,
+                        ),
+                        const Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsetsGeometry.only(top: 5),
+                              child: Icon(
+                                color: Color.fromARGB(255, 97, 96, 96),
+                                Icons.more_rounded,
+                                size: 17,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 16,
+                            ),
+                            Text("Adicionales",
+                                textAlign: TextAlign.justify,
+                                style: TextStyle(
+                                  height: 1.6,
+                                  color: Color.fromARGB(255, 97, 96, 96),
+                                  fontSize: 18,
+                                )),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        SwitchListTile(
+                          // 1. Espaciado interno para que no esté pegado a los bordes
+                          contentPadding: const EdgeInsets.only(top: 5),
+
+                          // 2. Estilo de colores (puedes usar los colores de tu app)
+                          activeColor:
+                              Colors.blueAccent, // Color de la "bolita" activa
+                          activeTrackColor: Colors.blueAccent
+                              .withOpacity(0.4), // Color de la barra
+                          inactiveThumbColor: Colors.grey[400],
+                          inactiveTrackColor: Colors.grey[300],
+
+                          title: const Padding(
+                            // 3. Espacio extra solo para el título si lo sientes pegado
+                            padding: EdgeInsets.only(bottom: 9),
+                            child: Text(
+                              "Recomendaciones",
+                              style: TextStyle(
+                                height:
+                                    1.2, // Ajustado para que no ocupe tanto espacio vertical innecesario
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight
+                                    .bold, // Un poco de peso para resaltar
+                              ),
+                            ),
+                          ),
+
+                          subtitle: Text(
+                            "Mostrar recomendaciones durante el Rosario",
+                            textAlign: TextAlign.justify,
+                            style: TextStyle(
+                              color: Colors.grey[700],
+                              fontSize:
+                                  15, // Un pelín más pequeño para contraste
+                              height: 1.4,
+                            ),
+                          ),
+                          value:
+                              recom, // El valor que leas al iniciar la pantalla
+                          onChanged: (bool value) async {
+                            //options.notificarRosario(value);
+
+                            nvp.changeVa(!value);
+
+                            pref.guardarPreferencia("recomendacionV", !value);
                             // Actualizamos las alarmas inmediatamente
-                            await NotificationService.programarOraciones(
-                                pref, context);
+
                             Fluttertoast.showToast(
                                 msg: value
-                                    ? "Recordatorio Activado"
-                                    : "Recordatorio Desactivado",
+                                    ? "Recomendaciones Activadas"
+                                    : "Recomendaciones Desactivadas",
                                 toastLength: Toast
                                     .LENGTH_SHORT, // Duración (short o long)
                                 gravity: ToastGravity
@@ -341,9 +451,7 @@ class _AjustessheetState extends State<Ajustessheet> {
                                 fontSize: 16.0);
                           },
                         ),
-                        const SizedBox(
-                          height: 50,
-                        ),
+                        const SizedBox(height: 15),
                         const Row(
                           children: [
                             Padding(

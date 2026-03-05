@@ -28,7 +28,6 @@ class ReflexionSheet extends StatelessWidget {
 
       // Si el UID es menor o igual al step actual, lo marcamos como activo
       if (currentUid == step) {
-        print("Currenid ${currentUid} -- ${step}");
         titulo = m["titulo"];
         det = m["sub"];
         for (var n in grupo.misterios) {
@@ -81,7 +80,7 @@ class ReflexionSheet extends StatelessWidget {
                       //  bottom: Radius.circular(10)
                     ),
                     image: DecorationImage(
-                      image: AssetImage(grupo.imagenFondo),
+                      image: AssetImage(misterio.imagen),
                       fit: BoxFit.cover,
                       colorFilter: ColorFilter.mode(
                         Colors.black.withOpacity(0.6),

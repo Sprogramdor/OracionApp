@@ -72,8 +72,8 @@ class _CardrosarioState extends State<Cardrosario> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             image: DecorationImage(
-              image: AssetImage(
-                  'assets/g1.jpg'), // Cambia a NetworkImage si vienen de internet
+              image: AssetImage(widget.gm
+                  .imagenFondo), // Cambia a NetworkImage si vienen de internet
               fit: BoxFit.cover,
               // AQUÍ OSCURECEMOS LA IMAGEN
               colorFilter: ColorFilter.mode(

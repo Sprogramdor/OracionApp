@@ -27,7 +27,9 @@ class Cardoracion extends StatelessWidget {
 
           Navigator.push(
             context,
-            AnimRoute.fade(page: Readoracion(or: orc)),
+            MaterialPageRoute(
+              builder: (context) => Readoracion(or: orc),
+            ),
           );
         },
         child: /* Container(

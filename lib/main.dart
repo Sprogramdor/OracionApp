@@ -4,9 +4,11 @@ import 'package:flutter/services.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mi_app_oraciones/app.dart';
+import 'package:mi_app_oraciones/models/frases.dart';
 import 'package:mi_app_oraciones/providers/articulosprovider.dart';
 import 'package:mi_app_oraciones/providers/eventosprovider.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+import 'package:mi_app_oraciones/providers/frasesprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/misterioprovider.dart';
 import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
@@ -44,6 +46,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => MisterioProvider()),
           ChangeNotifierProvider(create: (_) => NavigationProvider()),
           ChangeNotifierProvider(create: (_) => Articulosprovider()),
+          ChangeNotifierProvider(create: (_) => Frasesprovider()),
         ],
         child: const MyApp(),
       ),

@@ -6,6 +6,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/providers/articulosprovider.dart';
 import 'package:mi_app_oraciones/providers/eventosprovider.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
+import 'package:mi_app_oraciones/providers/frasesprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/misterioprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
@@ -75,11 +76,14 @@ class _OracionesState extends State<Oraciones>
 
       final provider4 = context.read<MisterioProvider>();
 
+      final providerFrases = context.read<Frasesprovider>();
+
       await Future.wait([
         provider4.inicializar(), //misterios
         provider.descaOraciones(), //oraciones
         provider2.descaOraciones(), //eventos
-        provider3.descaOraciones() // Santos
+        provider3.descaOraciones(), // Santos
+        providerFrases.inicializar2()
       ]);
     });
 

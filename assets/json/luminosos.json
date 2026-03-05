@@ -2,13 +2,13 @@
   "nombre": "Misterios Luminosos",
   "dias": "Jueves",
   "concepto": "Nos invitan a meditar sobre la vida pública de Jesús como Luz del mundo.",
-  "imagen_fondo": "assets/lumi.jpg",
+  "imagen_fondo": "assets/luminosos/l1.png",
   "misterios": [
     {
       "id": 1,
       "nombre": "El Bautismo en el Jordán",
       "descripcion": "Jesús es bautizado por Juan y se escucha la voz del Padre.",
-      "imagen": "assets/misterios/l1.png",
+      "imagen": "assets/luminosos/l1.png",
        "reflexion": "Jesús se solidariza con la humanidad al recibir el bautismo. El Padre lo revela como su Hijo amado. Este misterio nos recuerda nuestra identidad como hijos de Dios.",
       "orden": "Primer Misterio Luminoso"
     },
@@ -16,7 +16,7 @@
       "id": 2,
       "nombre": "Las Bodas de Caná",
       "descripcion": "Jesús realiza su primer milagro transformando el agua en vino.",
-      "imagen": "assets/g1.jpg",
+      "imagen": "assets/luminosos/l2.png",
       "reflexion": "Jesús transforma el agua en vino por intercesión de María. Manifiesta su poder y su cercanía con nuestras necesidades. Nos enseña a confiar plenamente en Él.",
       "orden": "Segundo Misterio Luminoso"
     },
@@ -24,7 +24,7 @@
       "id": 3,
       "nombre": "Anuncio del Reino de Dios",
       "descripcion": "Jesús anuncia la llegada del Reino y llama a la conversión.",
-      "imagen": "assets/misterios/l3.png",
+      "imagen": "assets/luminosos/l3.png",
       "reflexion": "Jesús proclama el Reino e invita a la conversión del corazón. Sus palabras llaman a vivir en justicia y amor. Este misterio nos anima a renovar nuestra vida según el Evangelio."
 ,
       "orden": "Tercer Misterio Luminoso"
@@ -33,7 +33,7 @@
       "id": 4,
       "nombre": "La Transfiguración",
       "descripcion": "Jesús muestra su gloria divina ante Pedro, Santiago y Juan.",
-      "imagen": "assets/misterios/l4.png",
+      "imagen": "assets/luminosos/l4.png.png",
       "reflexion": "Jesús revela su gloria para fortalecer la fe de los discípulos. La voz del Padre invita a escucharlo. Este misterio nos anima a permanecer fieles incluso en la prueba."
 ,
       "orden": "Cuarto Misterio Luminoso"
@@ -42,7 +42,7 @@
       "id": 5,
       "nombre": "La Institución de la Eucaristía",
       "descripcion": "Jesús se entrega como alimento de vida en la Última Cena.",
-      "imagen": "assets/misterios/l5.png",
+      "imagen": "assets/luminosos/l5.png.png",
           "reflexion": "Jesús se entrega como alimento para la vida eterna. En la Eucaristía permanece siempre con nosotros. Este misterio nos invita a vivir en comunión y amor fraterno."
 ,
       "orden": "Quinto Misterio Luminoso"

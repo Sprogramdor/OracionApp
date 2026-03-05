@@ -43,7 +43,7 @@ class _CardosugeridaState extends State<Cardosugerida> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
             border: Border.all(
-              color: const Color.fromARGB(53, 109, 177, 223),
+              color: const Color.fromARGB(93, 91, 174, 229),
               width: 2.5,
             ),
           ),
@@ -51,9 +51,21 @@ class _CardosugeridaState extends State<Cardosugerida> {
             borderRadius: BorderRadius.circular(12),
             child: Stack(
               children: [
+                Positioned(
+                  top: 10,
+                  left: -21,
+                  child: Image.asset(
+                    'assets/d2.png',
+                    color: Colors.white.withOpacity(0.1),
+                    colorBlendMode: BlendMode.dstATop,
+                    width: 120,
+                    height: 120,
+                    fit: BoxFit.contain,
+                  ),
+                ),
                 // 2. Título con padding interno en lugar de Positioned.fill para evitar el error de Stack
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 40, 12, 12),
+                  padding: const EdgeInsets.fromLTRB(15, 35, 15, 12),
                   child: Text(
                     widget.or.titulo,
                     maxLines: 2,

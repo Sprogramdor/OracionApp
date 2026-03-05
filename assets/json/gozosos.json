@@ -3,21 +3,21 @@
     "nombre": "Misterios Gozosos",
     "dias": "Lunes y sábados",
     "concepto": "Tratan de los momentos de alegría en los que Dios entra en la historia humana haciéndose cercano. Meditan la fe confiada, la sencillez y la disponibilidad ante la voluntad divina.",
-    "imagen_fondo": "assets/im2.jpg",
+    "imagen_fondo": "assets/gozosos/g3.png",
     "misterios": [
       {
         "id": 1,
         "nombre": "La Anunciación del Ángel a María",
         "descripcion": "El Arcángel Gabriel anuncia a María que será la Madre de Dios.",
         "reflexion": "María acoge la voluntad de Dios con humildad y confianza. Su sí abre el camino de la salvación para la humanidad. Este misterio nos invita a obedecer a Dios con fe sincera.",
-        "imagen": "assets/r1.png",
+        "imagen": "assets/gozosos/g1.png",
         "orden": "Primer Misterio Gozoso"
       },
       {
         "id": 2,
         "nombre": "La Visitación de María a Santa Isabel",
         "descripcion": "María visita a su prima Isabel para ayudarla y compartir su alegría.",
-        "imagen": "assets/r1.png",
+        "imagen": "assets/gozosos/g2.png",
         "reflexion": "María lleva a Jesús a los demás con alegría y servicio. Su presencia es motivo de gozo y bendición. Nos enseña a vivir la caridad con prontitud y amor."
 ,
         "orden": "Segundo Misterio Gozoso"
@@ -26,7 +26,7 @@
         "id": 3,
         "nombre": "El Nacimiento de Jesús",
         "descripcion": "Jesús nace en un humilde pesebre en Belén.",
-        "imagen": "assets/r1.png",
+        "imagen": "assets/gozosos/g3.png",
         "reflexion": "Jesús nace en la sencillez y pobreza para acercarse a todos. En su humildad se revela el amor infinito de Dios. Este misterio nos llama a acogerlo con un corazón sencillo.",
         "orden": "Tercer Misterio Gozoso"
       },
@@ -35,14 +35,14 @@
         "nombre": "La Presentación de Jesús en el Templo",
         "descripcion": "María y José presentan al Niño ante el Señor.",
         "reflexion": "María y José ofrecen a Jesús al Padre con obediencia y fe. Reconocen que todo don viene de Dios. Este misterio nos invita a consagrar nuestra vida al Señor.",
-        "imagen": "assets/r1.png",
+        "imagen": "assets/gozosos/g4.png",
         "orden": "Cuarto Misterio Gozoso"
       },
       {
         "id": 5,
         "nombre": "El Niño Jesús perdido y hallado en el Templo",
         "descripcion": "Tras tres días de búsqueda, encuentran a Jesús enseñando a los doctores.",
-        "imagen": "assets/r1.png",
+        "imagen": "assets/gozosos/g5.png",
         "reflexion": "Jesús nos recuerda que debe ocupar el primer lugar en nuestra vida. María y José lo buscan con perseverancia y amor. Aprendemos a no alejarnos de Dios y a buscarlo siempre.",
         "orden": "Quinto Misterio Gozoso"
       }
