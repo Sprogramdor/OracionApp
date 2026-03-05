@@ -31,15 +31,15 @@ class _MainappState extends State<Mainapp> {
   final List<Widget> _pags = [
     const Home(),
     const Oraciones(),
-    const Evangelio(),
     const Srosario(),
+    const Evangelio(),
     const Eventos()
   ];
   List<String> titulos = [
     'Paz y Bien',
     'Oraciones',
-    'Evangelio',
     'Santo Rosario',
+    'Evangelio',
     'Eventos'
   ];
 
@@ -78,7 +78,7 @@ class _MainappState extends State<Mainapp> {
           });
         },
         child: Scaffold(
-          backgroundColor: navProvider.currentIndex == 2
+          backgroundColor: navProvider.currentIndex == 3
               ? colorRead.colorselect
               : AppColors.backgroundColor,
 //Color.fromARGB(255, 235, 246, 251),
@@ -97,7 +97,7 @@ class _MainappState extends State<Mainapp> {
                       );
                     },
                     icon: Icon(Icons.settings)),
-              if (navProvider.currentIndex == 2)
+              if (navProvider.currentIndex == 3)
                 Container(
                   padding: const EdgeInsets.only(right: 15),
                   margin: const EdgeInsets.only(left: 80),
@@ -150,16 +150,16 @@ class _MainappState extends State<Mainapp> {
                   ),
                 ),
             ],
-            surfaceTintColor: navProvider.currentIndex != 2
+            surfaceTintColor: navProvider.currentIndex != 3
                 ? Colors.white
                 : colorRead.colorselect,
-            backgroundColor: navProvider.currentIndex == 2
+            backgroundColor: navProvider.currentIndex == 3
                 ? colorRead.colorselect
                 : AppColors.backgroundColor,
             title: Text(titulos[navProvider.currentIndex]),
             titleTextStyle: TextStyle(
                 fontSize: 26,
-                color: navProvider.currentIndex == 2
+                color: navProvider.currentIndex == 3
                     ? colorRead.fontcolort
                     : Colors.black,
                 fontWeight: FontWeight.w400),
@@ -236,18 +236,6 @@ class _MainappState extends State<Mainapp> {
                         label: "Oraciones"),
                     BottomNavigationBarItem(
                         icon: Image.asset(
-                          'assets/icons/bible_unselected2.png',
-                          width: 26,
-                          height: 26,
-                        ),
-                        activeIcon: Image.asset(
-                          'assets/icons/bible_selected.png',
-                          width: 26,
-                          height: 26,
-                        ),
-                        label: "Evangelio"),
-                    BottomNavigationBarItem(
-                        icon: Image.asset(
                           'assets/icons/rosary23.png',
                           width: 26,
                           height: 26,
@@ -258,6 +246,18 @@ class _MainappState extends State<Mainapp> {
                           height: 26,
                         ),
                         label: "Santo Rosario"),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(
+                          'assets/icons/bible_unselected2.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        activeIcon: Image.asset(
+                          'assets/icons/bible_selected.png',
+                          width: 26,
+                          height: 26,
+                        ),
+                        label: "Evangelio"),
                     const BottomNavigationBarItem(
                         icon: Icon(Icons.calendar_month_sharp),
                         label: "Eventos"),
