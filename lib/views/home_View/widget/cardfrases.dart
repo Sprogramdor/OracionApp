@@ -24,6 +24,15 @@ class _CardfrasesState extends State<Cardfrases> {
     "fc6",
     "fc7",
     "fc8",
+    "fc9",
+    "fc10",
+    "fc11",
+    "fc12",
+    "fc13",
+    "fc14",
+    "fc15",
+    "fc16",
+    "fc17",
   ];
 
   @override
@@ -54,9 +63,9 @@ class _CardfrasesState extends State<Cardfrases> {
                 const Color.fromARGB(156, 0, 0, 0).withOpacity(
                     0.4), // 0.5 es la opacidad (más alto = más oscuro)
                 BlendMode
-                    .darken, // ${fondos[0]}'dstIn' mantiene los colores originales pero aplica la opacidad del filtro
+                    .darken, // 'dstIn' mantiene los colores originales pero aplica la opacidad del filtro
               ),
-              image: AssetImage("assets/fc6.jpg"),
+              image: AssetImage("assets/${fondos[0]}.jpg"),
               fit: BoxFit.cover,
             ),
             borderRadius: BorderRadius.circular(15),

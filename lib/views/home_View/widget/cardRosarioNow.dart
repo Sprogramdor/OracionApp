@@ -59,8 +59,8 @@ class _CardrosarionowState extends State<Cardrosarionow> {
                     right: -2,
                     child: Image.asset(
                       'assets/rosario.png',
-                      color: const Color.fromARGB(255, 255, 255, 255)
-                          .withOpacity(0.1),
+                      color: const Color.fromARGB(206, 255, 255, 255)
+                          .withOpacity(0.2),
                       colorBlendMode: BlendMode.dstATop,
                       width: 150,
                       height: 160,
