@@ -324,8 +324,7 @@ class NotificationService {
         options.notificarOracion(false);
         print("El usuario rechazó los permisos o no se pudieron obtener.");
         Fluttertoast.showToast(
-            msg:
-                "Necesitamos que actives las notificaciones para poder enviarte recordatorios",
+            msg: "Necesitamos que actives las notificaciones ",
             toastLength: Toast.LENGTH_SHORT, // Duración (short o long)
             gravity: ToastGravity.BOTTOM, // Posición en la pantalla
             backgroundColor: const Color.fromARGB(

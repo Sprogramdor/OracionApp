@@ -14,6 +14,7 @@ import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardExplorar_skeleton.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardfrases.dart';
+import 'package:mi_app_oraciones/views/home_View/widget/cardfrases_skeleton.dart';
 import 'package:provider/provider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardCalendar.dart';
@@ -118,7 +119,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final saludo = obtenerSaludo();
     final provider = Provider.of<OracionProvider>(context);
-    final oracion = provider.obtenerOracionid("s11");
+    final oracion = provider.oracionSugerida;
     final provider2 = Provider.of<Frasesprovider>(context);
 
     bool check = provider.oracionSugerida != null;
@@ -150,7 +151,7 @@ class _HomeState extends State<Home> {
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 SizedBox(
-                  height: 20,
+                  height: 10,
                 ),
                 if (oracion != null)
                   Cardosugerida(
@@ -159,12 +160,13 @@ class _HomeState extends State<Home> {
                 SizedBox(
                   height: 20,
                 ),
-                if (provider2.cargado)
+                if (provider2.cargado && oracion == null)
                   Cardfrases(
                     or: provider2.frasess[0],
                   ),
+                if (provider2.cargando) CardfrasesSkeleton(),
                 SizedBox(
-                  height: 45,
+                  height: 40,
                 ),
               ]),
               Row(

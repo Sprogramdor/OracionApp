@@ -15,31 +15,53 @@ class Cardfrases extends StatefulWidget {
 }
 
 class _CardfrasesState extends State<Cardfrases> {
+  List<String> fondos = [
+    "fc1",
+    "fc2",
+    "fc3",
+    "fc4",
+    "fc5",
+    "fc6",
+    "fc7",
+    "fc8",
+  ];
+
   @override
   Widget build(BuildContext context) {
+    fondos.shuffle();
     return GestureDetector(
       onTap: () {},
       child: Container(
         width: double.infinity,
         constraints:
-            const BoxConstraints(minHeight: 160), // Un poco más compacto
+            const BoxConstraints(minHeight: 180), // Un poco más compacto
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 6,
               offset: const Offset(0, 4),
             ),
           ],
         ),
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(5),
         child: Container(
           decoration: BoxDecoration(
+            image: DecorationImage(
+              colorFilter: ColorFilter.mode(
+                const Color.fromARGB(156, 0, 0, 0).withOpacity(
+                    0.4), // 0.5 es la opacidad (más alto = más oscuro)
+                BlendMode
+                    .darken, // ${fondos[0]}'dstIn' mantiene los colores originales pero aplica la opacidad del filtro
+              ),
+              image: AssetImage("assets/fc6.jpg"),
+              fit: BoxFit.cover,
+            ),
             borderRadius: BorderRadius.circular(15),
             border: Border.all(
-              color: const Color.fromARGB(93, 91, 174, 229),
+              color: const Color.fromARGB(49, 150, 150, 150),
               width: 2.5,
             ),
           ),
@@ -49,16 +71,16 @@ class _CardfrasesState extends State<Cardfrases> {
               children: [
                 // 2. Título con padding interno en lugar de Positioned.fill para evitar el error de Stack
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(15, 23, 15, 12),
+                  padding: const EdgeInsets.fromLTRB(15, 40, 15, 12),
                   child: Text(
                     widget.or.contenido,
                     textAlign: TextAlign.center,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: widget.or.contenido.length >= 50 ? 17 : 20,
                       fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      color: const Color.fromARGB(255, 255, 255, 255),
                     ),
                   ),
                 ),
@@ -73,7 +95,7 @@ class _CardfrasesState extends State<Cardfrases> {
                       Text(
                         widget.or.titulo,
                         style: TextStyle(
-                            color: AppColors.inactivedColor,
+                            color: const Color.fromARGB(255, 255, 255, 255),
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                             fontStyle: FontStyle.italic),
@@ -81,7 +103,7 @@ class _CardfrasesState extends State<Cardfrases> {
                       Text(
                         widget.or.subtitulo,
                         style: TextStyle(
-                            color: AppColors.inactivedColor,
+                            color: const Color.fromARGB(255, 255, 255, 255),
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                             fontStyle: FontStyle.italic),
