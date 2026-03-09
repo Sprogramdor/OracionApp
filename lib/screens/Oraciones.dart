@@ -9,6 +9,7 @@ import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/frasesprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
 import 'package:mi_app_oraciones/providers/misterioprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/providers/santosprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
@@ -19,6 +20,7 @@ import 'package:mi_app_oraciones/views/Oraciones_View/widget/cardOracion.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:segmented_button_slide/segmented_button_slide.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'package:vibration/vibration.dart';
 
 import '../models/oracion.dart';
@@ -51,14 +53,130 @@ class _OracionesState extends State<Oraciones>
   final bool _isScrollingDown = false;
   bool _showLargeButton = true;
 
+  late bool tutorial;
+  GlobalKey keyButton = GlobalKey();
+  final GlobalKey keytab = GlobalKey();
+  late List<TargetFocus> _targets;
+  late TutorialCoachMark tutorialCoachMark;
+
   @override
   void initState() {
     super.initState();
+    final providernv = context.read<NavigationProvider>();
+    _targets = [
+      TargetFocus(
+        identify: "Target 1",
+        keyTarget: keyButton,
+        paddingFocus: 3,
+        contents: [
+          TargetContent(
+              align: ContentAlign.left,
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(bottom: 15),
+                    child: Text(
+                      textAlign: TextAlign.left,
+                      "Guarda nuevas oraciones aquí",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor:
+                          Colors.blueAccent, // ¡Aquí va el color de fondo!
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10), // Un poco de aire
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8), // Bordes redondeados
+                      ),
+                    ),
+                    onPressed: () {
+                      tutorialCoachMark.next();
+                      print("siguienteeeeeeeeeeeee");
+                    },
+                    child: Text(
+                      "Siguiente",
+                      style:
+                          TextStyle(color: AppColors.whiteColor, fontSize: 15),
+                    ),
+                  )
+                ],
+              )),
+        ],
+      ),
+      TargetFocus(
+        enableOverlayTab: false, // Bloquea el toque en lo oscuro
+        enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
+        identify: "Target 2",
+        keyTarget: keytab,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .RRect, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.bottom,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Usa este interruptor para filtrar entre todas las oraciones o las tuyas propias.",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor:
+                          Colors.blueAccent, // ¡Aquí va el color de fondo!
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10), // Un poco de aire
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8), // Bordes redondeados
+                      ),
+                    ),
+                    onPressed: () {
+                      PreferencesViewModel()
+                          .guardarPreferencia("tutoOracion", true);
+                      final tf = PreferencesViewModel()
+                          .obtenerPreferencia("tutoOracion");
+                      providernv.changeTuto(true);
+
+                      print("imprimeindo entiendo> $tf");
+                      tutorialCoachMark.finish();
+                    },
+                    child: Text(
+                      "Entendido",
+                      style:
+                          TextStyle(color: AppColors.whiteColor, fontSize: 15),
+                    ),
+                  )
+                ],
+              )),
+        ],
+      ),
+    ];
 
     Future.delayed(const Duration(milliseconds: 50), () async {
       await PreferencesViewModel().init();
       final providerfont = context.read<FuenteProvider>();
+      tutorial = PreferencesViewModel().obtenerPreferencia("tutoOracion") ??
+          providernv.tutorial;
 
+      print("tutorial 1 > $tutorial");
       final providercolor = context.read<LecturaProvider>();
       double fot = PreferencesViewModel().obtenerPreferencia("OracionF") ??
           providerfont.fontSize;
@@ -67,6 +185,7 @@ class _OracionesState extends State<Oraciones>
 
       providerfont.cambiarFuente(fot);
       providercolor.cambiarColor(idcolor);
+      providernv.changeTuto(tutorial);
 
       final provider = context.read<OracionProvider>();
 
@@ -96,6 +215,39 @@ class _OracionesState extends State<Oraciones>
         tieneFocus = focusNode.hasFocus;
       });
     });
+
+//
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final navProvider = Provider.of<NavigationProvider>(context);
+    // Usamos addPostFrameCallback para asegurar que el widget esté pintado
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      showTutorial();
+      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
+      // O mejor aún, dispara esto desde un evento del botón/navegación,
+      // no de forma automática al cargar la pantalla.
+      if (navProvider.currentIndex == 1 && navProvider.tutorial == false) {
+        tutorialCoachMark.show(context: context);
+        // navProvider.changeTuto(true);
+// print(navProvider.tutorial);
+        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
+      }
+    });
+  }
+
+  void showTutorial() {
+    tutorialCoachMark = TutorialCoachMark(
+      targets: _targets,
+      hideSkip: true,
+      colorShadow:
+          const Color.fromARGB(255, 52, 79, 125), // Color del fondo oscuro
+      onClickTarget: (target) {
+        print("Clic en: ${target.identify}");
+      },
+    );
   }
 
   @override
@@ -209,6 +361,7 @@ class _OracionesState extends State<Oraciones>
             ),
             const SizedBox(height: 10),
             SegmentedButtonSlide(
+              key: keytab,
               selectedEntry: opcionSeleccionada,
               onChange: (selected) async {
                 if (await Vibration.hasVibrator()) {
@@ -321,6 +474,7 @@ class _OracionesState extends State<Oraciones>
             width: _showLargeButton ? 170 : 56,
             height: 56,
             child: ElevatedButton(
+              key: keyButton,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primaryColor,
                 elevation: 6,

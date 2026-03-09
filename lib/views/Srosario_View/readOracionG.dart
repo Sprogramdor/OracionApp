@@ -23,6 +23,7 @@ import 'package:mi_app_oraciones/utils/colors.dart';
 
 import 'package:mi_app_oraciones/views/Srosario_View/widget/barTittle.dart';
 import 'package:mi_app_oraciones/views/Srosario_View/widget/viewOracionSugerida.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'package:vibration/vibration.dart';
 
 import 'package:mi_app_oraciones/views/Srosario_View/widget/viewReflexion.dart';
@@ -83,6 +84,18 @@ class _ReadoracionGState extends State<ReadoracionG> {
   late int currentStep;
   bool _showTitleInAppBar = false;
   bool _isAnimating = false; // El guardián
+
+  late bool tutorial;
+
+  GlobalKey keybar = GlobalKey();
+  final GlobalKey keynext = GlobalKey();
+  final GlobalKey keycuentas = GlobalKey();
+  final GlobalKey keyexit = GlobalKey();
+  final GlobalKey keyidioma = GlobalKey();
+  final GlobalKey keymore = GlobalKey();
+  late List<TargetFocus> _targets;
+  late TutorialCoachMark tutorialCoachMark;
+
   Future<void> tryopenTtsSettings(BuildContext context) async {
     if (!Platform.isAndroid) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -171,6 +184,318 @@ class _ReadoracionGState extends State<ReadoracionG> {
   void initState() {
     super.initState();
 
+    _targets = [
+      TargetFocus(
+        enableOverlayTab: false, // Bloquea el toque en lo oscuro
+        enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
+        identify: "Target 1",
+        keyTarget: keybar,
+        paddingFocus: 30,
+        radius: 15, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus.RRect,
+        contents: [
+          TargetContent(
+              align: ContentAlign.top,
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(bottom: 15),
+                    child: Text(
+                      textAlign: TextAlign.left,
+                      "Usa esta barra para cambiar entre misterios u oraciones, y revisar el contenido del misterio elegido.",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor:
+                          Colors.blueAccent, // ¡Aquí va el color de fondo!
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10), // Un poco de aire
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8), // Bordes redondeados
+                      ),
+                    ),
+                    onPressed: () {
+                      tutorialCoachMark.next();
+                      print("siguienteeeeeeeeeeeee");
+                    },
+                    child: Text(
+                      "Siguiente",
+                      style:
+                          TextStyle(color: AppColors.whiteColor, fontSize: 15),
+                    ),
+                  )
+                ],
+              )),
+        ],
+      ),
+      TargetFocus(
+        identify: "Target 2",
+        keyTarget: keynext,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .Circle, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.top,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Avanza entre las Oraciones del misterio",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                      style: TextButton.styleFrom(
+                        backgroundColor:
+                            Colors.blueAccent, // ¡Aquí va el color de fondo!
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10), // Un poco de aire
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(8), // Bordes redondeados
+                        ),
+                      ),
+                      onPressed: () {
+                        tutorialCoachMark.next();
+                        print("siguienteeeeeeeeeeeee");
+                      },
+                      child: Text(
+                        "Siguiente",
+                        style: TextStyle(
+                            color: AppColors.whiteColor, fontSize: 15),
+                      )),
+                ],
+              )),
+        ],
+      ),
+      TargetFocus(
+        identify: "Target 3",
+        keyTarget: keycuentas,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .RRect, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.top,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      " Estas cuentas se iluminan a medida que completas cada etapa del Rosario",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                      style: TextButton.styleFrom(
+                        backgroundColor:
+                            Colors.blueAccent, // ¡Aquí va el color de fondo!
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10), // Un poco de aire
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(8), // Bordes redondeados
+                        ),
+                      ),
+                      onPressed: () {
+                        tutorialCoachMark.next();
+                        print("siguienteeeeeeeeeeeee");
+                      },
+                      child: Text(
+                        "Siguiente",
+                        style: TextStyle(
+                            color: AppColors.whiteColor, fontSize: 15),
+                      )),
+                ],
+              )),
+        ],
+      ),
+      TargetFocus(
+        identify: "Target 4",
+        keyTarget: keymore,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .RRect, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.top,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Personaliza el tamaño de fuente, el tema visual y escucha la oración con un solo toque.",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                      style: TextButton.styleFrom(
+                        backgroundColor:
+                            Colors.blueAccent, // ¡Aquí va el color de fondo!
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10), // Un poco de aire
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(8), // Bordes redondeados
+                        ),
+                      ),
+                      onPressed: () {
+                        tutorialCoachMark.next();
+                        print("siguienteeeeeeeeeeeee");
+                      },
+                      child: Text(
+                        "Siguiente",
+                        style: TextStyle(
+                            color: AppColors.whiteColor, fontSize: 15),
+                      )),
+                ],
+              )),
+        ],
+      ),
+      TargetFocus(
+        identify: "Target 5",
+        keyTarget: keyidioma,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .RRect, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.bottom,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Toca aquí para cambiar el idioma de la oración entre latín y español en cualquier momento",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                      style: TextButton.styleFrom(
+                        backgroundColor:
+                            Colors.blueAccent, // ¡Aquí va el color de fondo!
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10), // Un poco de aire
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(8), // Bordes redondeados
+                        ),
+                      ),
+                      onPressed: () {
+                        tutorialCoachMark.next();
+                        print("siguienteeeeeeeeeeeee");
+                      },
+                      child: Text(
+                        "Siguiente",
+                        style: TextStyle(
+                            color: AppColors.whiteColor, fontSize: 15),
+                      )),
+                ],
+              )),
+        ],
+      ),
+      TargetFocus(
+        enableOverlayTab: false, // Bloquea el toque en lo oscuro
+        enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
+        identify: "Target 6",
+        keyTarget: keyexit,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .Circle, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.right,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Pulsa aqui o el botón de retroceso de tu móvil para salir del Rosario",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor:
+                          Colors.blueAccent, // ¡Aquí va el color de fondo!
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10), // Un poco de aire
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8), // Bordes redondeados
+                      ),
+                    ),
+                    onPressed: () {
+                      PreferencesViewModel().guardarPreferencia("tuto2", true);
+                      print("Termine");
+                      //  providernv.changeTuto(true);
+                      np.changeTuto2(true);
+
+                      setState(() {
+                        tutorial = true;
+                      });
+                      tutorialCoachMark.finish();
+                    },
+                    child: Text(
+                      "Entendido",
+                      style:
+                          TextStyle(color: AppColors.whiteColor, fontSize: 15),
+                    ),
+                  )
+                ],
+              )),
+        ],
+      ),
+    ];
+
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
     valorprefe = pref.obtenerPreferencia('recomendacionV') ?? false;
 
@@ -183,6 +508,9 @@ class _ReadoracionGState extends State<ReadoracionG> {
     mp = context.read<MisterioProvider>();
     np = context.read<NavigationProvider>();
     currentStep = np.currentStepp;
+
+    tutorial = pref.obtenerPreferencia("tuto2") ?? np.tutorial2;
+
     _indiceActual = 0;
     if (currentStep == 0) {
       oracionActual = ora.oracionesRosario[_indiceActual];
@@ -315,6 +643,39 @@ class _ReadoracionGState extends State<ReadoracionG> {
     _scrollController.dispose();
     currentStep = 0;
     super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final navProvider = Provider.of<NavigationProvider>(context);
+    // Usamos addPostFrameCallback para asegurar que el widget esté pintado
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // navProvider.changeTuto2(tutorial);
+      showTutorial();
+      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
+      // O mejor aún, dispara esto desde un evento del botón/navegación,
+      // no de forma automática al cargar la pantalla.
+      if (tutorial == false) {
+        tutorialCoachMark.show(context: context);
+        // navProvider.changeTuto(true);
+        print("version 2 ${navProvider.tutorial2}");
+        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
+      }
+    });
+  }
+
+  void showTutorial() {
+    tutorialCoachMark = TutorialCoachMark(
+      targets: _targets,
+      hideSkip: true,
+      colorShadow:
+          const Color.fromARGB(255, 52, 79, 125), // Color del fondo oscuro
+      onClickTarget: (target) {
+        print("Clic en: ${tutorial}");
+      },
+    );
   }
 
   void _mostrarSelectorDeFuente(BuildContext context) {
@@ -748,6 +1109,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
               surfaceTintColor: colorRead.colorselect,
               backgroundColor: colorRead.colorselect,
               leading: IconButton(
+                key: keyexit,
                 icon:
                     Icon(Icons.arrow_back_ios_new, color: colorRead.fontcolort),
                 tooltip: 'Salir',
@@ -767,6 +1129,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                     height: 50,
                     width: 140,
                     child: SegmentedButtonSlide(
+                      key: keyidioma,
                       selectedEntry: opcionSeleccionada,
                       onChange: (selected) async {
                         if (await Vibration.hasVibrator()) {
@@ -846,6 +1209,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                   child: Column(
                     children: [
                       Bartittle(
+                        key: keybar,
                         context: context,
                         tituloPrincipal: nvp.titulo,
                         subtitulo: "",
@@ -877,6 +1241,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                     }
                                   })),
                           SingleChildScrollView(
+                              key: keycuentas,
                               scrollDirection: Axis.horizontal,
                               child: SizedBox(
                                   // Calculamos un ancho dinámico basado en la cantidad de oraciones
@@ -955,6 +1320,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                   ))),
                           if (!(_indiceActual == orlist.length - 1))
                             IconButton(
+                                key: keynext,
                                 tooltip: "Siguiente",
                                 icon: Icon(
                                   color: colorRead.fontcolort,
@@ -1287,6 +1653,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                         bottom:
                             10), // Ajusta este valor para que quede justo ARRIBA del bottomNavigationBar
                     child: ClipRRect(
+                      key: keymore,
                       // 👈 CAMBIO AQUÍ: Usa ClipRRect para recortar el desenfoque
                       borderRadius: BorderRadius.circular(20),
                       child: BackdropFilter(

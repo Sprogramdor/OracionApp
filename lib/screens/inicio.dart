@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -15,6 +16,8 @@ import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardExplorar_skeleton.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardfrases.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardfrases_skeleton.dart';
+import 'package:permission_handler/permission_handler.dart'
+    as ExternalAppSettings;
 import 'package:provider/provider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardCalendar.dart';
@@ -23,6 +26,7 @@ import 'package:mi_app_oraciones/views/home_View/widget/cardOsugerida.dart';
 import 'package:mi_app_oraciones/views/home_View/widget/cardRosarioNow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:vibration/vibration.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -68,6 +72,7 @@ class _HomeState extends State<Home> {
 // Esto se ejecuta justo después de que se muestra la pantalla
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await NotificationService.solicitarPermisosYProgramarAlInicio(context);
+      NotificationService.mostrarAvisoBateria(context);
       _revisarSiVengoDeNotificacion();
     });
   }
@@ -126,6 +131,17 @@ class _HomeState extends State<Home> {
 
     print("or inicio : ${oracion?.titulo}");
 
+    Widget _buildCardContent() {
+      if (provider2.cargando && oracion == null) {
+        return CardfrasesSkeleton(); // Solo esto si carga
+      } else if (provider2.cargado && oracion == null) {
+        return Cardfrases(or: provider2.frasess[0]); // Solo esto si ya cargó
+      } else {
+        return SizedBox
+            .shrink(); // O un SizedBox.shrink() para que no ocupe nada
+      }
+    }
+
     return Stack(children: [
       SingleChildScrollView(
         child: Padding(
@@ -144,28 +160,26 @@ class _HomeState extends State<Home> {
               ),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 SizedBox(
-                  height: 26,
+                  height: 10,
                 ),
                 Text(
                   check ? "Oración del Día" : " Frase del Día",
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
-                SizedBox(
-                  height: 10,
-                ),
                 if (oracion != null)
                   Cardosugerida(
                     or: oracion,
                   ),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
-                if (provider2.cargado && oracion == null)
+                _buildCardContent(),
+                /*if (provider2.cargado && oracion == null)
                   Cardfrases(
                     or: provider2.frasess[0],
                   ),
-                if (provider2.cargando) CardfrasesSkeleton(),
-                SizedBox(
+                if (provider2.cargando) CardfrasesSkeleton(),*/
+                const SizedBox(
                   height: 40,
                 ),
               ]),
@@ -177,8 +191,8 @@ class _HomeState extends State<Home> {
                   Cardcalendar(),
                 ],
               ),
-              SizedBox(
-                height: 40,
+              const SizedBox(
+                height: 30,
               ),
               Text(
                 "Explorar",

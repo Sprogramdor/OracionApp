@@ -33,7 +33,7 @@
       "id": 4,
       "nombre": "La Transfiguración",
       "descripcion": "Jesús muestra su gloria divina ante Pedro, Santiago y Juan.",
-      "imagen": "assets/luminosos/l4.png.png",
+      "imagen": "assets/luminosos/l4.png",
       "reflexion": "Jesús revela su gloria para fortalecer la fe de los discípulos. La voz del Padre invita a escucharlo. Este misterio nos anima a permanecer fieles incluso en la prueba."
 ,
       "orden": "Cuarto Misterio Luminoso"
@@ -42,7 +42,7 @@
       "id": 5,
       "nombre": "La Institución de la Eucaristía",
       "descripcion": "Jesús se entrega como alimento de vida en la Última Cena.",
-      "imagen": "assets/luminosos/l5.png.png",
+      "imagen": "assets/luminosos/l5.png",
           "reflexion": "Jesús se entrega como alimento para la vida eterna. En la Eucaristía permanece siempre con nosotros. Este misterio nos invita a vivir en comunión y amor fraterno."
 ,
       "orden": "Quinto Misterio Luminoso"

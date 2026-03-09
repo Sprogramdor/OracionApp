@@ -34,9 +34,10 @@ class Funciones {
         final santosLocal = prefs.getInt("santos_version") ?? 0;
         final articuloLocal = data["articulo_version"] ?? 0;
 
-        print("LOCAL -> O:$oracionesLocal  E:$eventosLocal  S:$santosLocal");
         print(
-            "REMOTO -> O:$oracionesRemota  E:$eventosRemota  S:$santosRemota");
+            "LOCAL -> O:$oracionesLocal  E:$eventosLocal  S:$santosLocal   A:$articuloLocal");
+        print(
+            "REMOTO -> O:$oracionesRemota  E:$eventosRemota  S:$santosRemota A:$articuloRemota ");
 
         // 🔄 Verificar cambios por separado
 

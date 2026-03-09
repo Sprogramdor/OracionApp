@@ -7,6 +7,8 @@ import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
+import 'package:permission_handler/permission_handler.dart'
+    as ExternalAppSettings;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -335,5 +337,54 @@ class NotificationService {
         //await openAppSettings();
       }
     }
+  }
+
+  static void mostrarAvisoBateria(BuildContext context) {
+    showModalBottomSheet(
+      backgroundColor: Colors.white,
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 16),
+              const Text(
+                "⚠️ Advertencia ⚠️",
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                "Algunos fabricantes como Xiaomi o Samsung limitan las notificaciones para ahorrar batería.\n Para evitar que Android oculte las notificaciones, te recomendamos desactivar el ahorro de batería para esta app.\n En Xiaomi puedes buscar en Ahorro de batería -> Sin restricciones",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 19, color: Colors.black54),
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  ExternalAppSettings.openAppSettings();
+                },
+                style: ElevatedButton.styleFrom(
+                  shape: StadiumBorder(),
+                  padding: EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                ),
+                child: const Text("Configurar ahora",
+                    style: TextStyle(fontSize: 17)),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text("Lo haré luego",
+                    style: TextStyle(color: Color.fromARGB(255, 71, 70, 70))),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

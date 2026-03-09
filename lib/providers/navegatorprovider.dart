@@ -7,6 +7,13 @@ class NavigationProvider with ChangeNotifier {
   int _currentPaso = 0;
   bool _currentVa = false;
   String _titulo = "Oraciones iniciales";
+  bool _tutorial = false;
+  bool _tutorial2 = false;
+  bool _tutorial3 = false;
+
+  bool get tutorial => _tutorial;
+  bool get tutorial2 => _tutorial2;
+  bool get tutorial3 => _tutorial3;
 
   bool get currentVa => _currentVa;
   bool _misterioMostrado = false; // 👈 El control de "un solo uso"
@@ -26,6 +33,21 @@ class NavigationProvider with ChangeNotifier {
 
   void changeVa(bool s) {
     _currentVa = s;
+    notifyListeners();
+  }
+
+  void changeTuto(bool s) {
+    _tutorial = s;
+    notifyListeners();
+  }
+
+  void changeTuto2(bool s) {
+    _tutorial2 = s;
+    notifyListeners();
+  }
+
+  void changeTuto3(bool s) {
+    _tutorial3 = s;
     notifyListeners();
   }
 
@@ -62,13 +84,15 @@ class NavigationProvider with ChangeNotifier {
 
   // Función para cuando el usuario pulsa el botón especial en el Home
   void irAMisterioEspecial() {
-    _currentIndex = 3; // Pestaña de misterios
+    _currentIndex = 2; // Pestaña de misterios
     _misterioMostrado = false; // Reset para que el "Trigger" se active
     notifyListeners();
   }
 
   void marcarComoMostrado() {
     _misterioMostrado = true;
+
+    notifyListeners();
     // No siempre hace falta notifyListeners aquí si solo es para control interno
   }
 

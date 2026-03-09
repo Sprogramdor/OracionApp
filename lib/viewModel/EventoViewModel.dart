@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:mi_app_oraciones/models/eventos.dart';
 import 'package:mi_app_oraciones/models/oracion.dart';
@@ -125,5 +126,31 @@ class Eventoviewmodel {
     return data
         .map((e) => Eventos.fromJson(Map<String, dynamic>.from(e)))
         .toList();
+  }
+
+  Future<List<Eventos>> obtenerEventosSeguros() async {
+    // 1. Intentar cargar lo que se descargó previamente
+    List<Eventos> eventosDescargados = await cargarEventosOnline();
+
+    if (eventosDescargados.isNotEmpty) {
+      print("✅ Cargando eventos desde memoria local (descargados)");
+      return eventosDescargados;
+    }
+
+    // 2. Si no hay descargados, cargar desde Assets (El respaldo)
+    try {
+      print("📦 Cargando eventos desde Assets (Fallback)");
+      final String contenidoAssets =
+          await rootBundle.loadString('assets/eventos_default.json');
+
+      // Usamos el mismo isolate que ya tienes para no bloquear la UI
+      final List<Eventos> eventosAssets =
+          await compute(_parseEventosOnline, contenidoAssets);
+
+      return eventosAssets;
+    } catch (e) {
+      print("❌ Error crítico: Ni siquiera los assets cargaron: $e");
+      return []; // El último recurso es una lista vacía
+    }
   }
 }

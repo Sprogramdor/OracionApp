@@ -251,11 +251,14 @@ class _SrosarioState extends State<Srosario> {
     }
 
     // 2. Una vez que cargó (mp.cargando es false), ejecutamos la lógica del popup
-    if (nav.currentIndex == 3 && !nav.misterioMostrado) {
+    if (nav.currentIndex == 2 && !nav.misterioMostrado) {
       print("miserio mostrado :: ${nav.misterioMostrado}");
       if (mp.misterioDeHoy != null) {
         Future.microtask(() async {
-          nav.marcarComoMostrado(); // Marcamos para que no se repita
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            nav.marcarComoMostrado(); // Marcamos para que no se repita
+          });
+
           mp.defmisterioselect = mp.misterioDeHoy!;
           // Vibración y Apertura (Igual que antes)
           if (await Vibration.hasVibrator() ?? false) {

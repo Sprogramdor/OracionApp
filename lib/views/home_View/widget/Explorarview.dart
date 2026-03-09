@@ -213,7 +213,7 @@ class _ExplorarviewState extends State<Explorarview> {
                   ),
                   if (!capturando)
                     Positioned(
-                      top: -10,
+                      top: -5,
                       right: -10,
                       child: Padding(
                           padding:

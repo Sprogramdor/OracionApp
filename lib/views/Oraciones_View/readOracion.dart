@@ -12,6 +12,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:mi_app_oraciones/models/oracion.dart';
 import 'package:mi_app_oraciones/providers/fontsprovider.dart';
 import 'package:mi_app_oraciones/providers/lecturamodeprovider.dart';
+import 'package:mi_app_oraciones/providers/navegatorprovider.dart';
 import 'package:mi_app_oraciones/providers/oracionprovider.dart';
 import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
@@ -24,6 +25,7 @@ import 'package:open_settings_plus/core/open_settings_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:segmented_button_slide/segmented_button_slide.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'package:vibration/vibration.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
@@ -59,6 +61,15 @@ class _ReadoracionState extends State<Readoracion> {
 // Abrir la configuración general de Idioma
 
   String ttsSettingsAction = 'android.settings.TTS_SETTINGS';
+
+  late bool tutorial;
+
+  GlobalKey keybar = GlobalKey();
+
+  final GlobalKey keyidioma = GlobalKey();
+  final GlobalKey keymore = GlobalKey();
+  late List<TargetFocus> _targets;
+  late TutorialCoachMark tutorialCoachMark;
 
   Future<void> tryopenTtsSettings(BuildContext context) async {
     if (!Platform.isAndroid) {
@@ -147,18 +158,142 @@ class _ReadoracionState extends State<Readoracion> {
   @override
   void initState() {
     super.initState();
+    final np = context.read<NavigationProvider>();
+    _targets = [
+      TargetFocus(
+        enableOverlayTab: false, // Bloquea el toque en lo oscuro
+        enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
+        identify: "Target 1",
+        keyTarget: keymore,
+        paddingFocus: 65, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 25, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .RRect, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.top,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Personaliza el tamaño de fuente, el tema visual y escucha la oración con un solo toque.",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                      style: TextButton.styleFrom(
+                        backgroundColor:
+                            Colors.blueAccent, // ¡Aquí va el color de fondo!
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10), // Un poco de aire
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(8), // Bordes redondeados
+                        ),
+                      ),
+                      onPressed: () {
+                        tutorialCoachMark.next();
+                        print("siguienteeeeeeeeeeeee");
+                      },
+                      child: Text(
+                        "Siguiente",
+                        style: TextStyle(
+                            color: AppColors.whiteColor, fontSize: 15),
+                      )),
+                  SizedBox(
+                    height: 10,
+                  ),
+                ],
+              )),
+        ],
+      ),
+      TargetFocus(
+        enableOverlayTab: false, // Bloquea el toque en lo oscuro
+        enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
+        identify: "Target 2",
+        keyTarget: keyidioma,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .RRect, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.top,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Toca aquí para cambiar el idioma de la oración entre latín y español en cualquier momento",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor:
+                          Colors.blueAccent, // ¡Aquí va el color de fondo!
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10), // Un poco de aire
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8), // Bordes redondeados
+                      ),
+                    ),
+                    onPressed: () {
+                      PreferencesViewModel().guardarPreferencia("tuto3", true);
+                      np.changeTuto3(true);
+                      print("version 3-nptuto ${np.tutorial3}");
+
+                      setState(() {
+                        tutorial = true;
+                      });
+                      print("version 3-tuto ${tutorial}");
+
+                      tutorialCoachMark.finish();
+                    },
+                    child: Text(
+                      "Entendido",
+                      style:
+                          TextStyle(color: AppColors.whiteColor, fontSize: 15),
+                    ),
+                  )
+                ],
+              )),
+        ],
+      ),
+    ];
+
     VisibilityDetectorController.instance.updateInterval = Duration.zero;
-    //  tts.init();
+
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
     oracionActual = widget.or!;
-
+    tutorial = pref.obtenerPreferencia("tuto3") ?? np.tutorial3;
+    //np.changeTuto3(tutorial);
+    final tf = pref.obtenerPreferencia("tuto3");
+    print("init de 3-tuto ${tutorial}");
+    print("init de tf ${tf}");
     controller.document = Document.fromJson(oracionActual.contenido);
     controller.readOnly = true;
     controller.readOnly = true;
     controller.skipRequestKeyboard = true;
     controller.ignoreFocusOnTextChange = true;
 
-    print('Codigo uid${widget.or!.uid}');
+    // print('Codigo uid${widget.or!.uid}');
     ttspeak = context.read<TtsProvider>();
     Future.microtask(() async {
       ttspeak.init();
@@ -193,6 +328,37 @@ class _ReadoracionState extends State<Readoracion> {
     super.dispose();
     ttspeak.stop();
     _scrollController.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final navProvider = Provider.of<NavigationProvider>(context);
+    // Usamos addPostFrameCallback para asegurar que el widget esté pintado
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      showTutorial();
+      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
+      // O mejor aún, dispara esto desde un evento del botón/navegación,
+      // no de forma automática al cargar la pantalla.
+      if (tutorial == false) {
+        tutorialCoachMark.show(context: context);
+        // navProvider.changeTuto(true);
+        print("version 3 ${tutorial}");
+        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
+      }
+    });
+  }
+
+  void showTutorial() {
+    tutorialCoachMark = TutorialCoachMark(
+      targets: _targets,
+      hideSkip: true,
+      colorShadow:
+          const Color.fromARGB(255, 52, 79, 125), // Color del fondo oscuro
+      onClickTarget: (target) {
+        print("Clic en: ${tutorial}");
+      },
+    );
   }
 
   void _onScroll() {
@@ -268,6 +434,9 @@ class _ReadoracionState extends State<Readoracion> {
   Widget build(BuildContext context) {
     final fuente = context.watch<FuenteProvider>();
     final colorRead = context.watch<LecturaProvider>();
+    final navProvider = Provider.of<NavigationProvider>(context);
+
+    //tutorial = navProvider.tutorial3;
 
     return LoaderOverlay(
         overlayColor: const Color.fromARGB(193, 29, 20, 1),
@@ -358,6 +527,7 @@ class _ReadoracionState extends State<Readoracion> {
                   child: Row(
                     children: [
                       Row(
+                        key: keymore,
                         children: [
                           IconButton(
                               tooltip: 'Tamaño de letra',
@@ -489,6 +659,7 @@ class _ReadoracionState extends State<Readoracion> {
                             ),
                           if (oracionActual.contenidolatin.isNotEmpty)
                             SizedBox(
+                              key: keyidioma,
                               height: 50,
                               width: 140, // ⬅️ ajusta el ancho aquí
                               child: SegmentedButtonSlide(

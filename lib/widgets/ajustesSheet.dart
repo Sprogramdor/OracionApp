@@ -455,6 +455,39 @@ class _AjustessheetState extends State<Ajustessheet> {
                         const Row(
                           children: [
                             Padding(
+                              padding: EdgeInsetsGeometry.only(top: 5),
+                              child: Icon(
+                                color: Color.fromARGB(255, 97, 96, 96),
+                                Icons.info_rounded,
+                                size: 20,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 16,
+                            ),
+                            Text("Preguntas Frecuentes",
+                                textAlign: TextAlign.justify,
+                                style: TextStyle(
+                                  height: 1.6,
+                                  color: Color.fromARGB(255, 97, 96, 96),
+                                  fontSize: 18,
+                                )),
+                          ],
+                        ),
+                        ListTile(
+                          trailing: Icon(
+                            Icons.question_answer,
+                            color: AppColors.inactivedColor,
+                          ),
+                          title: Text("¿No recibes las notificaciones?"),
+                          onTap: () {
+                            NotificationService.mostrarAvisoBateria(context);
+                          },
+                        ),
+                        const SizedBox(height: 15),
+                        const Row(
+                          children: [
+                            Padding(
                               padding: EdgeInsetsGeometry.only(top: 2),
                               child: Icon(
                                 color: Color.fromARGB(255, 97, 96, 96),

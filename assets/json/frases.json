@@ -1,489 +1,845 @@
 [
-    {
-  "subtitulo": "1",
-  "titulo": "Salmo 27",
-  "load": true,
-  "contenido": "El Señor es mi luz y mi salvación, ¿a quién temeré?"
-},
-{
-  "subtitulo": "9",
-  "titulo": "Romanos 8",
-  "load": true,
-  "contenido": "Si Dios está con nosotros, ¿quién contra nosotros?"
-},
-{
-  "subtitulo": "8",
-  "titulo": "Josué 1",
-  "load": true,
-  "contenido": "Sé fuerte y valiente; no temas ni te acobardes, porque el Señor tu Dios estará contigo."
-},
-{
-  "subtitulo": "13",
-  "titulo": "Filipenses 4",
-  "load": true,
-  "contenido": "Todo lo puedo en Aquel que me fortalece."
-},
-{
-  "subtitulo": "11",
-  "titulo": "Jeremías 29",
-  "load": true,
-  "contenido": "Porque yo sé los planes que tengo para ustedes, planes de bienestar y no de desgracia."
-},
-{
-  "subtitulo": "7",
-  "titulo": "Mateo 7",
-  "load": true,
-  "contenido": "Pidan y se les dará; busquen y encontrarán."
-},
-{
-  "subtitulo": "5",
-  "titulo": "Hebreos 13",
-  "load": true,
-  "contenido": "No te dejaré ni te abandonaré."
-},
-{
-  "subtitulo": "10",
-  "titulo": "Salmo 46",
-  "load": true,
-  "contenido": "Estad quietos y reconoced que yo soy Dios."
-},
-{
-  "subtitulo": "31",
-  "titulo": "Isaías 40",
-  "load": true,
-  "contenido": "Los que esperan en el Señor renovarán sus fuerzas."
-},
-{
-  "subtitulo": "33",
-  "titulo": "Juan 16",
-  "load": true,
-  "contenido": "En el mundo tendrán tribulación; pero confíen, yo he vencido al mundo."
-},
-
-{
-  "subtitulo": "",
-  "titulo": "San Agustín",
-  "load": true,
-  "contenido": "Nos hiciste, Señor, para ti, y nuestro corazón está inquieto hasta que descanse en ti."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Francisco de Asís",
-  "load": true,
-  "contenido": "Comienza haciendo lo necesario, luego lo posible, y de repente estarás haciendo lo imposible."
-},
-{
-  "subtitulo": "",
-  "titulo": "Santa Teresa de Ávila",
-  "load": true,
-  "contenido": "La paciencia todo lo alcanza; quien a Dios tiene, nada le falta."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Juan Bosco",
-  "load": true,
-  "contenido": "Confía en Dios y Él hará lo que más convenga."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Pío de Pietrelcina",
-  "load": true,
-  "contenido": "Ora, espera y no te preocupes."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Juan Pablo II",
-  "load": true,
-  "contenido": "No tengan miedo. Abrid de par en par las puertas a Cristo."
-},
-{
-  "subtitulo": "",
-  "titulo": "Santa Teresa de Calcuta",
-  "load": true,
-  "contenido": "Haz las cosas pequeñas con gran amor."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Ignacio de Loyola",
-  "load": true,
-  "contenido": "En todo amar y servir."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Benito",
-  "load": true,
-  "contenido": "Ora et labora."
-},
-{
-  "subtitulo": "",
-  "titulo": "Santa Faustina",
-  "load": true,
-  "contenido": "Jesús, en Ti confío."
-},
-
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Dios no se retrasa, actúa en el momento perfecto."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "A veces el silencio de Dios es preparación, no abandono."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Lo que hoy te preocupa, mañana será testimonio."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Confía incluso cuando no entiendas el proceso."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Dios usa las pruebas para fortalecer tu fe."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "La oración cambia más tu corazón que las circunstancias."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Cada dificultad es una oportunidad para crecer espiritualmente."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Cuando sientas miedo, recuerda quién camina contigo."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "No estás solo; Dios ya está trabajando en tu favor."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "La fe no elimina problemas, pero te da fuerza para enfrentarlos."
-},
-
-{
-  "subtitulo": "4",
-  "titulo": "Salmo 34",
-  "load": true,
-  "contenido": "Busqué al Señor y Él me respondió; me libró de todos mis temores."
-},
-{
-  "subtitulo": "8",
-  "titulo": "Salmo 118",
-  "load": true,
-  "contenido": "Mejor es confiar en el Señor que confiar en el hombre."
-},
-{
-  "subtitulo": "34",
-  "titulo": "Mateo 6",
-  "load": true,
-  "contenido": "No se preocupen por el mañana; el mañana se preocupará por sí mismo."
-},
-{
-  "subtitulo": "5",
-  "titulo": "Salmo 37",
-  "load": true,
-  "contenido": "Encomienda al Señor tu camino, confía en Él, y Él actuará."
-},
-{
-  "subtitulo": "3",
-  "titulo": "Proverbios 16",
-  "load": true,
-  "contenido": "Encomienda tus obras al Señor y tus proyectos se realizarán."
-},
-{
-  "subtitulo": "7",
-  "titulo": "1 Pedro 5",
-  "load": true,
-  "contenido": "Depositen en Él todas sus preocupaciones, porque Él cuida de ustedes."
-},
-{
-  "subtitulo": "1",
-  "titulo": "Juan 14",
-  "load": true,
-  "contenido": "No se turbe su corazón; crean en Dios y crean también en mí."
-},
-{
-  "subtitulo": "23",
-  "titulo": "Lamentaciones 3",
-  "load": true,
-  "contenido": "Grande es su fidelidad."
-},
-{
-  "subtitulo": "12",
-  "titulo": "Romanos 12",
-  "load": true,
-  "contenido": "Alégrense en la esperanza, sean pacientes en la tribulación, perseveren en la oración."
-},
-{
-  "subtitulo": "7",
-  "titulo": "2 Timoteo 1",
-  "load": true,
-  "contenido": "Dios no nos ha dado un espíritu de temor, sino de fortaleza."
-},
-
-{
-  "subtitulo": "18",
-  "titulo": "Salmo 18",
-  "load": true,
-  "contenido": "El Señor es mi roca, mi fortaleza y mi libertador."
-},
-{
-  "subtitulo": "5",
-  "titulo": "Santiago 1",
-  "load": true,
-  "contenido": "Si alguno necesita sabiduría, pídasela a Dios, y Él se la dará."
-},
-{
-  "subtitulo": "8",
-  "titulo": "Romanos 5",
-  "load": true,
-  "contenido": "La esperanza no defrauda, porque el amor de Dios ha sido derramado en nuestros corazones."
-},
-{
-  "subtitulo": "22",
-  "titulo": "Proverbios 3",
-  "load": true,
-  "contenido": "El Señor será tu confianza y guardará tu pie de caer."
-},
-{
-  "subtitulo": "14",
-  "titulo": "Éxodo 14",
-  "load": true,
-  "contenido": "El Señor peleará por ustedes; ustedes solo confíen."
-},
-{
-  "subtitulo": "8",
-  "titulo": "Salmo 56",
-  "load": true,
-  "contenido": "En Dios confío y no temo."
-},
-{
-  "subtitulo": "4",
-  "titulo": "2 Corintios 4",
-  "load": true,
-  "contenido": "Estamos atribulados en todo, pero no angustiados; perplejos, pero no desesperados."
-},
-{
-  "subtitulo": "24",
-  "titulo": "Salmo 62",
-  "load": true,
-  "contenido": "Solo en Dios descansa mi alma."
-},
-{
-  "subtitulo": "6",
-  "titulo": "Salmo 55",
-  "load": true,
-  "contenido": "Encomienda al Señor tus preocupaciones y Él te sostendrá."
-},
-{
-  "subtitulo": "21",
-  "titulo": "Mateo 28",
-  "load": true,
-  "contenido": "Yo estaré con ustedes todos los días hasta el fin del mundo."
-},
-
-{
-  "subtitulo": "",
-  "titulo": "San Antonio de Padua",
-  "load": true,
-  "contenido": "Cristo es el libro que debemos leer."
-},
-{
-  "subtitulo": "",
-  "titulo": "Santa Teresa Benedicta de la Cruz",
-  "load": true,
-  "contenido": "Quien busca la verdad, busca a Dios."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Lorenzo",
-  "load": true,
-  "contenido": "Mi tesoro es Cristo."
-},
-{
-  "subtitulo": "",
-  "titulo": "Santa Clara de Asís",
-  "load": true,
-  "contenido": "Ama totalmente a Aquel que se entregó totalmente por amor."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Atanasio",
-  "load": true,
-  "contenido": "Dios se hizo hombre para que el hombre llegue a Dios."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Basilio Magno",
-  "load": true,
-  "contenido": "Un corazón agradecido siempre encuentra motivos para alabar."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Ireneo",
-  "load": true,
-  "contenido": "La gloria de Dios es el hombre viviente."
-},
-{
-  "subtitulo": "",
-  "titulo": "Santa Brígida",
-  "load": true,
-  "contenido": "Nada es imposible para quien confía plenamente en Dios."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Gregorio Magno",
-  "load": true,
-  "contenido": "La prueba purifica el alma como el fuego al oro."
-},
-{
-  "subtitulo": "",
-  "titulo": "San Martín de Porres",
-  "load": true,
-  "contenido": "La humildad es el camino hacia la grandeza espiritual."
-},
-
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Dios convierte el dolor en crecimiento si le entregas el proceso."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "No todo lo que duele es castigo; a veces es preparación."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Cuando no entiendas el camino, confía en el guía."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "La gracia de Dios es suficiente incluso en tus días más débiles."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Cada amanecer es una nueva oportunidad para confiar."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "La fe no siempre explica, pero siempre sostiene."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Dios trabaja en silencio cuando tú aprendes a esperar."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "El amor de Dios supera cualquier temor."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Las pruebas no te destruyen, te fortalecen."
-},
-{
-  "subtitulo": "",
-  "titulo": "",
-  "load": true,
-  "contenido": "Con Dios incluso las pérdidas tienen propósito."
-},
-
-{
-  "subtitulo": "3",
-  "titulo": "Salmo 4",
-  "load": true,
-  "contenido": "En paz me acuesto y enseguida me duermo, porque solo tú, Señor, me haces vivir tranquilo."
-},
-{
-  "subtitulo": "6",
-  "titulo": "Miqueas 7",
-  "load": true,
-  "contenido": "Aunque caiga, me levantaré."
-},
-{
-  "subtitulo": "10",
-  "titulo": "Isaías 43",
-  "load": true,
-  "contenido": "No temas, porque yo te he redimido; te he llamado por tu nombre."
-},
-{
-  "subtitulo": "1",
-  "titulo": "Salmo 91",
-  "load": true,
-  "contenido": "El que habita al abrigo del Altísimo se acoge a la sombra del Todopoderoso."
-},
-{
-  "subtitulo": "2",
-  "titulo": "Habacuc 3",
-  "load": true,
-  "contenido": "El Señor es mi fortaleza."
-},
-{
-  "subtitulo": "12",
-  "titulo": "Salmo 147",
-  "load": true,
-  "contenido": "Sana a los quebrantados de corazón y venda sus heridas."
-},
-{
-  "subtitulo": "18",
-  "titulo": "Salmo 145",
-  "load": true,
-  "contenido": "Cerca está el Señor de los que lo invocan."
-},
-{
-  "subtitulo": "19",
-  "titulo": "Salmo 19",
-  "load": true,
-  "contenido": "Que el Señor te conceda lo que tu corazón desea."
-},
-{
-  "subtitulo": "3",
-  "titulo": "Apocalipsis 21",
-  "load": true,
-  "contenido": "Dios habitará con ellos y enjugará toda lágrima."
-},
-{
-  "subtitulo": "8",
-  "titulo": "1 Juan 4",
-  "load": true,
-  "contenido": "Dios es amor."
-}
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 27:1",
+    "load": true,
+    "contenido": "El Señor es mi luz y mi salvación, ¿a quién temeré?"
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Romanos 8:9",
+    "load": true,
+    "contenido": "Si Dios está con nosotros, ¿quién contra nosotros?"
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Josué 1:8",
+    "load": true,
+    "contenido": "Sé fuerte y valiente; no temas ni te acobardes, porque el Señor tu Dios estará contigo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Filipenses 4:13",
+    "load": true,
+    "contenido": "Todo lo puedo en Aquel que me fortalece."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Jeremías 29:11",
+    "load": true,
+    "contenido": "Porque yo sé los planes que tengo para ustedes, planes de bienestar y no de desgracia."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Mateo 7:7",
+    "load": true,
+    "contenido": "Pidan y se les dará; busquen y encontrarán."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Hebreos 13:5",
+    "load": true,
+    "contenido": "No te dejaré ni te abandonaré."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 46:10",
+    "load": true,
+    "contenido": "Estad quietos y reconoced que yo soy Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Isaías 40:31",
+    "load": true,
+    "contenido": "Los que esperan en el Señor renovarán sus fuerzas."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Juan 16:33",
+    "load": true,
+    "contenido": "En el mundo tendrán tribulación; pero confíen, yo he vencido al mundo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Agustín",
+    "load": true,
+    "contenido": "Nos hiciste, Señor, para ti, y nuestro corazón está inquieto hasta que descanse en ti."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Francisco de Asís",
+    "load": true,
+    "contenido": "Comienza haciendo lo necesario, luego lo posible, y de repente estarás haciendo lo imposible."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Teresa de Ávila",
+    "load": true,
+    "contenido": "La paciencia todo lo alcanza; quien a Dios tiene, nada le falta."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Juan Bosco",
+    "load": true,
+    "contenido": "Confía en Dios y Él hará lo que más convenga."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Pío de Pietrelcina",
+    "load": true,
+    "contenido": "Ora, espera y no te preocupes."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Juan Pablo II",
+    "load": true,
+    "contenido": "No tengan miedo. Abrid de par en par las puertas a Cristo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Teresa de Calcuta",
+    "load": true,
+    "contenido": "Haz las cosas pequeñas con gran amor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Ignacio de Loyola",
+    "load": true,
+    "contenido": "En todo amar y servir."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Benito",
+    "load": true,
+    "contenido": "Ora et labora."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Faustina",
+    "load": true,
+    "contenido": "Jesús, en Ti confío."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Dios no se retrasa, actúa en el momento perfecto."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "A veces el silencio de Dios es preparación, no abandono."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Lo que hoy te preocupa, mañana será testimonio."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Confía incluso cuando no entiendas el proceso."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Dios usa las pruebas para fortalecer tu fe."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La oración cambia más tu corazón que las circunstancias."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Cada dificultad es una oportunidad para crecer espiritualmente."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Cuando sientas miedo, recuerda quién camina contigo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "No estás solo; Dios ya está trabajando en tu favor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La fe no elimina problemas, pero te da fuerza para enfrentarlos."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 34:4",
+    "load": true,
+    "contenido": "Busqué al Señor y Él me respondió; me libró de todos mis temores."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 118:8",
+    "load": true,
+    "contenido": "Mejor es confiar en el Señor que confiar en el hombre."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Mateo 6:34",
+    "load": true,
+    "contenido": "No se preocupen por el mañana; el mañana se preocupará por sí mismo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 37:5",
+    "load": true,
+    "contenido": "Encomienda al Señor tu camino, confía en Él, y Él actuará."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Proverbios 16:3",
+    "load": true,
+    "contenido": "Encomienda tus obras al Señor y tus proyectos se realizarán."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "1 Pedro 5:7",
+    "load": true,
+    "contenido": "Depositen en Él todas sus preocupaciones, porque Él cuida de ustedes."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Juan 14:1",
+    "load": true,
+    "contenido": "No se turbe su corazón; crean en Dios y crean también en mí."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Lamentaciones 3:23",
+    "load": true,
+    "contenido": "Grande es su fidelidad."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Romanos 12:12",
+    "load": true,
+    "contenido": "Alégrense en la esperanza, sean pacientes en la tribulación, perseveren en la oración."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "2 Timoteo 1:7",
+    "load": true,
+    "contenido": "Dios no nos ha dado un espíritu de temor, sino de fortaleza."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 18:18",
+    "load": true,
+    "contenido": "El Señor es mi roca, mi fortaleza y mi libertador."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santiago 1:5",
+    "load": true,
+    "contenido": "Si alguno necesita sabiduría, pídasela a Dios, y Él se la dará."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Romanos 5:8",
+    "load": true,
+    "contenido": "La esperanza no defrauda, porque el amor de Dios ha sido derramado en nuestros corazones."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Proverbios 3:22",
+    "load": true,
+    "contenido": "El Señor será tu confianza y guardará tu pie de caer."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Éxodo 14:14",
+    "load": true,
+    "contenido": "El Señor peleará por ustedes; ustedes solo confíen."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 56:8",
+    "load": true,
+    "contenido": "En Dios confío y no temo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "2 Corintios 4:4",
+    "load": true,
+    "contenido": "Estamos atribulados en todo, pero no angustiados; perplejos, pero no desesperados."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 62:24",
+    "load": true,
+    "contenido": "Solo en Dios descansa mi alma."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 55:6",
+    "load": true,
+    "contenido": "Encomienda al Señor tus preocupaciones y Él te sostendrá."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Mateo 28:21",
+    "load": true,
+    "contenido": "Yo estaré con ustedes todos los días hasta el fin del mundo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Antonio de Padua",
+    "load": true,
+    "contenido": "Cristo es el libro que debemos leer."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Teresa Benedicta de la Cruz",
+    "load": true,
+    "contenido": "Quien busca la verdad, busca a Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Lorenzo",
+    "load": true,
+    "contenido": "Mi tesoro es Cristo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Clara de Asís",
+    "load": true,
+    "contenido": "Ama totalmente a Aquel que se entregó totalmente por amor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Atanasio",
+    "load": true,
+    "contenido": "Dios se hizo hombre para que el hombre llegue a Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Basilio Magno",
+    "load": true,
+    "contenido": "Un corazón agradecido siempre encuentra motivos para alabar."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Ireneo",
+    "load": true,
+    "contenido": "La gloria de Dios es el hombre viviente."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Brígida",
+    "load": true,
+    "contenido": "Nada es imposible para quien confía plenamente en Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Gregorio Magno",
+    "load": true,
+    "contenido": "La prueba purifica el alma como el fuego al oro."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Martín de Porres",
+    "load": true,
+    "contenido": "La humildad es el camino hacia la grandeza espiritual."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Dios convierte el dolor en crecimiento si le entregas el proceso."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "No todo lo que duele es castigo; a veces es preparación."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Cuando no entiendas el camino, confía en el guía."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La gracia de Dios es suficiente incluso en tus días más débiles."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Cada amanecer es una nueva oportunidad para confiar."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La fe no siempre explica, pero siempre sostiene."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Dios trabaja en silencio cuando tú aprendes a esperar."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "El amor de Dios supera cualquier temor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Las pruebas no te destruyen, te fortalecen."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Con Dios incluso las pérdidas tienen propósito."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 4:3",
+    "load": true,
+    "contenido": "En paz me acuesto y enseguida me duermo, porque solo tú, Señor, me haces vivir tranquilo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Miqueas 7:6",
+    "load": true,
+    "contenido": "Aunque caiga, me levantaré."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Isaías 43:10",
+    "load": true,
+    "contenido": "No temas, porque yo te he redimido; te he llamado por tu nombre."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 91:1",
+    "load": true,
+    "contenido": "El que habita al abrigo del Altísimo se acoge a la sombra del Todopoderoso."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Habacuc 3:2",
+    "load": true,
+    "contenido": "El Señor es mi fortaleza."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 147:12",
+    "load": true,
+    "contenido": "Sana a los quebrantados de corazón y venda sus heridas."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 145:18",
+    "load": true,
+    "contenido": "Cerca está el Señor de los que lo invocan."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 19:19",
+    "load": true,
+    "contenido": "Que el Señor te conceda lo que tu corazón desea."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Apocalipsis 21:3",
+    "load": true,
+    "contenido": "Dios habitará con ellos y enjugará toda lágrima."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "1 Juan 4:8",
+    "load": true,
+    "contenido": "Dios es amor."
+  }
+  ,
+  {
+    "subtitulo": "",
+    "titulo": "San Juan de la Cruz",
+    "load": true,
+    "contenido": "Al atardecer de la vida, nos examinarán en el amor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Bernadette Soubirous",
+    "load": true,
+    "contenido": "No se me prometió hacerte feliz en este mundo, sino en el próximo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Maximiliano Kolbe",
+    "load": true,
+    "contenido": "El odio no es una fuerza creativa; solo el amor es creativo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Rosa de Lima",
+    "load": true,
+    "contenido": "Aparte de la cruz, no hay otra escala por donde subir al cielo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Alberto Magno",
+    "load": true,
+    "contenido": "En la dulzura de la amistad, que haya lugar para la risa."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Francisco de Sales",
+    "load": true,
+    "contenido": "Ten paciencia con todas las cosas, pero sobre todo contigo mismo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Catalina de Siena",
+    "load": true,
+    "contenido": "Si eres lo que deberías ser, prenderás fuego al mundo entero."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Josemaría Escrivá",
+    "load": true,
+    "contenido": "Que no sea tu vida una vida estéril. Sé útil. Deja poso."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Vicente de Paúl",
+    "load": true,
+    "contenido": "La caridad es el centro de todas las virtudes."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Gema Galgani",
+    "load": true,
+    "contenido": "Hazme, Jesús, vivir solo de amor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Ambrosio de Milán",
+    "load": true,
+    "contenido": "Nuestra oración sube al cielo y la misericordia de Dios baja a nosotros."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Isabel de la Trinidad",
+    "load": true,
+    "contenido": "He encontrado mi cielo en la tierra, porque el cielo es Dios y Dios está en mi alma."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Felipe Neri",
+    "load": true,
+    "contenido": "Sed buenos, si podéis."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Juan Crisóstomo",
+    "load": true,
+    "contenido": "La oración es el puerto para los que naufragan."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Ángela de Mérici",
+    "load": true,
+    "contenido": "Tened fe y esperanza firme en Dios, que Él os ayudará en todo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Jerónimo",
+    "load": true,
+    "contenido": "Ignorar las Escrituras es ignorar a Cristo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Charbel Makhlouf",
+    "load": true,
+    "contenido": "El hombre que no reza es como un animal sin razón."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santa Teresa de Los Andes",
+    "load": true,
+    "contenido": "Dios es alegría infinita."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Luis María Grignion de Montfort",
+    "load": true,
+    "contenido": "A Jesús por María."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "San Carlos Borromeo",
+    "load": true,
+    "contenido": "Las almas se conquistan con las rodillas."
+  }
+,
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "No le digas a Dios qué tan grande es tu problema, dile a tu problema qué tan grande es Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La fe no hace que las cosas sean fáciles, hace que sean posibles."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Cuando Dios cierra una puerta, es porque lo que viene es mejor que lo que dejas atrás."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Tu vida es el campo de batalla, pero la victoria le pertenece al Señor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La paz no es la ausencia de tormentas, sino la presencia de Dios en medio de ellas."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "A veces Dios no quita el obstáculo, sino que te da las fuerzas para superarlo."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Lo que Dios tiene para ti tiene tu nombre y apellido; nadie más lo puede tomar."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "No permitas que tu ansiedad sea más grande que tu confianza en el Creador."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La oración es el mejor ejercicio para fortalecer el espíritu."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Confía en los tiempos de Dios; Su reloj nunca se atrasa ni se adelanta."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Donde terminan tus fuerzas, allí comienzan las de Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La fe es ver luz con el corazón cuando tus ojos solo ven oscuridad."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Deja que Dios sea el arquitecto de tus sueños y verás resultados eternos."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Un minuto de rodillas te da la fuerza para estar todo el día de pie."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Dios no te da una carga que no puedas llevar, te da la espalda necesaria para cargarla."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La bendición que esperas está en camino, no te canses de creer."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "A veces la respuesta de Dios es 'espera', porque algo más grande se está cocinando."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "Tu proceso actual es la preparación para tu propósito futuro."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "No hay montaña tan alta que la mano de Dios no pueda ayudarte a escalar."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Reflexión",
+    "load": true,
+    "contenido": "La gratitud abre puertas que la queja mantiene cerradas."
+  }
+,
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 23:1",
+    "load": true,
+    "contenido": "El Señor es mi pastor, nada me falta."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 121:2",
+    "load": true,
+    "contenido": "Mi auxilio me viene del Señor, que hizo el cielo y la tierra."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Isaías 41:10",
+    "load": true,
+    "contenido": "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 34:18",
+    "load": true,
+    "contenido": "El Señor está cerca de los que tienen el corazón hecho pedazos."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Mateo 11:28",
+    "load": true,
+    "contenido": "Vengan a mí todos los que están cansados y agobiados, y yo los haré descansar."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Proverbios 3:5",
+    "load": true,
+    "contenido": "Confía en el Señor de todo corazón, y no te apoyes en tu propia prudencia."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Romanos 8:28",
+    "load": true,
+    "contenido": "Sabemos que Dios dispone todas las cosas para el bien de quienes lo aman."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 28:7",
+    "load": true,
+    "contenido": "El Señor es mi fuerza y mi escudo; en Él confía mi corazón."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "1 Corintios 16:14",
+    "load": true,
+    "contenido": "Hagan todo con amor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 139:14",
+    "load": true,
+    "contenido": "Te doy gracias porque soy una creación admirable."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Filipenses 4:6",
+    "load": true,
+    "contenido": "No se inquieten por nada; más bien, en toda ocasión presenten sus peticiones a Dios."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 46:1",
+    "load": true,
+    "contenido": "Dios es nuestro refugio y nuestra fuerza, nuestra ayuda segura en momentos de angustia."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Juan 8:12",
+    "load": true,
+    "contenido": "Yo soy la luz del mundo; el que me sigue no andará en tinieblas."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "2 Corintios 12:9",
+    "load": true,
+    "contenido": "Te basta mi gracia, porque mi poder se perfecciona en la debilidad."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 119:105",
+    "load": true,
+    "contenido": "Tu palabra es una lámpara a mis pies y una luz en mi camino."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Santiago 4:8",
+    "load": true,
+    "contenido": "Acérquense a Dios, y Él se acercará a ustedes."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Juan 15:5",
+    "load": true,
+    "contenido": "Yo soy la vid, ustedes las ramas; el que permanece en mí da mucho fruto."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Salmo 37:4",
+    "load": true,
+    "contenido": "Deléitate en el Señor, y Él te concederá las peticiones de tu corazón."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Efesios 6:10",
+    "load": true,
+    "contenido": "Fortalézcanse con el gran poder del Señor."
+  },
+  {
+    "subtitulo": "",
+    "titulo": "Apocalipsis 3:20",
+    "load": true,
+    "contenido": "Mira que estoy a la puerta y llamo; si alguno oye mi voz y abre, entraré en su casa."
+  }
 ]

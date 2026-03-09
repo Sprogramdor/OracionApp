@@ -1,0 +1,38 @@
+[
+  {
+    "titulo": "Los Locales",
+    "subtitulo": "La Ley de Dios",
+    "load": true,
+    "recomendacion": "Examina tu conciencia diariamente basándote en estos puntos para una vida en gracia.",
+    "imag": "assets/images/mandamientos.png",
+    "contenido": "Son las 'diez palabras' que Dios reveló a su pueblo en la montaña santa. Expresan las implicaciones del amor a Dios y al prójimo.",
+    "listado": [
+      "Amarás a Dios sobre todas las cosas.",
+      "No tomarás el nombre de Dios en vano.",
+      "Santificarás las fiestas.",
+      "Honrarás a tu padre y a tu madre.",
+      "No matarás.",
+      "No cometerás actos impuros.",
+      "No robarás.",
+      "No dirás falso testimonio ni mentirás.",
+      "No consentirás pensamientos ni deseos impuros.",
+      "No codiciarás los bienes ajenos."
+    ]
+  },
+  {
+    "titulo": "Los 7 Sacramentos",
+    "subtitulo": "Signos sensibles de la Gracia",
+    "load": true,
+    "recomendacion": "Recuerda que la Eucaristía y la Confesión son el alimento y la medicina del alma.",
+    "imag": "assets/images/sacramentos.png",
+    "contenido": "Los sacramentos son acciones de Dios con las que nos muestra el amor que tiene por sus hijos. Fueron instituidos por Cristo y confiados a la Iglesia.",
+    "listado": [
+      "Bautismo",
+      "Confirmación",
+      "Eucaristía",
+      "Penitencia (Confesión)",
+      "Unción de los enfermos",
+      "Orden Sacerdotal",
+      "Matrimonio"
+    ]
+  }]

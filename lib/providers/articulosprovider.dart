@@ -39,8 +39,9 @@ class Articulosprovider extends ChangeNotifier {
     notifyListeners();
 
     // 2. Cargar desde internet (si hay internet)
-    final online = await viewModel.cargarEventosOnline();
+    // final online = await viewModel.cargarEventosOnline();
 
+    final online = await viewModel.obtenerEventosSeguros();
     // 3. Combinar ambas listas
     _eventos = [
       ...online,
