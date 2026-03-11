@@ -60,7 +60,7 @@ class _HomeState extends State<Home> {
   }
 
   @override
-  void initState() {
+  initState() {
     super.initState();
 // Ejecutamos esto después de que se dibuje el primer frame
 
@@ -72,9 +72,24 @@ class _HomeState extends State<Home> {
 // Esto se ejecuta justo después de que se muestra la pantalla
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await NotificationService.solicitarPermisosYProgramarAlInicio(context);
-      NotificationService.mostrarAvisoBateria(context);
+
+      _comprobarYMostrarMensaje();
+
       _revisarSiVengoDeNotificacion();
     });
+  }
+
+  Future<void> _comprobarYMostrarMensaje() async {
+    final prefs = await SharedPreferences.getInstance();
+    final bool yaVisto = prefs.getBool('advert_visto') ?? false;
+
+    if (!yaVisto && mounted) {
+      // Mostramos el BottomSheet
+      NotificationService.mostrarAvisoBateria(context, false);
+
+      // Lo marcamos como visto para que no vuelva a salir
+      await prefs.setBool('advert_visto', true);
+    }
   }
 
   Future<void> _revisarSiVengoDeNotificacion() async {
@@ -166,13 +181,13 @@ class _HomeState extends State<Home> {
                   check ? "Oración del Día" : " Frase del Día",
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
+                const SizedBox(
+                  height: 20,
+                ),
                 if (oracion != null)
                   Cardosugerida(
                     or: oracion,
                   ),
-                const SizedBox(
-                  height: 20,
-                ),
                 _buildCardContent(),
                 /*if (provider2.cargado && oracion == null)
                   Cardfrases(

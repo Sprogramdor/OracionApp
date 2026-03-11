@@ -634,6 +634,11 @@ class _ReadoracionGState extends State<ReadoracionG> {
     }
 
     controller.document = Document.fromJson(oracionActual.contenido);
+    if (opcionSeleccionada == 1) {
+      controller.document = Document.fromJson(oracionActual.contenidolatin);
+    } else {
+      controller.document = Document.fromJson(oracionActual.contenido);
+    }
   }
 
   @override

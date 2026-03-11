@@ -14,6 +14,7 @@ import 'package:mi_app_oraciones/screens/eventos.dart';
 import 'package:mi_app_oraciones/screens/inicio.dart';
 import 'package:mi_app_oraciones/screens/srosario.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
+import 'package:mi_app_oraciones/views/onBoarding/onboarding_page.dart';
 import 'package:mi_app_oraciones/views/oraciones_View/newOracion.dart';
 
 import 'package:flutter_quill_extensions/flutter_quill_extensions.dart';
@@ -23,7 +24,9 @@ import 'screens/Oraciones.dart';
 import 'views/Oraciones_View/readOracion.dart';
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  final bool mostrarOnboarding;
+
+  const MyApp({super.key, required this.mostrarOnboarding});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -79,7 +82,9 @@ class _MyAppState extends State<MyApp> {
          // FlutterQuillLocalizations.delegate, // ✅ necesario
         ],*/
             supportedLocales: FlutterQuillLocalizations.supportedLocales,
-            home: const Mainapp(),
+            home: widget.mostrarOnboarding
+                ? const OnboardingPage()
+                : const Mainapp(),
             theme: ThemeData(
               textTheme: const TextTheme(),
               textSelectionTheme: const TextSelectionThemeData(

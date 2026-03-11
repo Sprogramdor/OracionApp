@@ -481,7 +481,8 @@ class _AjustessheetState extends State<Ajustessheet> {
                           ),
                           title: Text("¿No recibes las notificaciones?"),
                           onTap: () {
-                            NotificationService.mostrarAvisoBateria(context);
+                            NotificationService.mostrarAvisoBateria(
+                                context, true);
                           },
                         ),
                         const SizedBox(height: 15),

@@ -168,7 +168,7 @@ class _ReadoracionState extends State<Readoracion> {
         paddingFocus: 65, // <--- Redúcelo, ej: 2, 5 o 8.
         radius: 25, // <--- Ajusta la redondez de las esquinas
         shape: ShapeLightFocus
-            .RRect, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+            .Circle, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
         contents: [
           TargetContent(
               align: ContentAlign.top,

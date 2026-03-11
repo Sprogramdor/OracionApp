@@ -18,9 +18,14 @@ import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/services/notification_service.dart';
 
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+// Cargamos las preferencias antes de lanzar la app
+  final prefs = await SharedPreferences.getInstance();
+  final bool yaVisto = prefs.getBool('onboarding_visto') ?? false;
 
   await Future.wait([
     initializeDateFormatting('es', null),
@@ -48,7 +53,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => Articulosprovider()),
           ChangeNotifierProvider(create: (_) => Frasesprovider()),
         ],
-        child: const MyApp(),
+        child: MyApp(mostrarOnboarding: !yaVisto),
       ),
     );
   });

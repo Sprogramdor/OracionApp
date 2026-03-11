@@ -92,7 +92,6 @@ class NavigationProvider with ChangeNotifier {
   void marcarComoMostrado() {
     _misterioMostrado = true;
 
-    notifyListeners();
     // No siempre hace falta notifyListeners aquí si solo es para control interno
   }
 

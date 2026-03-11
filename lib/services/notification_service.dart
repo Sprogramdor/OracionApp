@@ -339,7 +339,10 @@ class NotificationService {
     }
   }
 
-  static void mostrarAvisoBateria(BuildContext context) {
+  static Future<void> mostrarAvisoBateria(
+      BuildContext context, bool bandera) async {
+    final prefs = await SharedPreferences.getInstance();
+
     showModalBottomSheet(
       backgroundColor: Colors.white,
       context: context,
@@ -377,7 +380,14 @@ class NotificationService {
                     style: TextStyle(fontSize: 17)),
               ),
               TextButton(
-                onPressed: () => Navigator.pop(context),
+                onPressed: () {
+                  if (bandera == false) {
+                    prefs.setBool("advert_visto", true);
+                    print("se guiardo prefe");
+                  }
+
+                  Navigator.pop(context);
+                },
                 child: const Text("Lo haré luego",
                     style: TextStyle(color: Color.fromARGB(255, 71, 70, 70))),
               ),
