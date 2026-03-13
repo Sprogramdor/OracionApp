@@ -31,7 +31,6 @@ class _OracionSugeridaViewState extends State<OracionSugeridaView> {
   bool v = false;
   @override
   Widget build(BuildContext context) {
-    final fuente = context.read<FuenteProvider>();
     final nvp = context.read<NavigationProvider>();
     final prefs = PreferencesViewModel();
     titulo = widget.ors.titulo;
@@ -151,7 +150,7 @@ class _OracionSugeridaViewState extends State<OracionSugeridaView> {
                   prefs.guardarPreferencia("recomendacionV", v);
                   nvp.changeVa(v);
                 }
-
+                print("Valor deel preference Recomendacion > $v");
                 Navigator.pop(context);
               },
               child: const Text("Aceptar",

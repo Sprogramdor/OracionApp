@@ -254,9 +254,10 @@ class _SrosarioState extends State<Srosario> {
     if (nav.currentIndex == 2 && !nav.misterioMostrado) {
       print("miserio mostrado :: ${nav.misterioMostrado}");
       if (mp.misterioDeHoy != null) {
+        nav.marcarComoMostrado();
         Future.microtask(() async {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            nav.marcarComoMostrado(); // Marcamos para que no se repita
+            // nav.marcarComoMostrado(); // Marcamos para que no se repita
           });
 
           mp.defmisterioselect = mp.misterioDeHoy!;

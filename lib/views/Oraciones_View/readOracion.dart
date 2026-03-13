@@ -165,7 +165,7 @@ class _ReadoracionState extends State<Readoracion> {
         enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
         identify: "Target 1",
         keyTarget: keymore,
-        paddingFocus: 65, // <--- Redúcelo, ej: 2, 5 o 8.
+        paddingFocus: 50, // <--- Redúcelo, ej: 2, 5 o 8.
         radius: 25, // <--- Ajusta la redondez de las esquinas
         shape: ShapeLightFocus
             .Circle, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
@@ -174,6 +174,7 @@ class _ReadoracionState extends State<Readoracion> {
               align: ContentAlign.top,
               //customPosition: CustomTargetContentPosition(bottom: 225),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Container(
                     margin: EdgeInsets.only(top: 60),
@@ -293,6 +294,19 @@ class _ReadoracionState extends State<Readoracion> {
     controller.skipRequestKeyboard = true;
     controller.ignoreFocusOnTextChange = true;
 
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      showTutorial();
+      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
+      // O mejor aún, dispara esto desde un evento del botón/navegación,
+      // no de forma automática al cargar la pantalla.
+      if (tutorial == false) {
+        tutorialCoachMark.show(context: context);
+        // navProvider.changeTuto(true);
+        print("version 3 ${tutorial}");
+        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
+      }
+    });
+
     // print('Codigo uid${widget.or!.uid}');
     ttspeak = context.read<TtsProvider>();
     Future.microtask(() async {
@@ -330,7 +344,7 @@ class _ReadoracionState extends State<Readoracion> {
     _scrollController.dispose();
   }
 
-  @override
+/*  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final navProvider = Provider.of<NavigationProvider>(context);
@@ -347,7 +361,7 @@ class _ReadoracionState extends State<Readoracion> {
         //PreferencesViewModel().obtenerPreferencia("tutoOracion");
       }
     });
-  }
+  }*/
 
   void showTutorial() {
     tutorialCoachMark = TutorialCoachMark(

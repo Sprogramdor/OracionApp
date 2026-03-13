@@ -187,7 +187,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
     _targets = [
       TargetFocus(
         enableOverlayTab: false, // Bloquea el toque en lo oscuro
-        enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
+        // enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
         identify: "Target 1",
         keyTarget: keybar,
         paddingFocus: 30,
@@ -222,7 +222,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                     ),
                     onPressed: () {
                       tutorialCoachMark.next();
-                      print("siguienteeeeeeeeeeeee");
+                      print("siguienteeeeeeeeeeeee np  ${np.tutorial2}");
                     },
                     child: Text(
                       "Siguiente",
@@ -499,6 +499,9 @@ class _ReadoracionGState extends State<ReadoracionG> {
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
     valorprefe = pref.obtenerPreferencia('recomendacionV') ?? false;
 
+    final vaprefe = pref.obtenerPreferencia('recomendacionV');
+
+    print("valor leyendo $vaprefe");
     controller.readOnly = true;
     controller.skipRequestKeyboard = true;
     controller.ignoreFocusOnTextChange = true;
@@ -512,7 +515,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
     tutorial = pref.obtenerPreferencia("tuto2") ?? np.tutorial2;
 
     _indiceActual = 0;
-    if (currentStep == 0) {
+    if (currentStep == 0 || widget.step == 0) {
       oracionActual = ora.oracionesRosario[_indiceActual];
       orlist = ora.oracionesRosario;
       print("Entre en step 0  ");
@@ -521,6 +524,20 @@ class _ReadoracionGState extends State<ReadoracionG> {
     }
 
     controller.document = Document.fromJson(oracionActual.contenido);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // navProvider.changeTuto2(tutorial);
+      showTutorial();
+      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
+      // O mejor aún, dispara esto desde un evento del botón/navegación,
+      // no de forma automática al cargar la pantalla.
+      if (tutorial == false) {
+        tutorialCoachMark.show(context: context);
+        // navProvider.changeTuto(true);
+
+        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
+      }
+    });
 
     miEstructura = [
       // Metes manualmente lo que quieras al inicio
@@ -568,6 +585,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
     }
     Future.microtask(() async {
       ttspeak.init();
+      np.changeVa(valorprefe);
     });
     setState(() {
       switch (fontSizeN) {
@@ -650,10 +668,10 @@ class _ReadoracionGState extends State<ReadoracionG> {
     super.dispose();
   }
 
-  @override
+  /* @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final navProvider = Provider.of<NavigationProvider>(context);
+    final navProvider = Provider.of<NavigationProvider>(context, listen: false);
     // Usamos addPostFrameCallback para asegurar que el widget esté pintado
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -669,7 +687,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
         //PreferencesViewModel().obtenerPreferencia("tutoOracion");
       }
     });
-  }
+  }*/
 
   void showTutorial() {
     tutorialCoachMark = TutorialCoachMark(
@@ -760,6 +778,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
       });
       print(
           "${oracionActual.titulo}+ ${oracionActual.recomendacion.isNotEmpty}");
+      print("cambio prefere > $valorprefe");
       if (oracionActual.recomendacion.isNotEmpty && !valorprefe) {
         showModalBottomSheet(
           context: context,
