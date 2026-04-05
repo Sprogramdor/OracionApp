@@ -53,6 +53,7 @@ class OracionProvider extends ChangeNotifier {
   }
 
   Future<void> cargarOraciones() async {
+    print("ejecuntando carga de oracion 1");
     cargando = true;
     cargado = false;
     notifyListeners();

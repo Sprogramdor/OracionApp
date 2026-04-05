@@ -39,7 +39,7 @@ class _CardrosarioState extends State<Cardrosario> {
   Widget build(BuildContext context) {
     pmv = context.watch<MisterioProvider>();
     final nvp = context.watch<NavigationProvider>();
-    final ora = context.watch<OracionProvider>();
+    final ora = context.read<OracionProvider>();
 
     return GestureDetector(
         onTap: () async {
