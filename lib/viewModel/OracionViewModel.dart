@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:mi_app_oraciones/models/oracion.dart';
 
@@ -201,5 +202,31 @@ class Oracionviewmodel {
     return data
         .map((e) => Oracion.fromJson(Map<String, dynamic>.from(e)))
         .toList();
+  }
+
+  Future<List<Oracion>> obtenerOracionesSeguros() async {
+    // 1. Intentar cargar lo que se descargó previamente
+    List<Oracion> eventosDescargados = await cargarOracionesOnline3();
+
+    if (eventosDescargados.isNotEmpty) {
+      print("✅ Cargando oraciones desde memoria local (descargados)");
+      return eventosDescargados;
+    }
+
+    // 2. Si no hay descargados, cargar desde Assets (El respaldo)
+    try {
+      print("📦 Cargando oraciones  desde Assets (Fallback)");
+      final String contenidoAssets =
+          await rootBundle.loadString('assets/json/oracionesbase.json');
+
+      // Usamos el mismo isolate que ya tienes para no bloquear la UI
+      final List<Oracion> eventosAssets =
+          await compute(_parseOracionesOnline, contenidoAssets);
+
+      return eventosAssets;
+    } catch (e) {
+      print("❌ Error crítico: Ni siquiera los assets oraciones cargaron: $e");
+      return []; // El último recurso es una lista vacía
+    }
   }
 }

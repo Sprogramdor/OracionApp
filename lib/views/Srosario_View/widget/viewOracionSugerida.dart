@@ -149,6 +149,7 @@ class _OracionSugeridaViewState extends State<OracionSugeridaView> {
                 if (widget.bandera) {
                   prefs.guardarPreferencia("recomendacionV", v);
                   nvp.changeVa(v);
+                  print("Guarde preference desde modal if  > $v");
                 }
                 print("Valor deel preference Recomendacion > $v");
                 Navigator.pop(context);

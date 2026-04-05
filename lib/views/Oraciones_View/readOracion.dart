@@ -166,7 +166,7 @@ class _ReadoracionState extends State<Readoracion> {
         identify: "Target 1",
         keyTarget: keymore,
         paddingFocus: 50, // <--- Redúcelo, ej: 2, 5 o 8.
-        radius: 25, // <--- Ajusta la redondez de las esquinas
+        radius: 30, // <--- Ajusta la redondez de las esquinas
         shape: ShapeLightFocus
             .Circle, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
         contents: [
@@ -209,7 +209,7 @@ class _ReadoracionState extends State<Readoracion> {
                         style: TextStyle(
                             color: AppColors.whiteColor, fontSize: 15),
                       )),
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                 ],
@@ -343,25 +343,6 @@ class _ReadoracionState extends State<Readoracion> {
     ttspeak.stop();
     _scrollController.dispose();
   }
-
-/*  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final navProvider = Provider.of<NavigationProvider>(context);
-    // Usamos addPostFrameCallback para asegurar que el widget esté pintado
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      showTutorial();
-      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
-      // O mejor aún, dispara esto desde un evento del botón/navegación,
-      // no de forma automática al cargar la pantalla.
-      if (tutorial == false) {
-        tutorialCoachMark.show(context: context);
-        // navProvider.changeTuto(true);
-        print("version 3 ${tutorial}");
-        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
-      }
-    });
-  }*/
 
   void showTutorial() {
     tutorialCoachMark = TutorialCoachMark(

@@ -16,6 +16,7 @@ import 'package:mi_app_oraciones/providers/ttsprovider.dart';
 import 'package:mi_app_oraciones/utils/colors.dart';
 import 'package:mi_app_oraciones/viewModel/OracionViewModel.dart';
 import 'package:mi_app_oraciones/viewModel/sharedPreference.dart';
+import 'package:mi_app_oraciones/views/Oraciones_View/readOracion.dart';
 import 'package:mi_app_oraciones/views/Oraciones_View/widget/cardOracion.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -222,18 +223,27 @@ class _OracionesState extends State<Oraciones>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final navProvider = Provider.of<NavigationProvider>(context);
+
+    final navProvider = Provider.of<NavigationProvider>(context, listen: false);
     // Usamos addPostFrameCallback para asegurar que el widget esté pintado
     WidgetsBinding.instance.addPostFrameCallback((_) {
       showTutorial();
-      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
-      // O mejor aún, dispara esto desde un evento del botón/navegación,
-      // no de forma automática al cargar la pantalla.
+
       if (navProvider.currentIndex == 1 && navProvider.tutorial == false) {
         tutorialCoachMark.show(context: context);
-        // navProvider.changeTuto(true);
-// print(navProvider.tutorial);
-        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
+      }
+
+      if (navProvider.currentIndex != 1 && _scrollController.hasClients) {
+        _scrollController.jumpTo(0);
+      }
+
+      if (navProvider.currentIndex != 1) {
+        FocusManager.instance.primaryFocus?.unfocus();
+        controller.clear(); // limpiar texto
+        FocusScope.of(context).unfocus(); // quitar focus
+        Provider.of<OracionProvider>(context, listen: false)
+            .setQuery(''); // limpiar filtro
+        setState(() {}); // refrescar para ocultar la X
       }
     });
   }
@@ -452,10 +462,34 @@ class _OracionesState extends State<Oraciones>
                     controller: _scrollController,
                     itemBuilder: (_, i) {
                       final o = provider.oracionesFiltradas[i];
-                      return Cardoracion(
-                        orc: o,
-                        titulo: o.titulo,
-                      );
+                      return GestureDetector(
+                          onTap: () async {
+                            // 1. Quitar el teclado
+                            FocusManager.instance.primaryFocus?.unfocus();
+
+                            // 2. Limpiar el texto del buscador y el filtro del Provider
+                            controller.clear();
+                            provider.setQuery(
+                                ''); // Suponiendo que 'provider' es el OracionProvider
+
+                            // 3. Refrescar la UI para que desaparezca el icono de la 'X'
+                            setState(() {});
+
+                            // 4. (Opcional) Un pequeño delay para que la animación del teclado no se vea brusca
+                            await Future.delayed(Duration(milliseconds: 100));
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => Readoracion(or: o),
+                              ),
+                            );
+                            // 5. Ahora sí, puedes dejar que el Card haga su navegación
+                            // o navegar tú manualmente si el Card no lo hace.
+                          },
+                          child: Cardoracion(
+                            orc: o,
+                            titulo: o.titulo,
+                          ));
                     },
                   );
                 },
@@ -488,6 +522,12 @@ class _OracionesState extends State<Oraciones>
                 if (await Vibration.hasVibrator()) {
                   Vibration.vibrate(duration: 20, amplitude: 128);
                 }
+                FocusManager.instance.primaryFocus?.unfocus();
+                controller.clear(); // limpiar texto
+                FocusScope.of(context).unfocus(); // quitar focus
+                Provider.of<OracionProvider>(context, listen: false)
+                    .setQuery(''); // limpiar filtro
+                setState(() {}); // refrescar para ocultar la X
                 Navigator.pushNamed(context, '/Noracion');
               },
               child: _showLargeButton

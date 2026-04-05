@@ -7,6 +7,7 @@ import 'package:xml/xml.dart';
 import '../models/evangelio.dart';
 
 class EvengalioviewModel {
+/*
   Future<List<Map<String, String>>> fetchRssFeed() async {
     final url =
         Uri.parse('https://www.vaticannews.va/es/evangelio-de-hoy.rss.xml');
@@ -45,8 +46,10 @@ class EvengalioviewModel {
       isLoading = true;
       error = null;
 
+      //  final url =Uri.parse("https://www.vaticannews.va/es/evangelio-de-hoy.rss.xml");
       final url =
-          Uri.parse("https://www.vaticannews.va/es/evangelio-de-hoy.rss.xml");
+          Uri.parse("https://rss.evangelizo.org/rss/v2/evangelizo_rss-sp.xml");
+
       final response = await http.get(url);
 
       if (response.statusCode != 200) {
@@ -87,182 +90,6 @@ class EvengalioviewModel {
     } finally {
       isLoading = false;
     }
-  }
-
-  EvangelioData _separarDescripcion2(String descripcionHtml) {
-    const marcadorEvangelio = '<p>Lectura del santo';
-    final indexEvangelio = descripcionHtml.indexOf(marcadorEvangelio);
-
-    if (indexEvangelio == -1) {
-      return EvangelioData(
-        lecturaDelDia: descripcionHtml,
-        santoEvangelio: '',
-        reflexion: '',
-      );
-    }
-
-    final lectura = descripcionHtml.substring(0, indexEvangelio);
-    final resto = descripcionHtml.substring(indexEvangelio);
-
-    // Buscar el último <p> en el resto (para identificar inicio de la reflexión)
-    final indexUltimoP = resto.lastIndexOf('<p>');
-
-    if (indexUltimoP == -1 || indexUltimoP < 50) {
-      // Si no hay <p> o es demasiado cerca del inicio, asumimos sin reflexión
-      return EvangelioData(
-        lecturaDelDia: lectura,
-        santoEvangelio: resto,
-        reflexion: '',
-      );
-    }
-
-    final evangelio = resto.substring(0, indexUltimoP);
-    final reflexion = resto.substring(indexUltimoP);
-
-    return EvangelioData(
-      lecturaDelDia: lectura,
-      santoEvangelio: evangelio,
-      reflexion: reflexion,
-    );
-  }
-
-  EvangelioData _separarDescripcion3(String descripcionHtml) {
-    const marcadorEvangelio = '<p>Lectura del santo';
-    final indexEvangelio = descripcionHtml.indexOf(marcadorEvangelio);
-
-    if (indexEvangelio == -1) {
-      // Si no se encuentra el evangelio, asumimos todo como lectura
-      return EvangelioData(
-        lecturaDelDia: descripcionHtml.trim(),
-        santoEvangelio: '',
-        reflexion: '',
-      );
-    }
-
-    // Separar lectura
-    final lectura = descripcionHtml.substring(0, indexEvangelio).trim();
-
-    // Resto que incluye evangelio y posiblemente reflexión
-    final resto = descripcionHtml.substring(indexEvangelio).trim();
-
-    // Buscar el cierre del último </p>
-    final indexUltimoCierre = resto.lastIndexOf('</p>');
-
-    if (indexUltimoCierre == -1) {
-      // Si no hay cierre, devolvemos todo como evangelio
-      return EvangelioData(
-        lecturaDelDia: lectura,
-        santoEvangelio: resto,
-        reflexion: '',
-      );
-    }
-
-    // Cortamos justo al final del último </p>
-    final evangelioCompleto = resto.substring(0, indexUltimoCierre + 4).trim();
-    final posibleReflexion = resto.substring(indexUltimoCierre + 4).trim();
-
-    // Solo separamos si hay reflexión real (más de 20 caracteres o contiene palabras clave)
-    final bool hayReflexion = posibleReflexion.length > 20 ||
-        posibleReflexion.toLowerCase().contains('reflexión');
-
-    return EvangelioData(
-      lecturaDelDia: lectura,
-      santoEvangelio: evangelioCompleto,
-      reflexion: hayReflexion ? posibleReflexion : '',
-    );
-  }
-
-  EvangelioData _separarDescripcion5(String descripcionHtml) {
-    final regexFinReflexion = RegExp(r'\(\d{4}\)\s*</p>', caseSensitive: false);
-    final match = regexFinReflexion.firstMatch(descripcionHtml);
-
-    String lecturaYEvangelioHtml = descripcionHtml;
-    String reflexionHtml = '';
-
-    if (match != null) {
-      final finIndex = match.end;
-      lecturaYEvangelioHtml = descripcionHtml.substring(0, finIndex).trim();
-      reflexionHtml = descripcionHtml.substring(finIndex).trim();
-    }
-
-    // Buscar el inicio del Evangelio
-    final indexEvangelio = lecturaYEvangelioHtml
-        .toLowerCase()
-        .indexOf("lectura del santo evangelio");
-
-    if (indexEvangelio == -1) {
-      // No hay evangelio, todo es lectura
-      return EvangelioData(
-        lecturaDelDia: lecturaYEvangelioHtml,
-        santoEvangelio: '',
-        reflexion: reflexionHtml,
-      );
-    }
-
-    final lecturaDelDia =
-        lecturaYEvangelioHtml.substring(0, indexEvangelio).trim();
-    final santoEvangelio =
-        lecturaYEvangelioHtml.substring(indexEvangelio).trim();
-
-    return EvangelioData(
-      lecturaDelDia: lecturaDelDia,
-      santoEvangelio: santoEvangelio,
-      reflexion: reflexionHtml,
-    );
-  }
-
-  EvangelioData _separarDescripcion6(String descripcionHtml) {
-    const marcadorEvangelio = '<p>Lectura del santo';
-    final indexEvangelio = descripcionHtml.indexOf(marcadorEvangelio);
-
-    if (indexEvangelio == -1) {
-      return EvangelioData(
-        lecturaDelDia: descripcionHtml,
-        santoEvangelio: '',
-        reflexion: '',
-      );
-    }
-
-    final lectura = descripcionHtml.substring(0, indexEvangelio);
-    final resto = descripcionHtml.substring(indexEvangelio);
-
-    // Buscar el cierre del evangelio (por el patrón 2025)</p>)
-    final regexFecha = RegExp(r'\(\d{4}\)\s*</p>', caseSensitive: false);
-    final matchFecha = regexFecha.firstMatch(resto);
-
-    if (matchFecha == null) {
-      // No hay reflexión
-      return EvangelioData(
-        lecturaDelDia: lectura.trim(),
-        santoEvangelio: resto.trim(),
-        reflexion: '',
-      );
-    }
-
-    // Desde el final de la fecha buscamos el inicio del párrafo anterior
-    final finReflexion = matchFecha.end;
-    final antesDeReflexion = resto.substring(0, finReflexion);
-
-    // Buscar el <p> más cercano antes del match para identificar inicio de la reflexión
-    final indexInicioReflexion = antesDeReflexion.lastIndexOf('<p>');
-
-    if (indexInicioReflexion == -1) {
-      // Si no se encuentra el <p>, tratamos todo como evangelio
-      return EvangelioData(
-        lecturaDelDia: lectura.trim(),
-        santoEvangelio: resto.trim(),
-        reflexion: '',
-      );
-    }
-
-    final evangelio = resto.substring(0, indexInicioReflexion);
-    final reflexion = resto.substring(indexInicioReflexion);
-
-    return EvangelioData(
-      lecturaDelDia: lectura.trim(),
-      santoEvangelio: evangelio.trim(),
-      reflexion: reflexion.trim(),
-    );
   }
 
   EvangelioData _separarDescripcion(String descripcionHtml) {
@@ -343,6 +170,119 @@ class EvengalioviewModel {
     return meses[mes] ?? 0;
   }
 
+
+
+
+
+*/
+  EvangelioData? evangelio;
+  bool isLoading = true;
+  String? error;
+
+  Future<void> fetchEvangelioDelDia() async {
+    final now = DateTime.now();
+    final dia = now.day.toString(); // "26"
+    // Mapeo de meses en español para coincidir con el XML
+    final meses = [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre"
+    ];
+    final mesNombre = meses[now.month - 1]; // "Marzo"
+
+    try {
+      isLoading = true;
+      error = null;
+      evangelio = null; // Reiniciar antes de buscar
+
+      final url =
+          Uri.parse("https://rss.evangelizo.org/v2/evangelizo_rss-sp.xml");
+      final response = await http.get(url);
+
+      if (response.statusCode != 200) {
+        throw Exception("Error de red: ${response.statusCode}");
+      }
+
+      final decoded = utf8.decode(response.bodyBytes);
+      final document = XmlDocument.parse(decoded);
+      final items = document.findAllElements("item");
+
+      // Variables para guardar lo que encontremos
+      String? lectioTexto;
+      String? evangelioTexto;
+
+      for (final item in items) {
+        final title = item.getElement("title")?.innerText ?? "";
+        final category = item.getElement("category")?.innerText ?? "";
+
+        // 1. Validar si el item es de HOY
+        if (title.contains(dia) &&
+            title.toLowerCase().contains(mesNombre.toLowerCase())) {
+          // --- NUEVA LÓGICA PARA EXTRAER LA CITA ---
+          // Dividimos el título por los ":"
+          // Partes[0] = "Jueves, 26 De Marzo "
+          // Partes[1] = " Libro de Génesis 17,3-9. "
+          List<String> partesTitulo = title.split(':');
+          String citaBiblica = "";
+
+          if (partesTitulo.length > 1) {
+            citaBiblica = partesTitulo[1].trim(); // Limpiamos espacios extra
+          }
+          // -----------------------------------------
+
+          // 2. Filtrar categorías y concatenar la cita al inicio
+          if (category == "LECTIO 1") {
+            final cuerpoLectura =
+                item.getElement("description")?.innerText.trim() ?? "";
+            // Agregamos la cita, un salto de línea doble y el cuerpo
+            lectioTexto = "$citaBiblica\n\n$cuerpoLectura";
+          } else if (category == "EVANGELIUM") {
+            final cuerpoEvangelio =
+                item.getElement("description")?.innerText.trim() ?? "";
+            // Agregamos la cita, un salto de línea doble y el cuerpo
+            evangelioTexto = "$citaBiblica\n\n$cuerpoEvangelio";
+          }
+        }
+      }
+
+      // 3. Formatear el resultado final
+      if (lectioTexto != null || evangelioTexto != null) {
+        // Aquí usas tu lógica de 'EvangelioData' o '_separarDescripcion'
+        // Por ejemplo, si quieres combinar ambos:
+        final descripcionCompleta =
+            "${lectioTexto ?? ''}\n\n${evangelioTexto ?? ''}";
+
+        // Si tu clase EvangelioData tiene campos separados, asígnale los valores:
+        evangelio = EvangelioData(
+            lecturaDelDia: lectioTexto ?? "",
+            santoEvangelio: evangelioTexto ?? "",
+            reflexion: ""
+            // ... otros campos
+            );
+      }
+
+      if (evangelio == null) {
+        throw Exception("No se encontraron lecturas para hoy.");
+      }
+    } catch (e) {
+      error = e.toString();
+      print("Error: $e");
+    } finally {
+      isLoading = false;
+      // Si estás en un StatefulWidget, recuerda llamar a setState(() {});
+    }
+  }
+
+//---------------------------------------------------------------------
   Future<void> inicializarEvangelio() async {
     final prefs = PreferencesViewModel();
     final String today = DateTime.now().toIso8601String().substring(0, 10);
@@ -360,7 +300,6 @@ class EvengalioviewModel {
           reflexion: 'reflexion');
 
       isLoading = false;
-      //evangelio = Evangelio.fromJson(jsonData);
     } else {
       print('llamnado a la web uwu');
       // Llamar a la web

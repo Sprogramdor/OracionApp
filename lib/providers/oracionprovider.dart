@@ -59,7 +59,9 @@ class OracionProvider extends ChangeNotifier {
     final locales = await viewModel.cargarOracionesDesdeArchivos2();
 
     // 2. Cargar desde internet (si hay internet)
-    final online = await viewModel.cargarOracionesOnline3();
+    final online = await viewModel.obtenerOracionesSeguros();
+
+    // viewModel.cargarOracionesOnline3();
 
     // 3. Combinar ambas listas
     _oraciones = [

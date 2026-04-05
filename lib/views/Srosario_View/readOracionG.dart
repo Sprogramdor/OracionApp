@@ -70,6 +70,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
   late String titulo;
   late String tip;
   late int paso;
+  int st = 0;
+  int cave = 0;
 
   bool _visib = true;
   // TTSManager tts = TTSManager();
@@ -533,9 +535,6 @@ class _ReadoracionGState extends State<ReadoracionG> {
       // no de forma automática al cargar la pantalla.
       if (tutorial == false) {
         tutorialCoachMark.show(context: context);
-        // navProvider.changeTuto(true);
-
-        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
       }
     });
 
@@ -665,29 +664,9 @@ class _ReadoracionGState extends State<ReadoracionG> {
     _indiceActual = 0;
     _scrollController.dispose();
     currentStep = 0;
+    cave = 1;
     super.dispose();
   }
-
-  /* @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final navProvider = Provider.of<NavigationProvider>(context, listen: false);
-    // Usamos addPostFrameCallback para asegurar que el widget esté pintado
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      // navProvider.changeTuto2(tutorial);
-      showTutorial();
-      // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
-      // O mejor aún, dispara esto desde un evento del botón/navegación,
-      // no de forma automática al cargar la pantalla.
-      if (tutorial == false) {
-        tutorialCoachMark.show(context: context);
-        // navProvider.changeTuto(true);
-        print("version 2 ${navProvider.tutorial2}");
-        //PreferencesViewModel().obtenerPreferencia("tutoOracion");
-      }
-    });
-  }*/
 
   void showTutorial() {
     tutorialCoachMark = TutorialCoachMark(
@@ -743,7 +722,9 @@ class _ReadoracionGState extends State<ReadoracionG> {
         // 1. Cambiamos el contenido del Quill Controller
         //--------Esta linea debe actualizar con el provider de ListaReproduccion ------------------
         oracionActual = orlist[_indiceActual];
-
+        if (_indiceActual == 0) {
+          cave = 0;
+        }
         controller.document = Document.fromJson(oracionActual.contenido);
         print("indice :${_indiceActual}");
         print(oracionActual.uid);
@@ -779,6 +760,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
       print(
           "${oracionActual.titulo}+ ${oracionActual.recomendacion.isNotEmpty}");
       print("cambio prefere > $valorprefe");
+
       if (oracionActual.recomendacion.isNotEmpty && !valorprefe) {
         showModalBottomSheet(
           context: context,
@@ -1069,7 +1051,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
     _indiceActual = nvp.rIndex;
     currentStep = nvp.currentStepp;
     oracionActual = orlist[_indiceActual];
-    valorprefe = nvp.currentVa;
+    cave = nvp.rIndex;
+    //valorprefe = nvp.currentVa;--------------
 
     if (nvp.controllervalue) {
       controller.document = Document.fromJson(oracionActual.contenido);
@@ -1189,10 +1172,10 @@ class _ReadoracionGState extends State<ReadoracionG> {
                         backgroundSelectedColor: colorRead.switchkcolor,
                       ),
                       margin: const EdgeInsets.only(
-                          left: 10, right: 8, top: 10, bottom: 10),
-                      height: 50,
+                          left: 10, right: 10, top: 10, bottom: 10),
+                      height: 60,
                       padding: const EdgeInsets.all(5),
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(6),
                       selectedTextStyle: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: colorRead.fontcolortS,
@@ -1262,6 +1245,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                     }
                                     if (_indiceActual > 0) {
                                       _cambiarPagina(_indiceActual - 1, nvp);
+                                      bajarpasos();
                                     }
                                   })),
                           SingleChildScrollView(
@@ -1362,6 +1346,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                     pag = true;
                                   });
                                   _cambiarPagina(_indiceActual + 1, nvp);
+                                  contadorpasos();
                                 }),
                           if (_indiceActual == orlist.length - 1)
                             ElevatedButton(
@@ -1370,6 +1355,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                                   Vibration.vibrate(
                                       duration: 30, amplitude: 128);
                                 }
+
                                 print(
                                     "impro currentpaso +1: ${nvp.currentPaso + 1}");
                                 print("imprime provider : ${nvp.currentStepp}");
@@ -1379,8 +1365,13 @@ class _ReadoracionGState extends State<ReadoracionG> {
 
                                 if ((nvp.currentPaso + 1) <= 6) {
                                   _cambiarPagina(_indiceActual + 1, nvp);
+
+                                  setState(() {
+                                    cave = 0;
+                                    _scrollController.jumpTo(0);
+                                  });
                                   print("entre en el if 111");
-                                  int st = currentStep == 0
+                                  st = currentStep == 0
                                       ? 1
                                       : nvp.currentPaso + 1;
                                   cargarStep(st, nvp);
@@ -1815,7 +1806,91 @@ class _ReadoracionGState extends State<ReadoracionG> {
                       ),
                     ),
                   ),
+//----------------------------------------------- Contador de ave marias --------------------------
+                if (oracionActual.uid == "s5" && (st >= 1 && st <= 5))
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                          right: 230,
+                          left: 10,
+                          bottom:
+                              10), // Ajusta este valor para que quede justo ARRIBA del bottomNavigationBar
+                      child: ClipRRect(
+                        // 👈 CAMBIO AQUÍ: Usa ClipRRect para recortar el desenfoque
+                        borderRadius: BorderRadius.circular(25),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                          child: Container(
+                            decoration: BoxDecoration(
+                                boxShadow: [
+                                  BoxShadow(
+                                    blurStyle: BlurStyle.normal,
+                                    color: Colors.black
+                                        .withOpacity(0.06), // Sombra muy suave
+                                    blurRadius: 20, // Qué tan difuminada es
+                                    offset: const Offset(0,
+                                        -5), // EL TRUCO: -5 hace que la sombra suba
+                                  )
+                                ],
+                                color: const Color.fromARGB(255, 231, 228, 228)
+                                    .withOpacity(0.3),
+                                borderRadius: BorderRadius.circular(25),
+                                border: const Border(
+                                  top: BorderSide(
+                                      color: Color.fromARGB(27, 15, 15, 15)),
+                                )),
+                            child: CircleAvatar(
+                                foregroundColor: colorRead.fontcolort,
+                                backgroundColor: Color.fromARGB(6, 39, 39, 39),
+                                radius: 30,
+                                child: Text(
+                                  "$cave/${contador()}",
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold),
+                                )),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             )));
+  }
+
+  int contador() {
+    int nc = 0;
+
+    for (var or in orlist) {
+      if (or.uid == "s5") {
+        nc = nc + 1;
+      }
+    }
+
+    return nc;
+  }
+
+  void contadorpasos() {
+    setState(() {
+      if ((_indiceActual >= 1 && _indiceActual <= 11) &&
+          currentStep >= 1 &&
+          currentStep <= 5) {
+        if (cave <= 11) {
+          cave = cave + 1;
+        }
+      }
+    });
+  }
+
+  void bajarpasos() {
+    setState(() {
+      if (oracionActual.uid == "s5" &&
+          (_indiceActual >= 1 && _indiceActual <= 10) &&
+          currentStep >= 1 &&
+          currentStep <= 5) {
+        cave = cave - 1;
+      }
+    });
   }
 }

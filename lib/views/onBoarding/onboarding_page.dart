@@ -13,6 +13,13 @@ class OnboardingPage extends StatelessWidget {
       // 1. Configuración de las páginas
       pages: [
         PageViewModel(
+          title: "Bienvenido a Paz y Bien",
+          body:
+              "Te acompañamos en tu camino de fe a través de nuestras herramientas de oración",
+          image: _buildImage('anime3.gif', 170, 140, BoxFit.contain),
+          decoration: _getPaginaStyle(35),
+        ),
+        PageViewModel(
           title: "Vida de Oración",
           body:
               "Encuentra el consuelo en la oración diaria. Accede a nuestra colección o guarda tus propias peticiones para tenerlas siempre a mano.",
