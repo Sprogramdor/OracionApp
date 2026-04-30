@@ -37,7 +37,7 @@ class _CardrosarioState extends State<Cardrosario> {
 
   @override
   Widget build(BuildContext context) {
-    pmv = context.watch<MisterioProvider>();
+    pmv = context.read<MisterioProvider>();
     final nvp = context.watch<NavigationProvider>();
     final ora = context.read<OracionProvider>();
 

@@ -139,6 +139,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final saludo = obtenerSaludo();
     final provider = Provider.of<OracionProvider>(context);
+
     final oracion = provider.oracionSugerida;
     final provider2 = Provider.of<Frasesprovider>(context);
 

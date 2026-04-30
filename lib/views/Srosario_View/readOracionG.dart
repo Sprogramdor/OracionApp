@@ -88,7 +88,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
   bool _isAnimating = false; // El guardián
 
   late bool tutorial;
-
+  late bool tutorialRe;
+  GlobalKey keyReco = GlobalKey();
   GlobalKey keybar = GlobalKey();
   final GlobalKey keynext = GlobalKey();
   final GlobalKey keycuentas = GlobalKey();
@@ -97,6 +98,8 @@ class _ReadoracionGState extends State<ReadoracionG> {
   final GlobalKey keymore = GlobalKey();
   late List<TargetFocus> _targets;
   late TutorialCoachMark tutorialCoachMark;
+  late List<TargetFocus> _targets2;
+  late TutorialCoachMark tutorialCoachMark2;
 
   Future<void> tryopenTtsSettings(BuildContext context) async {
     if (!Platform.isAndroid) {
@@ -498,8 +501,71 @@ class _ReadoracionGState extends State<ReadoracionG> {
       ),
     ];
 
+    _targets2 = [
+      TargetFocus(
+        enableOverlayTab: false, // Bloquea el toque en lo oscuro
+        enableTargetTab: false, // BLOQUEA el toque en el foco (el botón real)
+        identify: "Target re",
+        keyTarget: keyReco,
+        paddingFocus: 2, // <--- Redúcelo, ej: 2, 5 o 8.
+        radius: 10, // <--- Ajusta la redondez de las esquinas
+        shape: ShapeLightFocus
+            .Circle, // <--- Tip PRO: Usa RRect para que se adapte a la forma rectangular del botón
+        contents: [
+          TargetContent(
+              align: ContentAlign.right,
+              //customPosition: CustomTargetContentPosition(bottom: 225),
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 60),
+                    child: Text(
+                      "Pulsa aqui para ver Recomendaciones sobre las oraciones",
+                      style: TextStyle(
+                          color: AppColors.active,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor:
+                          Colors.blueAccent, // ¡Aquí va el color de fondo!
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10), // Un poco de aire
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8), // Bordes redondeados
+                      ),
+                    ),
+                    onPressed: () {
+                      PreferencesViewModel().guardarPreferencia("tutoRe", true);
+                      print("Termine");
+                      //  providernv.changeTuto(true);
+                      np.changerecomens(true);
+
+                      setState(() {
+                        tutorialRe = true;
+                      });
+                      tutorialCoachMark2.finish();
+                    },
+                    child: Text(
+                      "Entendido",
+                      style:
+                          TextStyle(color: AppColors.whiteColor, fontSize: 15),
+                    ),
+                  )
+                ],
+              )),
+        ],
+      ),
+    ];
+
     fontSizeN = pref.obtenerPreferencia('FontSize') ?? 18;
-    valorprefe = pref.obtenerPreferencia('recomendacionV') ?? false;
+    //valorprefe = pref.obtenerPreferencia('recomendacionV') ?? false;
 
     final vaprefe = pref.obtenerPreferencia('recomendacionV');
 
@@ -514,7 +580,10 @@ class _ReadoracionGState extends State<ReadoracionG> {
     np = context.read<NavigationProvider>();
     currentStep = np.currentStepp;
 
+    valorprefe = pref.obtenerPreferencia('recomendacionV') ?? np.currentVa;
+
     tutorial = pref.obtenerPreferencia("tuto2") ?? np.tutorial2;
+    tutorialRe = pref.obtenerPreferencia("tutoRe") ?? np.tutorialreco;
 
     _indiceActual = 0;
     if (currentStep == 0 || widget.step == 0) {
@@ -680,6 +749,18 @@ class _ReadoracionGState extends State<ReadoracionG> {
     );
   }
 
+  void showTutorial2() {
+    tutorialCoachMark2 = TutorialCoachMark(
+      targets: _targets2,
+      hideSkip: true,
+      colorShadow:
+          const Color.fromARGB(255, 52, 79, 125), // Color del fondo oscuro
+      onClickTarget: (target) {
+        print("Clic en: ${tutorialRe}");
+      },
+    );
+  }
+
   void _mostrarSelectorDeFuente(BuildContext context) {
     // _mostrarSelectorDeFuente(context);
     showModalBottomSheet(
@@ -742,11 +823,13 @@ class _ReadoracionGState extends State<ReadoracionG> {
           _visib = false;
         }
 
-        if (oracionActual.uid == "s15" && currentStep > 2) {
-          oracionActual.recomendacion = "";
+        /*   if (oracionActual.uid == "s15" && currentStep > 1) {
+          // oracionActual.recomendacion = "";
           print("entre 3 limpíar");
-          _visib = false;
-        }
+          nvp.changeVa(false);
+
+          //_visib = false;
+        }*/
         //borra para los demas uwu -------
         // Liberamos el bloqueo justo después de que termine la animación
         Future.delayed(const Duration(milliseconds: 700), () {
@@ -771,7 +854,21 @@ class _ReadoracionGState extends State<ReadoracionG> {
             bandera: true,
             ors: oracionActual,
           ),
-        );
+        ).whenComplete(() {
+          // <--- Agregamos los paréntesis y la llave de apertura
+          print("deberia mpstrar ttrial ");
+          if (oracionActual.uid == "s5" && currentStep == 0) {
+            print("deberia mpstrar ttrial 2");
+
+            showTutorial2();
+            // IMPORTANTE: Aquí deberías verificar si la página está realmente "visible"
+            // O mejor aún, dispara esto desde un evento del botón/navegación,
+            // no de forma automática al cargar la pantalla.
+            if (tutorialRe == false) {
+              tutorialCoachMark2.show(context: context);
+            }
+          }
+        }); // <--- Cerramos la función anónima y el whenComplete
       }
     } else if (nuevoIndice >= orlist.length) {
       nvp.changeIndex(0);
@@ -1052,7 +1149,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
     currentStep = nvp.currentStepp;
     oracionActual = orlist[_indiceActual];
     cave = nvp.rIndex;
-    //valorprefe = nvp.currentVa;--------------
+    valorprefe = nvp.currentVa;
 
     if (nvp.controllervalue) {
       controller.document = Document.fromJson(oracionActual.contenido);
@@ -1764,6 +1861,7 @@ class _ReadoracionGState extends State<ReadoracionG> {
                         child: BackdropFilter(
                           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                           child: Container(
+                            key: keyReco, //llave reco
                             decoration: BoxDecoration(
                                 boxShadow: [
                                   BoxShadow(

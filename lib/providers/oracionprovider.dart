@@ -72,10 +72,28 @@ class OracionProvider extends ChangeNotifier {
     cargando = false;
     cargado = true;
 
-    configurarFlujoInicial();
-    configurarFlujomedio();
-    configurarFlujofinal();
-    configurhorario();
+    notifyListeners();
+  }
+
+  Future<void> operaciones() async {
+    if (_oraciones.isNotEmpty) {
+      print("ejecutando por llena la lista uwu");
+      configurarFlujoInicial();
+      configurarFlujomedio();
+      configurarFlujofinal();
+
+      configurhorario();
+    } else {
+      print("ejecutando por false uwu");
+      cargarOraciones();
+
+      configurarFlujoInicial();
+      configurarFlujomedio();
+      configurarFlujofinal();
+
+      configurhorario();
+    }
+
     notifyListeners();
   }
 
@@ -90,7 +108,12 @@ class OracionProvider extends ChangeNotifier {
 
     if (ft == 0) {
       await cargarOraciones();
+      print("ejecuta primer cargado con if FT ");
       await prefs.setInt("firsTimes", 1);
+    }
+
+    if (_oraciones.isEmpty) {
+      await cargarOraciones();
     }
 
     notifyListeners();
@@ -103,6 +126,7 @@ class OracionProvider extends ChangeNotifier {
         bandera: bandera,
         iduid: o.uid);
     await cargarOraciones();
+    print("ejecuta addoracio y cargaroraciones");
     notifyListeners();
     return br;
   }
@@ -121,6 +145,7 @@ class OracionProvider extends ChangeNotifier {
     bool bandera = await viewModel.borrarOracionPorId(id);
 
     await cargarOraciones();
+    print("ejecuta eliminar coon cargar ");
     notifyListeners();
     return bandera;
   }
@@ -161,6 +186,7 @@ class OracionProvider extends ChangeNotifier {
     List<Oracion> listaR = [];
 
     listaR = _flujoActual;
+    print("size de oraciones rosario i > ${listaR.length}");
 
     return listaR;
   }
@@ -170,7 +196,7 @@ class OracionProvider extends ChangeNotifier {
     List<Oracion> listaR = [];
 
     listaR = _flujoActualm;
-
+    print("size de oraciones Media i > ${listaR.length}");
     return listaR;
   }
 
@@ -197,15 +223,18 @@ class OracionProvider extends ChangeNotifier {
     List<Oracion> listaR = [];
 
     listaR = _flujoActual;
-
+    print("todo rosario sin if: ${listaR.length}");
     if (_step == 0) {
       listaR = _flujoActual;
+      print("todo rosario step 0: ${listaR.length}");
     }
     if (_step >= 1 && _step <= 5) {
       listaR = _flujoActualm;
+      print("todo rosario step 1 -5: ${listaR.length}");
     }
     if (_step > 5) {
       listaR = _flujoActualf;
+      print("todo rosario step 6: ${listaR.length}");
     }
 
     return listaR;

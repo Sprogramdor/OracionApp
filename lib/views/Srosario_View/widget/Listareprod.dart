@@ -25,7 +25,7 @@ class ListareprodSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final nvp = context.watch<NavigationProvider>();
-    final or = context.watch<OracionProvider>();
+    final or = context.read<OracionProvider>();
 
     return DraggableScrollableSheet(
       initialChildSize: 0.6, // Casi toda la pantalla

@@ -44,7 +44,7 @@ class NotificationService {
           final titulo = partes[1].split(':');
 
           print("ide de encontrada ${titulo[1]}");
-          final orc = OracionProvider.instance.obtenerOracionid(titulo[1]);
+          // final orc = OracionProvider.instance.obtenerOracionid(titulo[1]);
 
 // Le damos un respiro al sistema para que traiga la app al frente
           /*  Future.delayed(const Duration(milliseconds: 800), () {

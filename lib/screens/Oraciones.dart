@@ -200,7 +200,13 @@ class _OracionesState extends State<Oraciones>
 
       await Future.wait([
         provider4.inicializar(), //misterios
-        provider.descaOraciones(), //oraciones
+        // Creamos una función anónima asíncrona para estos dos:
+        () async {
+          await provider.descaOraciones(); // 1. Descarga
+          await provider.operaciones(); // 2. Procesa (solo cuando termina el 1)
+        }(),
+        //provider.descaOraciones(), //oraciones
+        //provider.operaciones(),
         provider2.descaOraciones(), //eventos
         provider3.descaOraciones(), // Santos
         providerFrases.inicializar2()

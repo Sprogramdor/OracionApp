@@ -10,10 +10,14 @@ class NavigationProvider with ChangeNotifier {
   bool _tutorial = false;
   bool _tutorial2 = false;
   bool _tutorial3 = false;
+  bool _prefSV = false;
+  bool _tutorialreco = false;
 
   bool get tutorial => _tutorial;
   bool get tutorial2 => _tutorial2;
   bool get tutorial3 => _tutorial3;
+  bool get tutorialreco => _tutorialreco;
+  bool get prefSV => _prefSV;
 
   bool get currentVa => _currentVa;
   bool _misterioMostrado = false; // 👈 El control de "un solo uso"
@@ -36,6 +40,11 @@ class NavigationProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void changepreSV(bool s) {
+    _prefSV = s;
+    notifyListeners();
+  }
+
   void changeTuto(bool s) {
     _tutorial = s;
     notifyListeners();
@@ -48,6 +57,11 @@ class NavigationProvider with ChangeNotifier {
 
   void changeTuto3(bool s) {
     _tutorial3 = s;
+    notifyListeners();
+  }
+
+  void changerecomens(bool s) {
+    _tutorialreco = s;
     notifyListeners();
   }
 
