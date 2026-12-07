@@ -12,10 +12,10 @@ Aplicación móvil hecha con **Flutter** para rezar y aprender sobre la fe cató
 
 <!-- Sube las imágenes a una carpeta /screenshots y reemplaza los nombres -->
 | Inicio | Oración | Rosario | Evangelio | Eventos |
-|:---:|:---:|:---:|:---:||:---:|
-| ![Inicio](screenshots/inicio.jpeg) | ![Oración](screenshots/oraciones.jpeg) | ![Rosario](screenshots/rosario.jpeg) | ![Evangelio](screenshots/evg.jpeg) | ![Eventos](screenshots/eventps.jpeg)
+|:---:|:---:|:---:|:---:|:---:|
+| ![Inicio](screenshots/inicio.jpeg) | ![Oración](screenshots/oraciones.jpeg) | ![Rosario](screenshots/rosario.jpeg) | ![Evangelio](screenshots/evg.jpeg) | ![Eventos](screenshots/eventos.jpeg) |
 
-🎥 **Demo en video:** [enlace al video]
+## 🎥 Demo en video: https://youtube.com/shorts/Z02OnZP47pA
 
 ---
 
@@ -79,7 +79,7 @@ Puedes instalar la app en Android desde la sección de [**Releases**](../../rele
 
 ## 📝 Notas
 
-- El contenido del Evangelio proviene de [fuente del servicio o sitio].
+- El contenido del Evangelio proviene de [https://rss.evangelizo.org/v2/evangelizo_rss-sp.xml].
 - Las oraciones y los textos de formación fueron recopilados por el autor.
 
 ---
@@ -87,4 +87,4 @@ Puedes instalar la app en Android desde la sección de [**Releases**](../../rele
 ## 👤 Autor
 
 **Jesús Acosta Minuche** — Ingeniero de Software
-[GitHub](https://github.com/Sprogramdor) · [LinkedIn](#) · [Portafolio](#)
+[GitHub](https://github.com/Sprogramdor)
