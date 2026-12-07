@@ -11,9 +11,9 @@ Aplicación móvil hecha con **Flutter** para rezar y aprender sobre la fe cató
 ## 📸 Capturas
 
 <!-- Sube las imágenes a una carpeta /screenshots y reemplaza los nombres -->
-| Inicio | Oración | Rosario | Modo oscuro |
-|:---:|:---:|:---:|:---:|
-| ![Inicio](screenshots/inicio.jpeg) | ![Oración](screenshots/oraciones.jpeg) | ![Rosario](screenshots/rosario.jpeg) | ![Evangelio](screenshots/evg.jpeg) | ![Evangelio](screenshots/eventps.jpeg)
+| Inicio | Oración | Rosario | Evangelio | Eventos |
+|:---:|:---:|:---:|:---:||:---:|
+| ![Inicio](screenshots/inicio.jpeg) | ![Oración](screenshots/oraciones.jpeg) | ![Rosario](screenshots/rosario.jpeg) | ![Evangelio](screenshots/evg.jpeg) | ![Eventos](screenshots/eventps.jpeg)
 
 🎥 **Demo en video:** [enlace al video]
 
